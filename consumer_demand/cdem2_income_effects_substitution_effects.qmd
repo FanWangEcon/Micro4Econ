@@ -1,0 +1,261 @@
+## Income and substitution effects
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Linking the expenditure and indirect utility functions, and hicksian and marshallian demands
+
+Under our complete, transitive, strict monotonicity, and convexity axioms, we link the expenditure and indirect utility functions together, and Hicksian and Marshallian demands jointly. We have:
+
+1. Solve the utility maximization problem first, given the price vector and $y$, find $\mathbf{x}^m(\mathbf{p}, y)$.
+2. Evaluate utility at optimal choices to get the indirect utility function, $v = v(\mathbf{p}, y) = u(\mathbf{x}^m(\mathbf{p}, y))$.
+3. Evaluate the Hicksian demands at the prices and indirect utility level, $\mathbf{x}^h(\mathbf{p}, v)$.
+4. (3) is equal to the Marshallian demands given the price vector and $y$, $\mathbf{x}^m(\mathbf{p}, y)$.
+
+$$
+\begin{align}
+  \begin{split}
+    \mathbf{x}_i^{\text{m}}\left(
+        \mathbf{p}, y
+      \right) &=
+    \mathbf{x}_i^{\text{h}}\left(
+      \mathbf{p}, 
+      v\left(
+        \mathbf{p},y 
+      \right)
+    \right)
+  \end{split}
+\end{align}
+$$
+
+And similarly in the reverse direction, we have:
+
+$$
+\begin{align}
+  \begin{split}
+    \mathbf{x}_i^{\text{h}}\left(
+        \mathbf{p}, u
+      \right) &=
+    \mathbf{x}_i^{\text{m}}\left(
+      \mathbf{p}, 
+      e\left(
+        \mathbf{p}, u
+      \right)
+    \right)
+  \end{split}
+\end{align}
+$$
+
+### Slutsky equations
+
+Slutzky equations decompose the total effect of a price change into income and substitution effects. It states that the partial derivative of the Marshallian demand for good $i$ with respect to the price of good $j$ can be decomposed into the partial derivative of the Hicksian demand for good $i$ with respect to the price of good $j$ (the substitution effect), and the partial derivative of the Marshallian demand for good $i$ with respect to income $y$ multiplied by the quantity of good $j$ (the income effect).
+
+$$
+\begin{align}
+  \begin{split}
+    \frac{
+      \partial x_i^{\text{m}}\left(
+        \mathbf{p}, y
+      \right)}{
+      \partial p_j
+      } &=
+    \frac{
+      \partial x_i^{\text{h}}\left(
+        \mathbf{p}, v
+      \right)}{
+      \partial p_j
+    } - 
+    \frac{
+      \partial x_i^{\text{m}}\left(
+        \mathbf{p}, y
+      \right)}{
+      \partial y
+    } \cdot 
+    x_j^{\text{m}}\left(
+      \mathbf{p}, y
+    \right)
+  \end{split}
+\end{align}
+$$
+
+### Substitution and income effects, milk and cereals 
+
+Suppose $p_j$ increases (milk), how does that change how much $x_i$ (cereals) is demanded? 
+
+We first look at the **substitution effect**, holding utility $v$ constant. Given an increase in the price of milk, what happens to the demand for cereals, if we want to stay along the same indifference curve as before the price change?
+
+$$
+\begin{align}
+  \begin{split}
+    \frac{
+      \partial x_i^{\text{h}}\left(
+        \mathbf{p}, v
+      \right)}{
+      \partial p_j
+    }
+  \end{split}
+\end{align}
+$$
+
+1. If milk and cereals are perfectly complementary, there would be no change in the demand for cereals. Changing the bundle of milk and cereals would lead to a change in utility.
+2. If milk and cereals are perfect substitutable, a shift in price might push choices from one corner to another and have no effect beyond the relative price threshold for corner switching. We either consume only milk or only cereals, to achieve the same level of utility.
+3. If preferences for milk and cereals are between perfect complementarity and perfect substitutability, then the consumer might save on expenditures by spending a little less on milk, but buy enough cereals to replace the utility loss from milk reductions. The magnitudes of these changes depending on the substitutability between milk and cereal.
+
+We now look at the **income effect**. Given an increase in the price of milk, how much real income (purchasing power) did we lose, and how does that change in real income impact our demand for cereals?
+
+$$
+\begin{align}
+  \begin{split}
+    - 
+    \frac{
+      \partial x_i^{\text{m}}\left(
+        \mathbf{p}, y
+      \right)}{
+      \partial y
+    } \cdot 
+    x_j^{\text{m}}\left(
+      \mathbf{p}, y
+    \right)
+  \end{split}
+\end{align}
+$$
+
+1. We were buying $x_j^{\text{m}}$ units of milk, given our nominal resource level $y$ and prior prices. When the price of milk increases by 1 unit, we are losing $x_j^{\text{m}}$ units of resources.
+2. The marginal effect of resources $y$, given the existing (prior) level of prices, on the demand for cereals is the derivative of the Marshallian demand with respect to $y$. This derivative is positive.
+3. We multiply the (1) by (2) and multiply this by negative one, to get the reduction in demand for cereals due to resource loss from higher prices on milk.
+
+The sum of the income and substitution effects is the total "cross-price" effect of a change in the price of milk on the demand for cereal.
+
+### Deriving the Slutsky Equation via total derivative
+
+We arrive at the Slutsky equation by totally differentiating the identity that links Marshallian and Hicksian demands. We start with: 
+
+$$
+\begin{align}
+  \begin{split}
+    \mathbf{x}_i^{\text{h}}\left(
+        \mathbf{p}, u
+      \right) &=
+    \mathbf{x}_i^{\text{m}}\left(
+      \mathbf{p}, 
+      e\left(
+        \mathbf{p}, u
+      \right)
+    \right)
+  \end{split}
+\end{align}
+$$
+
+Now we differentiate both sides with respect to $p_j$, and note that $p_j$ appears twice on the right hand side:
+
+$$
+\begin{align}
+  \begin{split}
+    \frac{
+      \partial x_i^{\text{h}}\left(
+        \mathbf{p}, u
+      \right)}{
+      \partial p_j
+      } &=
+    \frac{
+      \partial x_i^{\text{m}}\left(
+        \mathbf{p}, y
+      \right)}{
+      \partial p_j
+    } + 
+    \frac{
+      \partial x_i^{\text{m}}\left(
+        \mathbf{p}, y
+      \right)}{
+      \partial y
+    } \cdot 
+    \frac{
+      \partial e\left(
+        \mathbf{p}, u
+      \right)
+    }{
+      \partial p_j
+    }
+  \end{split}
+\end{align}
+$$
+
+Moving terms around, we have:
+
+$$
+\begin{align}
+  \begin{split}
+    \frac{
+      \partial x_i^{\text{m}}\left(
+        \mathbf{p}, y
+      \right)}{
+      \partial p_j
+    } 
+      &=
+    \frac{
+      \partial x_i^{\text{h}}\left(
+        \mathbf{p}, u
+      \right)}{
+      \partial p_j
+      } - 
+    \frac{
+      \partial x_i^{\text{m}}\left(
+        \mathbf{p}, y
+      \right)}{
+      \partial y
+    } \cdot 
+    \frac{
+      \partial e\left(
+        \mathbf{p}, u
+      \right)
+    }{
+      \partial p_j
+    }
+  \end{split}
+\end{align}
+$$
+
+FInally we know that from the envelope theorem, the derivative of the expenditure function with respect to price $p_j$ is equal to the Hicksian demand for good $j$:
+
+$$
+\begin{align}
+  \begin{split}
+    \frac{
+      \partial e\left(
+        \mathbf{p}, u
+      \right)
+    }{
+      \partial p_j
+    } &=
+    x_j^{\text{h}}\left(
+      \mathbf{p}, u
+    \right)
+  \end{split}
+\end{align}
+$$
+
+But that is also equal to the Marshallian demand for good $j$ when evaluated at the expenditure level that achieves utility $u$:
+
+$$
+\begin{align}
+  \begin{split}
+    x_j^{\text{h}}\left(
+      \mathbf{p}, u
+    \right) &=
+    x_j^{\text{m}}\left(
+      \mathbf{p}, 
+      e\left(
+        \mathbf{p}, u
+      \right)
+    \right) =
+    x_j^{\text{m}}\left(
+      \mathbf{p}, y
+    \right) 
+  \end{split}
+\end{align}
+$$

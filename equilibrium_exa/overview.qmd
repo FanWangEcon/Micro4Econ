@@ -1,0 +1,7 @@
+# Equilibrium Examples
+
+A child-care market and an occupational-choice equilibrium with default.
+
+{{< include eqexa1_child_care_market.qmd >}}
+
+{{< include eqexa2_occupation_default_wages_interests.qmd >}}

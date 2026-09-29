@@ -1,0 +1,55 @@
+## Edgeworth box
+
+### Endowments and allocations
+
+Define a vector of endowments for an individual with $N$ goods, use superscript to denote individual $j$ and use subscript to denote good $k$:
+
+$$
+\begin{aligned}
+  \mathbf{e}^j = \left(e^j_1, e^j_2, \ldots, e^j_N\right)
+\end{aligned}
+$$
+
+The total endowment vector in the economy ($\mathbf{E}$) is the sum of individual endowment vectors ($\mathbf{e}^j$) across all $J$ individuals:
+
+$$
+\begin{aligned}
+  \mathbf{E} = \sum_{j=1}^J \mathbf{e}^j = \left(\sum_{j=1}^J e^j_1, \sum_{j=1}^J e^j_2, \ldots, \sum_{j=1}^J e^j_N\right) = \left(E_1, E_2, \ldots, E_N\right)
+\end{aligned}
+$$
+
+Given the total endowment vector, each of the $N$ goods can be re-assigned/re-distributed across the $J$ individuals in the economy. We define alternative allocation for individual $j$ as $\mathbf{x}^j$, where:
+
+$$
+\begin{aligned}
+  \mathbf{x}^j = \left(x^j_1, x^j_2, \ldots, x^j_N\right)
+\end{aligned}
+$$
+
+And the total allocation across all individuals equal the total endowment:
+
+$$
+\begin{aligned}
+  \sum_{j=1}^J \mathbf{x}^j = \mathbf{E}
+\end{aligned}
+$$
+
+### Edgeworth box with two goods and two individuals
+
+When $N=2$ and $J=2$, we can represent the endowment and allocation in an Edgeworth box. THe width of the x-axis is the total endowment of good 1, $E_1$, and the height of the y-axis is the total endowment of good 2, $E_2$. The initial endowment point is given by $\left(e^1_1, e^1_2\right)$ for individual 1, and $\left(e^2_1, e^2_2\right)$ for individual 2, where $e^2_1 = E_1 - e^1_1$ and $e^2_2 = E_2 - e^1_2$. The same point in the Edgeworth box is used to represent the endowment allocations ofr both individuals, but with different origins. Individual 1's origin is at the bottom-left corner, while individual 2's origin is at the top-right corner.
+
+Any point in the Edgeworth box is an alternative allocation $\left(\mathbf{x}^1, \mathbf{x}^2\right)$ that satisfies the total endowment constraint.
+
+![Edgeworth box n=2, J=2](_img/edgeworth_cube_n2j2.png)
+
+### Edgeworth cube with three goods and two individuals
+
+If $N=3$ and $J=2$, we have two individuals and three goods, we can represent the endowment and allocation in an Edgeworth cube. The width, height, and depth of the cube are given by the total endowments of good 1, good 2, and good 3, respectively. The initial endowment point is given by $\left(e^1_1, e^1_2, e^1_3\right)$ for individual 1, and $\left(e^2_1, e^2_2, e^2_3\right)$ for individual 2, where $e^2_k = E_k - e^1_k$ for $k=1,2,3$. Similar to the Edgeworth box, the same point in the Edgeworth cube represents the endowment allocations for both individuals but with different origins. The origin for individual 1 is at one corner of the cube, while the origin for individual 2 is at the opposite diagonal corner.
+
+![Edgeworth box n=3, J=2](_img/edgeworth_cube_n3j2.png)
+
+### Edgeworth box with two goods and three individuals
+
+If $N=2$ and $J=3$, we still have a two dimensional Edgeworth box, but now we have three individuals. The x-axis and y-axis still represent the total endowments of good 1 and good 2, respectively. The initial endowment points for the three individuals are given by $\left(e^1_1, e^1_2\right)$, $\left(e^2_1, e^2_2\right)$, and $\left(e^3_1, e^3_2\right)$, where $e^3_k = E_k - e^1_k - e^2_k$ for $k=1,2$. We can visualize allocations by first treating the bottom left corner as the origin for individual 2. Then We have a sub-Edgeworth box where the allocation/endowment for the first individual becomes the origin for the second individual, and the top-right corner becomes the origin for the third individual.
+
+![Edgeworth box n=2, J=3](_img/edgeworth_cube_n2j3.png)

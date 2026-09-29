@@ -1,0 +1,433 @@
+## Risky investment and constant relative risk aversion
+
+```{python}
+import numpy as np
+```
+
+### Risky investments and return across states of the world
+
+In the first period, a household has endowment ($e_1$), which can be consumed ($c_1$) or used for investments into the future. There are two investment options: risky capital ($k\ge0$) and safe bond ($a>0$ saves, $a<0$ borrows).
+
+There are two possible states of the world in the second period, each with $P_{2,s}$ chance of being realized, with $\sum_{s=1}^2 P_{2,s} = 1$. In both states of the world, the household receives endowment $e_2$.
+
+In one state of the world, there is no return to the risky capital investment (entrepreneur fails). In the other state of the world, the investment in $k$ generates $\left(z\cdot k\right)$ income for the household. In both states of the world, one dollar invested in $a$ in the first period becomes $\left(a\cdot R\right)$ units of income for the second period. Assume that $z > R$, which means that the risky investment has a higher return than the safe bond if the risky investment succeeds.
+
+The problem is:
+
+$$
+\begin{align*}
+    \begin{gathered}
+         \max_{c_1, c_{2,1}, c_{2,2}, a\in\mathcal{R}, k\ge0}
+         u\left( c_1 \right) 
+         + \beta \cdot \sum_{s=1}^2
+         P_{2,s} \cdot u\left( c_{2,s} \right) \thinspace,\\
+         \text{s.t. } 
+         c_1 + a + k = e_1 \thinspace,\\    
+         c_{2,1} = e_2 + a \cdot R  \thinspace, \\
+         \text{and } c_{2,2} = e_2 + a \cdot R + z \cdot k \thinspace .
+    \end{gathered}
+\end{align*}
+$$
+
+Note that we are in a world without default. When $a<0$, the household is borrowing, and the household is required to pay this back in both states of the world tomorrow and can not default on this loan if the loan is used to finance risky capital investment and the investment fails.
+
+### Divide and conquer: consumption and savings vs asset allocation  
+
+Rather than solving the full problem, we solve the asset-risk-component of the problem first: given total net savings/investments $a+k$, what is the optimal portfolio choice between $a$ and $k$. Often we see problems that we can not solve fully, but by dividing the problem into sub-components, we gain insights into and solutions of the whole problem. 
+
+For this problem two period problem, there are two components: (1) how much to consume in the first period vs save/invest for the second period, and (2) given total net savings/investments, how to allocate between risky asset $k$ and safe asset $a$.
+
+We define $\widehat{w}$ as total savings in risky and safe investments:
+
+$$
+\begin{align*}
+    \begin{gathered}
+        \widehat{w} = a + k, \\
+        \psi = \frac{k}{a + k} = \frac{k}{\widehat{w}},\\
+        \text{and } \left(1-\psi\right)\cdot\widehat{w} = a\\
+    \end{gathered}
+\end{align*}\\
+$$
+
+### Alternative financial positions: savings, borrowing, and investment, and the natural borrowing constraint
+
+What possible values could $\psi$ take? If $a\ge 0$ and $k\ge 0$, then $\psi \in \left[0, 1\right]$. In this scenario, The financial options allowed are: (1) risky asset investment only ($\psi=1$), (2) safe asset investment only ($\psi=0$), and (3) a mix of both risky and safe asset investments ($\psi\in\left(0,1\right)$).
+
+If $a<0$ is allowed (borrowing), then $\psi$ could be larger than one or negative. Suppose $\psi = 1.1$ and $\widehat{w} = 100$, that means the household is borrowing $10$ via safe asset ($a=-10$) to invest $110$ into risky asset ($k=110$). In this scenario, the additional financial option is $a < 0$ and $k >0$, where the household borrows to partly (or fully) finance risky capital investment. We accommodate this, we now reformulate what is the total resource available. In a setting without default, there is a "natural" borrowing constraint. The household will never borrow more than what it can repay in the worst state of the world. Thus, the natural borrowing limit is:
+
+$$
+\begin{align*}
+    \begin{gathered}
+        -a \le \frac{e_2}{R} \text{ or } a \ge -\frac{e_2}{R} \\
+    \end{gathered}
+\end{align*}
+$$
+
+This means that given $\widehat{w}$, the possible range of $k$ choices is:
+
+$$
+\begin{align*}
+    \begin{gathered}
+        k \in \left[
+            0, \widehat{w} + \frac{e_2}{R}
+        \right] \\
+    \end{gathered}  
+\end{align*}
+$$
+
+If $\widehat{w} >0$, the household has decided to move resources from $t=1$ toward $t=2$, the max resources that can be spent on $k$ is $\widehat{w} + \frac{e_2}{R}$: the household would spend all $e_1$ saved (not consumed) as well as to max out its ability to borrow (to repay in $t=2$) on capital $k$. If $\widehat{w} = -\frac{e_2}{R}$, that means the household has borrowed to the maximum extent to use $e_2$ resources to support consumption in the first period, all of $e_2$ will be used to repay the consumption loan, there is nothing left for capital investment.
+
+We now formulate fraction $\phi$ as the fraction of total potential resources given $\widehat{w}$ and maximum borrowing bound that can be spent on risky capital investment:
+
+$$
+\begin{align}
+\phi = \frac{k}{ a + k + \frac{e_2}{R}} = \frac{k}{ \widehat{w} + \frac{e_2}{R}} \in \left[0, 1\right]
+\end{align}
+$$
+
+Given this, $a$ and $k$ can be expressed as:
+
+$$
+\begin{align}
+    \begin{gathered}
+        k = \phi \cdot \left(\widehat{w} + \frac{e_2}{R}\right) \\
+        a = \left(1-\phi\right) \cdot \left(\widehat{w} + \frac{e_2}{R}\right) - \frac{e_2}{R} 
+         \\
+    \end{gathered}
+\end{align}
+$$
+
+### Constant relative risk aversion: Log utility and constant share of risky investment
+
+Before we solve a complicated problem more fully, we can make simplifying assumptions to see how to generate solutions under some restrictions. Below, we solve the problem under log utility.
+
+First, let $P_{s,1}= p$, in the 2nd period, we solve the optimal $k$ vs $a$ problem conditional $\widehat{w}$. We replace $k$ and $a$ via the expression earlier using $\phi$ and $\widehat{w}$. We have one objective function with a single control:
+
+$$
+\begin{align}
+\max_{\phi\in \left[0, 1\right]}\left(
+\begin{array}{c}
+p \cdot \ln \left(
+    e_2 + \left(\left(1-\phi\right) \cdot \left(\widehat{w} + \frac{e_2}{R}\right) - \frac{e_2}{R}\right)\cdot R
+\right) \\
++
+\left(1-p\right) \cdot \ln \left(
+    e_2 + 
+    \left(\left(1-\phi\right) \cdot \left(\widehat{w} + \frac{e_2}{R}\right) - \frac{e_2}{R}\right)\cdot R + 
+    \phi \cdot \left(\widehat{w} + \frac{e_2}{R}\right) \cdot z
+\right) 
+\end{array}
+\right)
+\end{align}
+$$
+
+Simplifying the equation, we have:
+
+$$
+\begin{align}
+\max_{\phi \in \left[0, 1\right]}\left(
+\begin{array}{c}
+p \cdot \ln \left(
+    \left(R - \phi\cdot R \right) \cdot 
+    \left(\widehat{w} + \frac{e_2}{R}
+    \right)
+\right) \\
++
+\left(1-p\right) \cdot \ln \left(
+    \left(
+        R -\phi\cdot R + \phi \cdot z
+    \right) \cdot 
+    \left(\widehat{w} + \frac{e_2}{R}\right) 
+\right) 
+\end{array}
+\right)
+\end{align}
+$$
+
+We can separate out the product of log as the sum of log, and bringing terms together, we have:
+
+$$
+\begin{align}
+\max_{\phi \in \left[0, 1\right]}\left(
+\begin{array}{c}
+p \cdot \ln \left(
+    R \cdot \left(1 - \phi \right) + 0 \cdot \phi
+\right) \\
++
+\left(1-p\right) \cdot \ln \left(
+        R \left(1-\phi\right) + z \cdot \phi
+\right) \\
++ 
+\ln\left(\widehat{w} + \frac{e_2}{R}\right) 
+\end{array}
+\right)
+\end{align}
+$$
+
+Second, taking derivative of expected utility in the second period with respect to $\phi$, we have the following (interior) optimality condition (Note that the $\widehat{w}$ and $e_2$ do not matter for the optimal choice over $\phi$):
+
+$$
+\begin{align}
+\frac{p \cdot R}{R - \phi^{\ast, \text{int}} \cdot R} = 
+\frac{\left(1-p\right) \cdot \left(z - R\right)}{R - \phi^{\ast, \text{int}} \cdot R + \phi^{\ast, \text{int}} \cdot z}
+\end{align}
+$$
+
+Now we cross-multiply, and solve for the interior $\phi^{\ast, \text{int}}$:
+
+$$
+\begin{align}
+p R^2 - p R^2 \phi^{\ast, \text{int}} + p R z \phi^{\ast, \text{int}} &= 
+(1-p)(z-R)R - (1-p)(z-R)R \phi^{\ast, \text{int}}\\
+\phi^{\ast, \text{int}} &= \frac{
+    (1-p)(z-R) - p R
+}{
+    (1-p)(z-R) + p (z - R)
+}\\
+\phi^{\ast, \text{int}} &= 1- \frac{
+    p z
+}{
+    (z-R)
+}\\
+\end{align}
+$$
+
+Since the values of $\phi$ are restricted to be in $\left[0, 1\right]$, the optimal $\phi^{\ast}$ is:
+
+$$
+\begin{align}
+\phi^{\ast} = \max\left(
+    0, \min\left(
+        1, \phi^{\ast, \text{int}}
+    \right)
+\right)
+\end{align}
+$$
+
+Note that $\phi^{\ast}$ does not depend on $\widehat{w}$ or $e_2$. Thus, the optimal share of risky investment out of total potential resources (savings plus maximum borrowing capacity) is independent of wealth and endowment when utility is log. This is a feature of Constant Relative Risk Aversion (CRRA) utility, which has constant relative risk aversion.
+
+Third, while the proportion of resources invested in risky asset does not vary with wealth/resources. The level of resources, however, does. We have the overall optimal $k^{\ast}$ and $a^{\ast}$:
+
+$$
+\begin{align}
+    \begin{gathered}
+        k^{\ast} = \phi^{\ast} \cdot \left(\widehat{w} + \frac{e_2}{R}\right) 
+        \text{ and }
+        a^{\ast} = \widehat{w} - k^{\ast} \\
+    \end{gathered}
+\end{align}
+$$
+
+### Generalizing to expected utility with constant relative risk aversion with risky and safe assets
+
+Instead of log utility, we now consider the more general family of constant relative risk aversion (CRRA) utility functions:
+
+$$
+\begin{align}
+u(c) = \frac{c^{1-\gamma}}{1-\gamma} \thinspace,
+\end{align}
+$$
+
+where $\gamma$ is the coefficient of relative risk aversion. When $\gamma=1$, the utility function reduces to log utility. The following three steps mirror those for log utility derived previously.
+
+First, following prior notations, in the 2nd period, we solve the optimal $k$ vs $a$ problem conditional on $\widehat{w}$. We replace $k$ and $a$ via the expression earlier using $\phi$ and $\widehat{w}$. We obtain one objective function with a single control:
+
+$$
+\begin{align}
+\max_{\phi \in \left[0, 1\right]}\left(
+\begin{array}{c}
+p \cdot \frac{
+    \left(
+        e_2 + \left(\left(1-\phi\right) \cdot \left(\widehat{w} + \frac{e_2}{R}\right) - \frac{e_2}{R}\right)\cdot R
+    \right)^{1-\gamma}
+}{1-\gamma} \\
++
+\left(1-p\right) \cdot \frac{
+    \left(
+        e_2 + 
+        \left(\left(1-\phi\right) \cdot \left(\widehat{w} + \frac{e_2}{R}\right) - \frac{e_2}{R}\right)\cdot R + 
+        \phi \cdot \left(\widehat{w} + \frac{e_2}{R}\right) \cdot z
+    \right)^{1-\gamma}
+}{1-\gamma}
+\end{array}
+\right)
+\end{align}
+$$
+
+Simplifying the consumption expressions, we have:
+
+$$
+\begin{align}
+\max_{\phi \in \left[0, 1\right]}\left(
+\begin{array}{c}
+p \cdot \frac{
+    \left(
+        \left(R - \phi\cdot R \right) \cdot 
+        \left(\widehat{w} + \frac{e_2}{R}
+        \right)
+    \right)^{1-\gamma}
+}{1-\gamma} \\
++
+\left(1-p\right) \cdot \frac{
+    \left(
+        \left(
+            R -\phi\cdot R + \phi \cdot z
+        \right) \cdot 
+        \left(\widehat{w} + \frac{e_2}{R}\right) 
+    \right)^{1-\gamma}
+}{1-\gamma}
+\end{array}
+\right)
+\end{align}
+$$
+
+We can separate out the power of product as the product of powers, yielding:
+
+$$
+\begin{align}
+\max_{\phi \in \left[0, 1\right]}\left(
+\begin{array}{c}
+p \cdot \frac{
+    \left(
+        R - \phi\cdot R
+    \right)^{1-\gamma}
+}{1-\gamma} \\
++
+\left(1-p\right) \cdot \frac{
+    \left(
+        R -\phi\cdot R + \phi \cdot z
+    \right)^{1-\gamma}
+}{1-\gamma} \\
+\end{array}
+\right) \cdot 
+\left(
+    \widehat{w} + \frac{e_2}{R}
+\right)^{1-\gamma}
+\end{align}
+$$
+
+Second, taking derivative of expected utility in the second period with respect to $\phi$, we have the following (interior) optimality condition (Note that the $\widehat{w}$ and $e_2$ do not matter for the optimal choice over $\phi$):
+
+$$
+\begin{align}
+\frac{p \cdot R}{\left(
+    R - \phi^{\ast, \text{int}} \cdot R
+\right)^{\gamma}} =
+\frac{\left(1-p\right) \cdot \left(z - R\right)}{\left(
+    R - \phi^{\ast, \text{int}} \cdot R + \phi^{\ast, \text{int}} \cdot z
+\right)^{\gamma}}\\
+\end{align}
+$$
+
+Bringing the terms with $\phi^{\ast, \text{int}}$ to one side, and moving the exponentiation with respect to $\gamma$ to the other side, we have:
+
+$$
+\begin{align}
+\left(
+    \frac{
+        p R
+    }{
+        \left(1-p\right)\left(z-R\right)
+    }
+\right)^{\frac{1}{\gamma}} =
+\frac{
+        R - \phi^{\ast, \text{int}} \cdot R
+    }{
+        R - \phi^{\ast, \text{int}} \cdot R + \phi^{\ast, \text{int}} \cdot z
+    }\\
+\end{align}
+$$
+
+Simplifying and solving for $\phi^{\ast, \text{int}}$, we have:
+
+$$
+\begin{align}
+\phi^{\ast, \text{int}} =
+\frac{
+    \left(
+        \frac{
+            p R
+        }{
+            \left(1-p\right)\left(z-R\right)
+        }
+    \right)^{\frac{1}{\gamma}} \cdot R - R
+}{
+    \left(R-z\right)\left(
+        \frac{
+            p R
+        }{
+            \left(1-p\right)\left(z-R\right)
+        }
+    \right)^{\frac{1}{\gamma}} - R
+}\\
+\end{align}
+$$
+
+Since the values of $\phi$ are restricted to be in $\left[0, 1\right]$, the optimal $\phi^{\ast}$ is:
+
+$$
+\begin{align}
+\phi^{\ast} = \max\left(
+    0, \min\left(
+        1, \phi^{\ast, \text{int}}
+    \right)
+\right)
+\end{align}
+$$
+
+Note that $\phi^{\ast}$ does not depend on $\widehat{w}$ or $e_2$. Thus, the optimal share of risky investment out of total potential resources (savings plus maximum borrowing capacity) is independent of wealth and endowment when utility is CRRA.
+
+Third, while the proportion of resources invested in risky asset does not vary with wealth/resources. The level of resources, however, does. We have for the optimal interior solution levels, we have overall optimal $k^{\ast}$ and $a^{\ast}$:
+
+$$
+\begin{align}
+    \begin{gathered}
+        k^{\ast} = \phi^{\ast} \cdot \left(\widehat{w} + \frac{e_2}{R}\right)
+        \text{ and }
+        a^{\ast} = \widehat{w} - k^{\ast}
+    \end{gathered}
+\end{align}
+$$
+
+CRRA is widely used in economics. However, it is highly restrictive. As someone's resource levels increase, while the absolute amount of risky investment increases, the proportion of risky investment remains unchanged. This means that as an individual's resources increases, from 10 dollars, to 1 million, to 1 billion (the value of $\widehat{w}$), the share of risky investment remains unchanged, still $\phi^{\ast}$ share of total potential resources is invested in risky asset.
+
+### Generalizing constant relative risk aversion results to $S$ states with $K$ investments
+
+Suppose $e_2=0$. One could generalize results above to $S$ states of the world and $K$ investments with returns $z_{s,k}$ in state $s$ for investment $k$, and $\phi_k$ be share of resources invested in the $k$th asset. Because $e_2=0$, all $\phi_k\ge0$ (investing positively in all assets). As before, $\widehat{w}$ is total resources available for investment. 
+
+Let the $k=1$st asset be the safe asset with return $z_{s,1} = R$ for all $s$. For $k=2, \dots, K$, the assets are risky assets with state-contingent returns $z_{s,k}$.
+
+The problem is to choose $\phi_k$ to maximize expected utility. Investments are such that $\sum_{k=1}^K \phi_k = 1$. Under CRRA utility, the expected utility function is:
+
+$$
+\begin{align}
+\max_{\phi_k \in \left[0, 1\right], \sum_{k=1}^K \phi_k = 1}
+\sum_{s=1}^S
+P_{s} \cdot \frac{
+    \left(
+        \left(
+            \sum_{k=1}^K \phi_k \cdot z_{s,k}
+        \right) \cdot 
+        \widehat{w}
+    \right)^{1-\gamma}
+}{1-\gamma}
+\end{align}
+$$
+
+Given the power functional form of CRRA utility, and given the fact that in each state of the world, consumption is a product of $\widehat{w}$ and a function of $\phi_k$ and $z_{s,k}$, we can extract $\widehat{w}$ out of the summation, and have:
+
+$$
+\begin{align}
+\max_{\phi_k \in \left[0, 1\right], \sum_{k=1}^K \phi_k = 1}
+    \widehat{w}^{1-\gamma} \cdot \left(
+    \sum_{s=1}^S
+    P_{s} \cdot \frac{
+        \left(
+            \sum_{k=1}^K \phi_k \cdot z_{s,k}
+        \right)^{1-\gamma}
+    }{1-\gamma}
+    \right)
+\end{align}
+$$
+
+The level of overall resources does not matter for relative allocation of resources across assets, with different state-contingent returns. Thus, the optimal $\phi_k^{\ast}$ do not depend on $\widehat{w}$.

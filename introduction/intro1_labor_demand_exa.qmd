@@ -1,0 +1,155 @@
+## Labor demand examples
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+We outline three models of labor demand here. In the first example, there is a single type of worker: all workers are perfectly substitutable with equal relative productivity. In the second example, we assume that the elasticity of substitution across workers is constant and equal to 1 (Cobb-Douglas). In the third example, we allow for $m$ types of workers, flexible constant elasticity of substitution, fixed costs of hiring each type of worker, and non-continuous and bounded labor choice set. 
+
+### Profit functions
+
+We specify profit functions, using $\pi$ to denote profit. We consider how many units of workers of different types to hire. We can think of $n_1$ for example as the number of total hours hired from type-1 worker, in this case, the unit of work is hours.
+
+First, let $p$ be output price (which can be normalized to 1), $A$ be aggregate productivity, and $\alpha$ be elasticity of output with respect to $n_1$, and $w_1$ be wage per unit of worker. The profit of the firm is:
+
+$$
+\begin{aligned}
+    \pi(n_1) = p \cdot A \cdot n_1^{\alpha} - w_1 \cdot n_1
+\end{aligned}
+$$
+
+Second, we now have $n_1$, and $n_2$, two types of differentiated workers, perhaps local workers in Houston 3rd Ward and ($n_1$) and outsourced workers $n_2$, with wages $w_1$ and $w_2$ for per unit of labor input. 
+
+$$
+\begin{aligned}
+    \pi(n_1, n_2) = p \cdot A \cdot n_1^{\alpha_1} \cdot n_2^{\alpha_2} - w_1 \cdot n_1 - w_2 \cdot n_2
+\end{aligned} 
+$$
+
+Third, we allow a production over $m$ inputs, we allow here for fixed cost $v_i \ge 0$ for hiring each type of worker, we use an indicator function below.
+
+$$
+\begin{aligned}
+    \pi\left(\left\{n_i\right\}_{i=1}^m\right) = 
+    p f(\left\{n_i\right\}_{i=1}^m) - 
+   \sum_{i=1}^m \left(
+    w_i \cdot n_i + v_i \cdot \mathbf{1}\left\{n_i > 0\right\} 
+   \right) 
+\end{aligned} 
+$$
+
+We have have three models of labor demand with increasing complexity. a
+
+### Profit maximization problem
+
+Given the profit functions defined, we now set up the profit maximization problem. We have, from the first problem:
+
+$$
+\begin{aligned}
+    \max_{n_1\ge 0}\pi(n_1)
+\end{aligned} 
+$$
+
+From the two input Cobb-Douglas problem, we have:
+
+$$
+\begin{aligned}
+    \max_{n_1\ge 0, n_2\ge 0}\pi(n_1, n_2)
+\end{aligned} 
+$$
+
+From the $m$ input CES problem, we have:
+
+$$
+\begin{gathered}
+    \max\thinspace\thinspace
+    \pi\left(\left\{n_i\right\}_{i=1}^m\right)\\
+     \text{and } n_i \in \left[0, \bar{n}_i\right] \text{ for all } i 
+\end{gathered} 
+$$
+
+In this third case, the first input is discrete (the first type of workers can only be hired in discrete levels), and the other types of workers can be hired continuous but up to some input $i$-specific bound.
+
+### Solving the labor demand problem
+
+We solve for labor demand from the Cobb-Douglas case (second case) above. Note that critically, labor demand for each type of labor input is a function of both prices. So we arrive at a 3-d visualization, where the x and y axis are $w_1$ and $w_2$, and the z axis captures labor demand for $n_1$ or labor demand for $n_2$.
+
+We have, from first order optimality conditions, two equations with two unknowns:
+
+$$
+\begin{aligned}
+     \frac{p \cdot A \cdot \alpha_1}{n_1}\cdot Y &= w_1\\
+     \frac{p \cdot A \cdot \alpha_2}{n_2}\cdot Y &= w_2\\
+\end{aligned}
+$$
+
+We express optimal $n_2$ choice as a function of $n_1$:
+
+$$
+\begin{aligned}
+     n_2^{\ast}\left(n_1\right) = \frac{w_1}{w_2} \cdot \frac{\alpha_2}{\alpha_1}\cdot n_1
+\end{aligned}
+$$
+
+Finally, we have:
+
+$$
+\begin{aligned}
+     n_1^{\ast}\left(w_1, w_2\right) = 
+     \left(
+      \frac{w_1}{p\cdot A \cdot \alpha_1} \cdot 
+      \left(\frac{w_1}{w_2}\cdot\frac{\alpha_2}{\alpha_1}\right)^{-\alpha_2}
+    \right)^{\frac{1}{\alpha_1 + \alpha_2 -1}}
+\end{aligned}
+$$
+
+Note that when $\alpha_1 + \alpha_2=1$, solutions to the profit maximization problem is either to not produce, or indeterminate, or to produce infinitely, because we have both constant marginal cost and constant marginal revenue.
+
+In the third problem with $m$ inputs and potential fixed costs for all inputs. To solve a problem like this, we need to consider cases. (1) First only consider the subset of inputs where $v_i=0$, and compute profit if all other inputs are zero; (2) Compare the profits from (1) to profits from solving the profit maximization problem after adding one input with $v_i>0$; (3) Now consider adding pairs of two inputs where $v_i>0$ .... compute profit at optimal choices in each case, and compare across cases to find optimal case. 
+
+### Wages and labor demand under Cobb-Douglas production
+
+Note that when $\alpha_1 + \alpha_2 < 1$ and $\alpha_i >0$ for both $i$:
+
+$$
+\begin{aligned}
+  \lim_{w_1\rightarrow 0 }n_1^{\ast}\left(w_1, w_2\right) &= \infty\\
+  \lim_{w_1\rightarrow \infty }n_1^{\ast}\left(w_1, w_2\right) &= 0\\
+  \frac{\partial n_1^{\ast}\left(w_1, w_2\right)}{\partial w_1} &< 0\\
+  \frac{\partial n_1^{\ast}\left(w_1, w_2\right)}{\partial w_2} &< 0\\
+\end{aligned}
+$$
+
+Fixing $w_2$, we can draw a labor demand curve as a function of $w_1$, where labor demand moves toward infinity and $w_1$ decreases, and approaches but never reaches zero as $w_1$ increases. Our labor demand is a surface that is a function of prices for differentiated labor inputs $n_1$ and $n_2$. 
+
+What is the effect of increasing wage $w_1$ on labor demand for $n^{\ast}_1$? As you might expect, as $w_1$ increases, the demand for $n_1$ decreases at all points of $w_2$. Specifically, we have:
+
+$$
+\begin{aligned}
+\frac{\partial n_1^{\ast}(w_1, w_2)}{\partial w_1} =
+\frac{1 - \alpha_2}{(\alpha_1 + \alpha_2 - 1) w_1}
+\cdot
+n_1^{\ast}(w_1, w_2) < 0 
+\end{aligned}
+$$
+
+Since we assumed that $\alpha_1 + \alpha_2 < 1$, the derivative above is negative. What is the effect of increasing wage $w_2$ on labor demand for $n^{\ast}_1$? The derivative of $n_1^{\ast}(w_1, w_2)$ with respect to $w_2$ is:
+
+$$
+\begin{aligned}
+\frac{\partial n_1^{\ast}(w_1, w_2)}{\partial w_2} =
+\frac{\alpha_2}{(\alpha_1 + \alpha_2 - 1) w_2}
+\cdot
+n_1^{\ast}(w_1, w_2) < 0
+\end{aligned}
+$$
+
+When the price of $w_2$ increases, the demand for $n_1$ decreases as well, because the two labor inputs are complementary under this production function. So the firm demands less of both types of labor inputs when prices increase
+
+*Section corrections thanks to*:
+
+- Yuchu Hou

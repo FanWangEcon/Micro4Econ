@@ -1,0 +1,70 @@
+project:
+  type: book
+  output-dir: _book
+
+execute:
+  enabled: false
+
+book:
+  title: "Notes on Microeconomic Theory"
+  author: "Fan Wang"
+  date: today
+  repo-url: "https://github.com/FanWangEcon/Micro4Econ"
+  site-url: "https://fanwangecon.github.io/Micro4Econ/"
+  repo-actions: [issue]
+  downloads: [pdf]
+
+  chapters:
+    - index.qmd
+
+    - part: "Introduction"
+      chapters:
+        - introduction/overview.qmd
+
+    - part: "Producer theory"
+      chapters:
+        - producer_curvature/overview.qmd
+        - producer_ces/overview.qmd
+        - producer_optimize/overview.qmd
+
+    - part: "Producer examples"
+      chapters:
+        - producer_exa_humancapital/overview.qmd
+        - producer_exa_discret/overview.qmd
+        - producer_exa_credit/overview.qmd
+
+    - part: "Consumer theory"
+      chapters:
+        - preference/overview.qmd
+        - consumer_utility/overview.qmd
+        - consumer_demand/overview.qmd
+
+    - part: "Choice under uncertainty"
+      chapters:
+        - uncertainty_risk/overview.qmd
+
+    - part: "Equilibrium"
+      chapters:
+        - equilibrium_welfare/overview.qmd
+        - equilibrium_exa/overview.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+    code-fold: false
+  pdf:
+    documentclass: scrreprt
+    pdf-engine: lualatex
+    number-sections: true
+    keep-tex: false
+    include-in-header:
+      text: |
+        \usepackage{amsmath}
+        \usepackage{amssymb}
+        \DeclareMathOperator*{\argmax}{arg\,max}
+        \DeclareMathOperator*{\argmin}{arg\,min}
+        \AtBeginDocument{\pagenumbering{Roman}}

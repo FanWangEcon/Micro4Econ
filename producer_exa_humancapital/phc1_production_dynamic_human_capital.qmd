@@ -1,0 +1,278 @@
+## Dynamic human capital production function examples
+
+```{python}
+import numpy as np
+```
+
+### Linear system of inputs and outputs
+
+$\mathbf{x}_t$ is a vector of input at time $t$, which includes:
+
+- child inputs
+- home/family inputs
+- school inputs
+- community/environmental inputs
+
+$\theta_t$ is the stock of human capital at time $t$. We have a table storing these information:
+
+| Period   | Inputs   | Output |
+| :------- | :------: | :----: |
+| Period 4 |  $\mathbf{x}_4$  | $\theta_4$ |
+| Period 3 |  $\mathbf{x}_3$  | $\theta_3$ |
+| Period 2 |  $\mathbf{x}_2$  | $\theta_2$ |
+| Period 1 |  $\mathbf{x}_1$  | $\theta_1$ |
+
+We are interested in the impacts of inputs on outcomes. Suppose that inputs are perfectly substitutable, but the marginal effects of inputs can be different at different ages, then, the relationship between inputs and output is captured by the coefficients below:
+
+| Outcomes / Inputs in each period  | $\mathbf{x}_1$  | $\mathbf{x}_2$  | $\mathbf{x}_3$  | $\mathbf{x}_4$  |
+| :------- | :------: | :----: | :----: | :----: | 
+| $\theta_4$ |  $\alpha_{1, 4}$  | $\alpha_{2, 4}$  | $\alpha_{3, 4}$  | $\alpha_{4, 4}$ |
+| $\theta_3$ |  $\alpha_{1, 3}$  | $\alpha_{2, 3}$  | $\alpha_{3, 3}$  |  |
+| $\theta_2$ |  $\alpha_{1, 2}$  | $\alpha_{2, 2}$  |   |  |
+| $\theta_1$ |  $\alpha_{1, 1}$  |   |   |  |
+
+Let vectors be column vectors. $\alpha_{1, 4}$ is the vector of coefficients corresponding to the effects of first period inputs $\mathbf{x}_1$ on fourth period outcome $\theta_4$. The input and output relationship is:
+
+$$
+\begin{align}
+  \theta_t = \sum_{\tau = 1}^{t} \mathbf{x}^{\prime}_{\tau} \alpha_{\tau, t} 
+\end{align}
+$$
+
+We several ways of thinking about these parameters:
+
+- Along the **anti-diagonal**: $\alpha_{\tau, \tau}$ are the effects of current inputs on current outcome.
+- Within each **row**: At a particular age $t$, $\alpha_{\tau, t}$ for $\tau < t$ are the effects of past inputs on current outcome.
+- Within each **column**: The same input $X_{t}$ that was provided at age $t$ can have different effects on outcome at different ages, e.g., $\alpha_{t, t}$ and $\alpha_{t, t+1}$.
+
+If one has all the inputs and outputs, then the vector of "alpha" coefficients can be found by regressing outcome on the vector of current and past inputs. An empirical challenge, however, is that often we do not have access to all prior inputs. Missing inputs would be a part of the error term, and plausibly be correlated with observed inputs, making it difficult to disentangle the effects of observed and unobserved inputs on outcome.
+
+Here, explicitly specifying the production function allows the researcher to state clearly what the empirical challenge is given the production function assumption.
+
+### Valued added specification
+
+From a survey, suppose we have measures of human capital the starting point at the beginning of $t$ and end of $t-1$, $\theta_{t}$ and $\theta_{t-1}$. Additionally, we have period $t$ inputs $\mathbf{x}_t$. Would we be able to estimate/solve-for the production function parameters?
+
+Taking the difference of the observe outcome over time, we have:
+
+$$
+\begin{align}
+  \theta_t - \theta_{t-1} &= 
+  \sum_{\tau = 1}^{t} \mathbf{x}^{\prime}_{\tau} \cdot \alpha_{\tau, t}  - 
+  \sum_{\tau = 1}^{t-1} \mathbf{x}^{\prime}_{\tau} \cdot \alpha_{\tau, t-1} \\
+  \theta_t - \theta_{t-1} &= \mathbf{x}^{\prime}_{t}\cdot \alpha_{t, t} + 
+  \sum_{\tau = 1}^{t - 1} \mathbf{x}^{\prime}_{\tau} \cdot \left(
+    \alpha_{\tau, t}  - \alpha_{\tau, t-1}
+    \right)
+\end{align}
+$$
+
+Now, the production function is providing us with the assumption that is required to allow us to regress the difference in human capital outcome, $\theta_t - \theta_{t-1}$, on current period input, $\mathbf{x}^{\prime}_{t}$, to retrieve $\alpha_{t,t}$: we need to assume $\alpha_{\tau,t} = \alpha_{\tau, t-1}$, for all $\tau < t$ and all $t$.
+
+Depending on our empirical setting, whether this is a realistic assumption can be discussed. If this assumption, which says that there are no "decay" or "magnification" of the effects of prior inputs on later outcomes and that prior inputs have exactly the same effects on lagged as well as current output, then we know that potentially a single round of survey with a cross-section of individuals across age groups would be sufficient to estimate all "alpha" coefficients. Theory is helping us to determine the scope of our data collection efforts as well as our estimation strategy.
+
+### Lagged outcome variables
+
+To relax the assumption for the valued-added specification, we could have:
+
+$$
+\begin{align}
+  \theta_t - \beta\cdot\theta_{t-1} &= 
+  \sum_{\tau = 1}^{t} \mathbf{x}^{\prime}_{\tau} \cdot \alpha_{\tau, t}  - 
+  \beta\cdot\sum_{\tau = 1}^{t-1} \mathbf{x}^{\prime}_{\tau} \cdot \alpha_{\tau, t-1} \\
+ \theta_t - \beta\cdot\theta_{t-1} &= \mathbf{x}^{\prime}_{t}\cdot \alpha_{t, t} + 
+  \sum_{\tau = 1}^{t-1} \mathbf{x}^{\prime}_{\tau} \cdot \left(
+    \alpha_{\tau, t}  - \beta\cdot\alpha_{\tau, t-1}
+    \right)\\
+ \theta_t  &= \beta\cdot\theta_{t-1} + 
+ \mathbf{x}^{\prime}_{t}\cdot \alpha_{t, t} + 
+  \sum_{\tau = 1}^{t-1} \mathbf{x}^{\prime}_{\tau} \cdot \left(
+    \alpha_{\tau, t}  - \beta\cdot\alpha_{\tau, t-1}
+    \right)
+\end{align}
+$$
+
+If we believe there is a constant rate of decay, such that $\alpha_{\tau,t} = \beta\alpha_{\tau, t-1}$ for all $\tau < t$ and for all $t$, then, we can regress outcome on lagged outcome and current inputs to retrieve all "alpha" parameters. We have now introduced a new parameter $\beta$, the persistence/decay parameter. We now do not have to require that there is no "decay", but can accommodate no decay or constant rate of decay.
+
+*Section corrections thanks to*:
+
+- Eden Yang, 2025-10-08 16:58:02
+
+### Dynamic linear system of multiple outcomes
+
+See [Puentes et al. 2016](https://doi.org/10.1016/j.ehb.2016.03.002) for examples of a dynamic system of linear equations with two outputs (height and weight). We derive assumptions under which regressing the differences in outputs on current inputs and lagged outcomes generates unbiased estimates for the production function.
+
+### Allowing for complementarity of inputs
+
+Note that while the structure here might seem flexible due to the consideration of all inputs from all time periods, the very strong assumption of perfect substitutibility of inputs is made. This assumption means that if human capital is low at earlier ages due to a lack of inputs, full recovery can be achieved by adding inputs later and the effectiveness of these later inputs are not a function of prior inputs. This assumption is clearly implausible in many settings: if a child does not have age-appropriate primary and secondary education, we would not expect that they could absorb any tertiary education contents; if you do not have sufficient math preparation before starting your econ PhD, you can not absorb first year PhD materials.
+
+[Cunha & Heckman (2007)](https://doi.org/10.1257/aer.97.2.31) writes, in a setting with CES production function for early and late inputs:
+
+> The parameter $\phi$ governs how easy it is to compensate for low levels of stage 1 skills in producing later skills. When $\phi$ is small, low levels of early investment are not easily remediated by later investment in producing human capital. The other face of CES complementarity is that when $\phi$ is small, high early investment should be followed with high late investment if the early investment is to be harvested.
+
+In a two period setting, this CES production function, where $\phi$ controls the elasticity of substitution, can be represented by:
+
+$$
+\theta_2 = \left(\alpha_1 \cdot (x_1)^{\phi} + \alpha_2 \cdot \left(x_2\right)^{\phi}\right)^{\frac{1}{\phi}}
+$$
+
+In our specification earlier for the linear all input production function, $\phi = 1$. Note that the benefit of flexibility in complementarity/substitutability comes at the cost of increased difficulty of estimation. We now have to potentially estimate $\phi$ empirically, which can not be obtained from a linear regression of output on inputs.
+
+### Nested-CES and inputs in a dynamic setting
+
+Suppose we have a model with three periods of human capital investments, $t=1$ (early life), $t=2$ (k-12), and $t=3$ college. Let $\theta_0$ be the initial conditions, the production function in the first period might be a combination of initial conditions and first period inputs, with elasticity of substitution captured by period-specific elasticity parameter $\phi_1$:
+
+$$
+\begin{align}
+  \theta_1 &= \left(
+    \alpha_{1,1} \cdot (x_1)^{\phi_1} + 
+    \alpha_{1,2} \cdot (\theta_0)^{\phi_1} 
+    \right)^{\frac{1}{\phi_1}} \\
+\end{align}
+$$
+
+In the second period, the production function combines input in the second period with outcome from the first period, with elasticity of substitution captured by period-specific elasticity parameter $\phi_2$: 
+
+$$
+\begin{align}
+  \theta_2 &= \left(
+    \alpha_{2,1} \cdot (x_2)^{\phi_2} + 
+    \alpha_{2,2} \cdot (\theta_1)^{\phi_2} 
+    \right)^{\frac{1}{\phi_2}} \\
+\end{align}
+$$
+
+In the third period, the production function combines input in the third period with outcome from the second period, with elasticity of substitution captured by period-specific elasticity parameter $\phi_3$: 
+
+$$
+\begin{align}
+  \theta_3 &= \left(
+    \alpha_{3,1} \cdot (x_3)^{\phi_3} + 
+    \alpha_{3,2} \cdot (\theta_2)^{\phi_3} 
+    \right)^{\frac{1}{\phi_3}} \\
+\end{align}
+$$
+
+This specification allows for complementarity of inputs across periods, with the elasticity of substitution potentially varying across periods. The estimation of this model is more complicated than the linear model, as we now have to estimate the elasticity parameters $\phi_1$, $\phi_2$, and $\phi_3$ in addition to the "alpha" parameters. Note that the $\alpha_{t,1}$ and $\alpha_{t,2}$ help capture the relative productivity of inputs in period $t$ and the outcome from the prior period. 
+
+Plug in $\theta_1$ from the first equation into the right hand side of the second equation, and arrive at an equation for human capital in the second period that is a function of initial condition, first period input, and second period input. Specifically:
+
+$$
+\begin{align}
+  \theta_2 &= \left(
+    \alpha_{2,1} \cdot (x_2)^{\phi_2} + 
+    \alpha_{2,2} \cdot \left(
+        \alpha_{1,1} \cdot (x_1)^{\phi_1} + 
+        \alpha_{1,2} \cdot (\theta_0)^{\phi_1} 
+        \right)^{\frac{\phi_2}{\phi_1}}
+    \right)^{\frac{1}{\phi_2}} \\
+\end{align}
+$$
+
+Now we have a nested-CES production function, where the first nesting is over $x_1$ and $\theta_0$, and the second nesting is over the output of the first period $theta_1$ and the second period input $x_2$. We can proceed similarly to plug in $\theta_2$ into the third equation to arrive at a three-level nested CES production function for $\theta_3$. Laying these out makes it transparent what the relative effects of the input in the first and second periods are.
+
+If you observe output data in each period, it's likely easier to try to estimate the period $t$ specific equations one by one. If you only observe the initial condition, and then the final outcome, along with inputs in between, you can try to directly estimate the nested CES production function with all parameters jointly.
+
+Note if we assume that $\phi_t = 0$ for all $t$, which corresponds to a Cobb-Douglas production function, then, the three period production function would be:
+
+$$
+\begin{align}
+\theta_2 &= 
+  (x_2)^{\alpha_{2,1}} \cdot
+  \left(
+    (x_1)^{\alpha_{1,1}} \cdot 
+    (\theta_0)^{\alpha_{1,2}} 
+    \right)^{\alpha_{2,2}} \\
+\theta_2 &= 
+  (x_2)^{\alpha_{2,1}} \cdot
+  (x_1)^{\alpha_{2,2} \cdot \alpha_{1,1}} \cdot 
+  (\theta_0)^{\alpha_{2,2} \cdot \alpha_{1,2}} \\
+\end{align}
+$$
+
+### Marginal productivity and marginal rate of substitution in CES dynamic human capital production function
+
+The marginal productivity of current input $x_2$ on current outcome $\theta_2$ is:
+
+$$
+\begin{align}
+  \frac{\partial \theta_2}{\partial x_2} &= 
+  \alpha_{2,1} \cdot (x_2)^{\phi_2 - 1} \cdot 
+  \left(
+    \alpha_{2,1} \cdot (x_2)^{\phi_2} + 
+    \alpha_{2,2} \cdot (\theta_1)^{\phi_2} 
+    \right)^{\frac{1}{\phi_2} - 1}
+\end{align}
+$$
+
+The marginal productivity of prior input $x_1$ on current outcome $\theta_2$ is:
+
+$$
+\begin{align}
+  \frac{\partial \theta_2}{\partial x_1} &= 
+  \alpha_{2,2} \cdot (\theta_1)^{\phi_2 - 1} \cdot 
+  \left(
+    \alpha_{2,1} \cdot (x_2)^{\phi_2} + 
+    \alpha_{2,2} \cdot (\theta_1)^{\phi_2} 
+    \right)^{\frac{1}{\phi_2} - 1} \cdot
+  \alpha_{1,1} \cdot (x_1)^{\phi_1 - 1} \cdot 
+  \left(
+    \alpha_{1,1} \cdot (x_1)^{\phi_1} + 
+    \alpha_{1,2} \cdot (\theta_0)^{\phi_1} 
+    \right)^{\frac{1}{\phi_1} - 1}
+\end{align}
+$$
+
+The marginal rate of substitution between current input $x_2$ and prior input $x_1$ on current outcome $\theta_2$ is:
+
+$$
+\begin{align}
+  \text{MRTS}_{x_2, x_1} = \frac{\partial \theta_2 / \partial x_2}{\partial \theta_2 / \partial x_1} &= 
+  \frac{
+    \alpha_{2,1} \cdot (x_2)^{\phi_2 - 1} 
+  }{
+    \alpha_{2,2} \cdot (\theta_1)^{\phi_2 - 1} \cdot
+    \alpha_{1,1} \cdot (x_1)^{\phi_1 - 1} \cdot 
+    \left(
+      \alpha_{1,1} \cdot (x_1)^{\phi_1} + 
+      \alpha_{1,2} \cdot (\theta_0)^{\phi_1} 
+      \right)^{\frac{1}{\phi_1} - 1}
+  }
+\end{align}
+$$
+
+In the equations above, we can see the the marginal productivity of first and second period inputs are tightly linked together, along with initial conditions. 
+
+The linear dynamic human capital production function is a very useful starting point, where we have assumed $\phi_t=1$ for all $t$. In that setting, the marginal rate of substitution between inputs at different stages of life for outcome at time $t$ is a constant, it is a ratio of the linear coefficients. Evaluating the MRS we just found at $\phi_t= 1$ for all $t$, we have:
+
+$$
+\begin{align}
+  \text{MRTS}_{x_2, x_1} = \frac{\partial \theta_2 / \partial x_2}{\partial \theta_2 / \partial x_1} &= 
+  \frac{
+    \alpha_{2,1}
+  }{
+    \alpha_{2,2} \cdot \alpha_{1,1}
+  }
+\end{align}
+$$
+
+Alternatively, if we had assumed that $\phi_t = 0$ for all $t$, which corresponds to a Cobb-Douglas production function, then, the MRS would be:
+
+$$
+\begin{align}
+  \text{MRTS}_{x_2, x_1} = \frac{\partial \theta_2 / \partial x_2}{\partial \theta_2 / \partial x_1} &= 
+  \frac{
+    \alpha_{2,1} \cdot (x_2)^{-1} 
+  }{
+    \alpha_{2,2} \cdot (\theta_1)^{-1} \cdot
+    \alpha_{1,1} \cdot (x_1)^{-1} 
+  } = 
+  \frac{
+    \alpha_{2,1} \cdot x_1 \cdot \theta_1
+  }{
+    \alpha_{2,2} \cdot \alpha_{1,1} \cdot x_2
+  }
+\end{align}
+$$
+
+By allowing for flexible forms of elasticity of substitution between inputs, we can get vastly different relatively marginal productivities of investments from different stages of a child's life cycle as the levels inputs change. Equipped with theories of dynamic production functions and data, a researcher is able to analyze on the optimal allocation of investments in human capital across the life cycle of children.

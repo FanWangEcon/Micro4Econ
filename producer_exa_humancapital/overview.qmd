@@ -1,0 +1,5 @@
+# Dynamic Human Capital Production
+
+Dynamic human capital production, value added, and lagged estimation.
+
+{{< include phc1_production_dynamic_human_capital.qmd >}}

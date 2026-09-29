@@ -1,0 +1,29 @@
+# Quarto build outputs
+/_book/
+/.quarto/
+/site_libs/
+*_files/
+*.tex
+*.log
+*.aux
+*.toc
+_book_old/
+.quarto_old/
+site_libs_old/
+_book_old2/
+.quarto_old2/
+
+# R artifacts
+.Rhistory
+.RData
+.Rproj.user/
+
+# Local conversion helpers
+_analyze_notes.py
+_convert_notes.py
+_fix_math.py
+_fix_math_blanks.py
+_fix_multiline_math.py
+_find_math.py
+
+**/*.quarto_ipynb

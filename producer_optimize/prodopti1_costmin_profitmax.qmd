@@ -1,0 +1,112 @@
+## Cost minimization and profit maximization
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### The COO's problem: cost minimization
+
+Consider a production function $f(\left\{x_i\right\}_{i=1}^N)$, where $x_i \ge 0$ are inputs. Assume that a firm can choose non-negative levels of inputs $i=1$ through $M\le N$. The output quantity target is $q$. Assume the firm is a price taker on the input market and input prices are $w_i$, the cost minimization problem for the firm is:
+
+$$
+\begin{gathered}
+\min_{
+  \left\{
+    x_i
+  \right\}_{i=1}^M
+}
+\sum_{i=1}^N w_i\cdot x_i\\
+\text{such that, }
+q \le f\left(\left\{x_i\right\}_{i=1}^N)\right)
+\end{gathered}
+$$
+
+The first $M$ inputs are choices. The remaining $O=(N-M)$ inputs potentially impact the marginal productivity of the $M$ input choices, and carry with them sunk cost that will not impact optimal choices.
+
+Using vector notations, we can represent variable inputs with $x^v \in R^M_+$, represent fixed inputs with $x^f \in R^{O}_+$, and represent all inputs with $x \in R^{N}_+$. And the corresponding price vectors are $w \in R^N_{++}$, $w^v \in R^M_{++}$ and $w^f \in R^{O}_{++}$.  The cost minimization problem can be rewritten as:
+
+$$
+\begin{gathered}
+\min_{
+  x^v 
+}
+{x}' w\\
+\text{such that, }
+q \le f\left(x\right)
+\end{gathered}
+$$
+
+Setting up the Lagrangian and [solving the cost-minimization problem](https://math4econ.github.io/opti_firm_constrained/htmlpdfm/profit_maximize.html), we end with the following solution functions:
+
+- The conditional factor demand function: $x^{\ast,\text{cost-min}}_i\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, q\right)$. Optimal choice is a function of the prices on inputs to be chosen, the quantities of fixed inputs, along with output level requirement. 
+- The cost function is: $$\text{COST}^{\ast}\left(\left\{w_j\right\}_{j=1}^{N}, \left\{x_j\right\}_{j=M+1}^N, q\right) = \sum_{i=1}^{M} w_i \cdot x^{\ast,\text{cost-min}}_i\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, q\right) + \sum_{i=M+1}^N w_i \cdot x_i$$ Cost given cost minimizing choices is a function of all prices and the non-chosen inputs, along with the output level requirement.
+
+The cost minimization problem is the "COO's problem": the operational manager of the firm does not decide on how much to produce, just adjusts inputs to guarantee meeting the output requirement at the minimum cost.
+
+In the firm's overall problem, the firm demands inputs and supply outputs. In the COO's problem, we isolate the firm inputs demand problem and solve this without worry about how is buying the outputs and at what prices. 
+
+### The CEO's problem given the COO's solutions: profit maximization over quantity
+
+Given solutions to the COO's problem, the CEO solves the quantity optimization problem. Let $p$ be the price per unit of output, and assume that the firm is a price taker on the output market as well. We have:
+
+$$
+\begin{gathered}
+\max_{
+  q
+}
+p \cdot q - 
+\text{COST}^{\ast}\left(\left\{w_j\right\}_{j=1}^{N}, \left\{x_j\right\}_{j=M+1}^N, q\right)\\
+\end{gathered}
+$$
+
+In vector notation, we have:
+
+$$
+\begin{aligned}
+\max_{
+  q
+}
+ \left(
+    p \cdot q - 
+  \text{COST}^{\ast}\left(w, x^f, q\right)
+\right)\\
+\end{aligned}
+$$
+
+The CEO maximizes the profit function by choosing the optimal quantity, the solutions to the profit maximization problem are:
+
+- The optimal output quantity: $q^{\ast}\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, p\right)$, which is a function of the prices on inputs to be chosen, the quantities of fixed inputs, along with the output price level.
+- The factor demand function,
+
+  $$
+  \begin{align}
+  x^{\ast,\text{profit-max}}_i\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, p\right)
+  &= x^{\ast,\text{cost-min}}_i\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, q^{\ast}\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, p\right)\right)\\
+  x^{\ast,\text{profit-max}}_i\left(
+    w, x^f, p
+    \right)
+    &= x^{\ast,\text{cost-min}}_i\left(
+      w, x^f, q^{\ast}\left(w, x^f, p
+      \right)\right)
+  \end{align}
+  $$
+
+  is equal to optimal quantity choice from the cost minimization problem evaluated at the optimal output quantity, which is a function of all prices on inputs to be chosen, the quantities of fixed inputs, along with the output price level. 
+
+- The profit function is a function of all wages, unchosen quantities, and output price:
+
+$$
+\begin{align}
+&\text{PROFIT}^{\ast}\left(\left\{w_j\right\}_{j=1}^{N}, \left\{x_j\right\}_{j=M+1}^N, p\right)\\ 
+=& p \cdot q^{\ast}\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, p\right)\\ 
+&- \text{COST}^{\ast}\left(\left\{w_j\right\}_{j=1}^{N}, \left\{x_j\right\}_{j=M+1}^N, q^{\ast}\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, p\right)\right)\\
+\end{align}
+$$
+
+### Constant marginal revenue and marginal cost of additional output quantity
+
+When the firm takes output prices as given and if the marginal cost of producing additional $q$ is constant, then: (1) if the marginal cost of q is greater than output price, no production will take place; (2) if the marginal cost of q is equal to price, the firm makes zero profit at all levels of production, the optimal choice is not unique; (3) if the marginal cost of q is less than price, the firm produces up to infinity.

@@ -1,0 +1,9 @@
+# CES Production
+
+The CES production function, Cobb-Douglas and Leontief limits, and nested CES.
+
+{{< include ces1_optimal.qmd >}}
+
+{{< include ces2_cobbdouglas_leontief.qmd >}}
+
+{{< include ces3_nested.qmd >}}

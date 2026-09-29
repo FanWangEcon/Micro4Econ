@@ -1,0 +1,208 @@
+## Risky investment and constant absolute risk aversion
+
+```{python}
+import numpy as np
+```
+
+### Risky investments and return across states of the world
+
+We again consider our risky investment problem with two periods and two states in the next period. The problem is identical as the version we stated for the CRRA problem:
+
+$$
+\begin{align*}
+    \begin{gathered}
+         \max_{c_1, c_{2,1}, c_{2,2}, a\in\mathcal{R}, k\ge0}
+         u\left( c_1 \right) 
+         + \beta \cdot \sum_{s=1}^2
+         P_{2,s} \cdot u\left( c_{2,s} \right) \thinspace,\\
+         \text{s.t. } 
+         c_1 + a + k = e_1 \thinspace,\\    
+         c_{2,1} = e_2 + a \cdot R  \thinspace, \\
+         \text{and } c_{2,2} = e_2 + a \cdot R + z \cdot k \thinspace .
+    \end{gathered}
+\end{align*}
+$$
+
+We define $\widehat{w}$ as total savings in risky and safe investments:
+
+$$
+\begin{align*}
+    \begin{gathered}
+        \widehat{w} = a + k, \\
+    \end{gathered}
+\end{align*}\\
+$$
+
+Given $\widehat{w}$, the possible range of $k$ choices is:
+
+$$
+\begin{align*}
+    \begin{gathered}
+        k \in \left[
+            0, \widehat{w} + \frac{e_2}{R}
+        \right] \\
+    \end{gathered}  
+\end{align*}
+$$
+
+We now formulate fraction $\phi$ as the fraction of total potential resources given $\widehat{w}$ and maximum borrowing bound that can be spent on risky capital investment:
+
+$$
+\begin{align}
+\phi = \frac{k}{ a + k + \frac{e_2}{R}} = \frac{k}{ \widehat{w} + \frac{e_2}{R}} \in \left[0, 1\right]
+\end{align}
+$$
+
+### Constant absolute risk aversion: Exponential utility and constant amount of risky investment
+
+Now we consider the family of constant absolute risk aversion (CARA) utility functions:
+
+$$
+\begin{align}
+u(c) = -e^{-\alpha \cdot c} \thinspace,
+\end{align}
+$$
+
+where $\alpha$ is the coefficient of absolute risk aversion.
+
+First, following prior notations, in the 2nd period, we solve the optimal $k$ vs $a$ problem conditional on $\widehat{w}$. We replace $k$ and $a$ via the expression earlier using $\phi$ and $\widehat{w}$. We have one objective function with a single control:
+
+$$
+\begin{align}
+\max_{\phi \in \left[0, 1\right]}\left(
+\begin{array}{c}
+ -p \cdot e^{-\alpha \cdot \left(
+    e_2 + \left(\left(1-\phi\right) \cdot \left(\widehat{w} + \frac{e_2}{R}\right) - \frac{e_2}{R}\right)\cdot R
+    \right)} \\
+    -\left(1-p\right) \cdot e^{-\alpha \cdot \left(
+        e_2 + 
+        \left(\left(1-\phi\right) \cdot \left(\widehat{w} + \frac{e_2}{R}\right) - \frac{e_2}{R}\right)\cdot R + 
+        \phi \cdot \left(\widehat{w} + \frac{e_2}{R}\right) \cdot z
+    \right)}
+\end{array}
+\right)
+\end{align}
+$$
+
+Simplifying the equation, we have:
+
+$$
+\begin{align}
+\max_{\phi \in \left[0, 1\right]}\left(
+\begin{array}{c}
+    -p \cdot e^{-\alpha \cdot \left(
+        \left(R - \phi\cdot R \right) \cdot 
+        \left(\widehat{w} + \frac{e_2}{R}
+        \right)
+        \right)} \\
+        -\left(1-p\right) \cdot e^{-\alpha \cdot \left(
+            \left(
+                R -\phi\cdot R + \phi \cdot z
+            \right) \cdot 
+            \left(\widehat{w} + \frac{e_2}{R}\right) 
+        \right)}
+\end{array}
+\right)
+\end{align}
+$$
+
+Second, taking derivative of expected utility in the second period with respect to $\phi$, we have the following (interior) optimality condition:
+
+$$
+\begin{align}
+p \cdot \alpha \cdot R \cdot e^{-\alpha \cdot \left(
+    R - \phi^{\ast, \text{int}} \cdot R
+\right) \cdot \left(\widehat{w} + \frac{e_2}{R}\right)} =
+\left(1-p\right) \cdot \alpha \cdot \left(z - R\right) \cdot e^{-\alpha \cdot \left(
+    R - \phi^{\ast, \text{int}} \cdot R + \phi^{\ast, \text{int}} \cdot z
+\right) \cdot \left(\widehat{w} + \frac{e_2}{R}\right)}\\
+\end{align}
+$$
+
+Bringing the terms with $\phi^{\ast, \text{int}}$ to one side, and moving the exponentiation to the other side, we have:
+
+$$
+\begin{align}
+\frac{
+    p R
+}{
+    \left(1-p\right)\left(z-R\right)
+} =
+e^{-\alpha \cdot \left(
+    \left(
+        R - \phi^{\ast, \text{int}} \cdot R + \phi^{\ast, \text{int}} \cdot z
+    \right) - 
+    \left(
+        R - \phi^{\ast, \text{int}} \cdot R
+    \right)
+    \right)
+    \cdot \left(\widehat{w} + \frac{e_2}{R}\right)
+}\\
+\end{align}
+$$
+
+Simplifying and solving for $\phi^{\ast, \text{int}}$, we have:
+
+$$
+\begin{align}
+\phi^{\ast, \text{int}} =
+\frac{
+    1}{\alpha \cdot z \cdot \left(\widehat{w} + \frac{e_2}{R}\right)
+} \cdot
+\ln\left(
+    \frac{
+        \left(1-p\right)\left(z-R\right)
+    }{
+        p R
+    }
+\right)\\
+\end{align}
+$$
+
+Given the values of $\phi$ are restricted to be in $\left[0, 1\right]$, the optimal $\phi^{\ast}$ is:
+
+$$
+\begin{align}
+\phi^{\ast} = \max\left(
+    0, \min\left(
+        1, \phi^{\ast, \text{int}}
+    \right)
+\right)
+\end{align}
+$$
+
+Note that $\phi^{\ast}$ now depends on $\widehat{w}$ and $e_2$. Thus, the optimal share of risky investment out of total potential resources (savings plus maximum borrowing capacity) is dependent on wealth and endowment when utility is CARA.
+
+Third, while the proportion of resources invested in the risky asset varies with wealth, the absolute level of resources invested does not (for the interior solution). We have for the optimal interior solution levels, $k^{\ast, \text{int}}$ and $a^{\ast, \text{int}}$, after plugging in the values of $\phi^{\ast, \text{int}}$:
+
+$$
+\begin{align}
+    \begin{gathered}
+        k^{\ast, \text{int}} = \frac{
+            1}{\alpha \cdot z
+        } \cdot
+        \ln\left(
+            \frac{
+                \left(1-p\right)\left(z-R\right)
+            }{
+                p R
+            }
+        \right)
+        \text{ and } a^{\ast, \text{int}} = \widehat{w} - k^{\ast, \text{int}}\\
+    \end{gathered}
+\end{align}
+$$
+
+Given the bounds on $k$, the overall optimal $k^{\ast}$ is:
+
+$$
+\begin{align}
+k^{\ast} = \max\left(
+    0, \min\left(
+        \widehat{w} + \frac{e_2}{R}, k^{\ast, \text{int}}
+    \right)
+    \right)
+\end{align}
+$$
+
+Note that the level of resources invested in risky asset $k^{\ast, \text{int}}$ does not depend on $\widehat{w}$ or $e_2$, unless the natural borrowing constraint binds. This is a feature of CARA utility, beyond $k^{\ast, \text{int}} \le \widehat{w} + \frac{e_2}{R}$, as an individual's resources increase the absolute amount of risky investment remains unchanged.

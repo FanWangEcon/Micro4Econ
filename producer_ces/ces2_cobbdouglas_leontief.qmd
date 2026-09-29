@@ -1,0 +1,143 @@
+## The CES production function family
+
+```{python}
+import numpy as np
+```
+
+### The CES production function
+
+Let $x$, $y$, and $z$ be three inputs. Let $A$ be aggregate productivity, $\rho$ be the elasticity of substitution parameter across the inputs, and $\alpha_x$, $\alpha_y$, and $\alpha_z=1-\alpha_x-\alpha_y$ and $\alpha_i >0$ be the relative productivity parameter. The production function is:
+
+$$
+\begin{gathered}
+G(x, y, z) = A
+\left(
+  \alpha_x x^{\rho} +
+  \alpha_y y^{\rho} +
+  \alpha_z z^{\rho}
+\right)^{\frac{1}{\rho}}\\
+\end{gathered}
+$$
+
+When $\rho > 0$, $G$ is defined when inputs are equal to zero. But if $\rho < 0$, all inputs must be non-zero, otherwise the function can not be evaluated. $\rho=0$ is therefore a key threshold. When $\rho \le 0$, the complementarity of inputs increases such that all inputs are required to produce any units of outputs, but when $\rho >0$, the inputs are sufficiently substitutable that the production function can rationalize zero input choices.
+
+### CES and linear production function
+
+When inputs are perfect substitutable, $\rho = 1$, and we have:
+
+$$
+\begin{gathered}
+G(x, y, z) = A\cdot\left(
+    \alpha_x x +
+    \alpha_y y +
+    \alpha_z z
+  \right)
+\end{gathered}
+$$
+
+Note that perfect substitutability does not mean that changes in $x$ and $y$ have equal effects on the outcome, rather it means that when input $x$ decreases, we can preserve output level by increasing input $y$ linearly.
+
+### CES and Cobb-Douglas production function
+
+When $\rho = 0$, we can not evaluate the $G$ function because of $\frac{1}{\rho}$ is undefined. But we have have [L'Hôpital's rule](https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule) to the rescue to analyze the production function when $\rho$ approaches $0$ from the right. We want to know:
+
+$$
+\begin{aligned}
+  \lim_{\rho \rightarrow 0+ } g(x, y, z) &=
+  \lim_{\rho \rightarrow 0+ }
+  A \cdot \left(
+    \alpha_x x^{\rho} +
+    \alpha_y y^{\rho} +
+    \alpha_z z^{\rho}
+  \right)^{\frac{1}{\rho}}\\
+\end{aligned}
+$$
+
+We have take log first of both sides of the equation and then apply L'Hopital's rule:
+
+$$
+\begin{aligned}
+  \lim_{\rho \rightarrow 0+ } \ln g(x, y, z) &=
+  \lim_{\rho \rightarrow 0+ }
+  \ln A + \frac{\ln\left(
+    \alpha_x x^{\rho} +
+    \alpha_y y^{\rho} +
+    \alpha_z z^{\rho}
+  \right)}{\rho}\\
+  &=\ln A + 
+  \lim_{\rho \rightarrow 0+ }
+  \frac{\ln\left(
+    \alpha_x x^{\rho} +
+    \alpha_y y^{\rho} +
+    \alpha_z z^{\rho}
+  \right)}{\rho}\\
+  &=\ln A + 
+  \lim_{\rho \rightarrow 0+ }
+  \frac{
+    \alpha_x x^{\rho} \ln(x) +
+    \alpha_y y^{\rho} \ln(y) +
+    \alpha_z z^{\rho} \ln(z)
+  }{\left(
+    \alpha_x x^{\rho} +
+    \alpha_y y^{\rho} +
+    \alpha_z z^{\rho}
+  \right)
+  }\\
+  &=\ln A + 
+  \frac{
+    \alpha_x \ln(x) +
+    \alpha_y \ln(y) +
+    \alpha_z \ln(z)
+  }{\left(
+    \alpha_x +
+    \alpha_y +
+    \alpha_z 
+  \right)
+  }\\
+  &=\ln A + 
+    \alpha_x \ln(x) +
+    \alpha_y \ln(y) +
+    \alpha_z \ln(z)
+  \\
+\end{aligned}
+$$
+
+So the limit of $g$, as $\rho$ approaches $0$ from the right, is:
+
+$$
+\begin{aligned}
+\lim_{\rho \rightarrow 0+} g(x,y,z) = A\cdot x^{\alpha_x} \cdot y^{\alpha_y} \cdot z^{\alpha_z}
+\end{aligned}
+$$
+
+The function is undefined when $\rho$ approaches $0$ from the left, when any of the inputs is zero. The function above is the Cobb-Douglas production function. Given the log-linear nature of the Cobb-Douglas production function, it is convenient to Taylor-approximate the log of the CES production for values of $\rho$ that is larger than $0$ with the help of the log-linear Cobb-Douglas.
+
+### CES and the Leontief production function
+
+Note that to derive Leontief, need to rewrite the production function as:
+
+$$
+\begin{gathered}
+G(x, y, z) = A
+\left(
+  \alpha_x (\beta_x \cdot x)^{\rho} +
+  \alpha_y (\beta_y \cdot y)^{\rho} +
+  \alpha_z (\beta_z \cdot z)^{\rho}
+\right)^{\frac{1}{\rho}}\\
+\end{gathered}
+$$
+
+The $\beta$ values do not matter except when $\rho \rightarrow -\infty$.
+
+Derive by dividing all inputs by one input and manipulate terms, we will arrive at:
+
+$$
+\begin{gathered}
+\lim_{\rho \rightarrow -\infty} G(x, y, z) = 
+\min\left(
+  \beta_x \cdot x, 
+  \beta_y \cdot y,
+  \beta_z \cdot z
+\right)\\
+\end{gathered}
+$$

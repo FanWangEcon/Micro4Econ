@@ -1,0 +1,113 @@
+## Quasiconvex examples
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Third degree polynomial, partly concave and partly convex function
+
+When $N=1$, one could visualize that quasi-concavity allows the production function that is strictly increasing to have segments with decreasing and increasing rate-of-change (convex and concave segments). Perhaps for some domain of inputs, there are increasing returns. Increasing return would not be feasible under concavity. Specifically, consider the function $a x^3 + b x^2 + c x + d$, can you find values of $a$, $b$, $c$, and $d$ such that the function is strictly increasing such that the function is partly convex and partly concave?
+
+Consider the function: $f(x) = x^3 - 3x^2 + 4x$. This function is neither convex, nor concave, but it is quasiconcave. This function also satisfies the "no free stuff", strictly increasing, and no jumps properties of production function.
+
+> Proposition, $f(x) = x^3 - 3x^2 + 4x$ is strictly increasing.
+
+Proof: 
+
+> 1. The derivative of $f(x)$ is $f'(x) = 3x^2 - 6x + 4$. We need to show that $f'(x)>0$.
+> 2. Consider the minimum gap between $3x^2 - 6x$, we can solve for this with the minimization problem $\min_{x} 3x^2 - 6x$. The first order condition is $6x - 6 = 0$, which gives $x=1$. The second order condition is $6 > 0$, so this is a minimum.
+> 3. At $x=1$, the gap is $3(1)^2 - 6(1) = -3$. Therefore, $f'(x)$ is always positive, $f'(x) = 3x^2 - 6x + 4 > -3 + 4 = 1 > 0$, which means that $f(x)$ is strictly increasing.
+
+The function is concave between $x=0$ and $x=1$, and convex between $x=1$ and $x=3$. The second derivative is $f''(x) = 6x - 6$. The second derivative is negative when $x<1$, and positive when $x>1$. This production function captures an input and output relationship where there are decreasing returns to scale when the input is low, and increasing returns to scale when the input exceeds a threshold.
+
+### A strictly increasing convex function that is not quasiconcave
+
+Quasiconcavity precludes some convex functions when $N>1$, even when the function is strictly increasing.
+
+Consider the function $f(x,y) = x^2 + y^2$. This function is strictly increasing in the domain $\mathcal{R}_+^2$. The partial derivatives are $\frac{\partial f}{\partial x} = 2x > 0$ for all $x>0$, and $\frac{\partial f}{\partial y} = 2y > 0$ for all $y>0$. And it is equal to zero when both $x=0$ and $y=0$.
+
+This function is convex, and not quasiconcave. It creates "valleys".
+
+> Proposition: $f(x, y) = x^a + y^b$ where $a>1$ and $b>1$ is quasi-concave.
+
+Proof:
+
+> The proposition is false. Proof by counterexample: Consider the points $\widehat{x} = (1,0)$ and $\overline{x} = (0,1)$. We have $f(\widehat{x}) = 1^a + 0^b = 1$ and $f(\overline{x}) = 0^a + 1^b = 1$. Now, consider the midpoint $\alpha = 0.5$, we have:
+> $$
+> f(0.5 \cdot \widehat{x} + 0.5 \cdot \overline{x}) = f(0.5, 0.5) = (0.5)^a + (0.5)^b < \frac{1}{2} + \frac{1}{2} = 1
+> $$
+> This is because $(0.5)^c < 0.5$ for $c>1$. Therefore, the function is not quasi-concave.
+
+### A strictly increasing function that is quasiconcave, but not concave or convex in N>1
+
+Consider the function $f(x,y) = x \cdot y$, This function is strictly increasing in the domain $\mathcal{R}_+^2$. The partial derivatives are $\frac{\partial f}{\partial x} = y$ for all $y>0$, and $\frac{\partial f}{\partial y} = x$ for all $x>0$. And it is equal to zero when either $x=0$ or $y=0$.
+
+This function is neither concave nor convex, but it is quasiconcave. The Hessian matrix is:
+
+$$
+H =
+\begin{bmatrix}
+0 & 1 \\
+1 & 0
+\end{bmatrix}
+$$
+
+The determinant of the Hessian matrix is negative, $\det(H) = -1 < 0$, so the function is neither concave nor convex. If it was concave, the Hessian matrix would be negative semi-definite, and if it was convex, the Hessian matrix would be positive semi-definite. But with a negative determinant, the Hessian matrix is indefinite. An indefinite matrix means that there are directions where the second derivative is positive, and other directions where the second derivative is negative. So $f(x,y) = x \cdot y$ is convex in some directions, and concave in other directions.
+
+> Proposition: $f(x,y) = x \cdot y$ is quasiconcave.
+
+Proof:
+
+> To show that the function is quasiconcave, consider any two points $\widehat{x} = (\widehat{x}_1, \widehat{x}_2)$ and $\overline{x} = (\overline{x}_1, \overline{x}_2)$ in $\mathcal{R}_+^2$. For any $\alpha \in [0,1]$, we have:
+> $$
+> f\left( 
+>   \alpha \cdot \widehat{x}  +
+>   \left(1 - \alpha \right)  \cdot \overline{x}
+> \right) =
+> \left( 
+>   \alpha \cdot \widehat{x}_1  +
+>   \left(1 - \alpha \right)  \cdot \overline{x}_1
+> \right) \cdot
+> \left( 
+>   \alpha \cdot \widehat{x}_2  +
+>   \left(1 - \alpha \right)  \cdot \overline{x}_2
+> \right)
+> $$
+> By the arithmetic mean-geometric mean inequality, we have:
+> $$
+> \left( 
+>   \alpha \cdot \widehat{x}_1  +
+>   \left(1 - \alpha \right)  \cdot \overline{x}_1
+> \right) \cdot
+> \left( 
+>   \alpha \cdot \widehat{x}_2  +
+>   \left(1 - \alpha \right)  \cdot \overline{x}_2
+> \right) \geq
+> \left( 
+>   \widehat{x}_1^{\alpha} \cdot \overline{x}_1^{1-\alpha}
+> \right) \cdot
+> \left(
+>   \widehat{x}_2^{\alpha} \cdot \overline{x}_2^{1-\alpha}
+> \right)
+> $$
+> By properties of exponents, we have:
+> $$
+> \left( 
+>   \widehat{x}_1 \cdot \widehat{x}_2
+> \right)^{\alpha} \cdot
+> \left( 
+>   \overline{x}_1 \cdot \overline{x}_2
+> \right)^{1-\alpha} =
+> \left(
+>   f(\widehat{x})
+> \right)^{\alpha} \cdot
+> \left(
+>   f(\overline{x})
+> \right)^{1-\alpha} \geq
+> \min \left( f(\widehat{x}), f(\overline{x}) \right
+> )
+> $$

@@ -1,0 +1,7 @@
+# Discrete Producer Choices
+
+Occupational choice between entrepreneurship and wage work, and discrete hiring under harassment rules.
+
+{{< include pdiscret1_entrepreneurial_choice_dynamics.qmd >}}
+
+{{< include pdiscret2_firm_gender_harassment.qmd >}}

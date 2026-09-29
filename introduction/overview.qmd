@@ -1,0 +1,11 @@
+# Starting Examples
+
+Labor demand, labor supply, aggregation, and a tax example that open the course.
+
+{{< include intro1_labor_demand_exa.qmd >}}
+
+{{< include intro2_labor_supply_ext_int_logu.qmd >}}
+
+{{< include intro3_aggregation.qmd >}}
+
+{{< include intro4_labor_tax.qmd >}}

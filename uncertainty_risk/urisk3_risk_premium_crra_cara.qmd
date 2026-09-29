@@ -1,0 +1,366 @@
+## Risk aversion, risk premium, constant absolute and relative risk aversion
+
+```{python}
+import numpy as np
+```
+
+### Survey to elicit risk preferences, avoiders and lovers of risky gambles
+
+We develop a survey to elicit risk preferences. In the survey experiment, we ask respondents to consider hypothetical scenarios involving risks.
+
+Specifically, there is a gamble that pays $x_L$ (e.g., zero dollars) with probability $p_L$ (e.g., 50 percent chance) and $x_H$ (e.g., one million) with probability $p_H$ (e.g., 50 percent chance). In another word, $X$ is a random variable that takes on values $x_L$ and $x_H$ with probabilities $p_L$ and $p_H$, respectively. The expected value of the gamble is:
+
+$$
+\begin{align}
+E\left[X\right] &=
+p_L \cdot x_L + p_H \cdot x_H
+\end{align}
+$$
+
+When $x_L=0$, $x_H=1M$, and $p_L=p_H=0.5$, $E\left[X\right]=500k$.
+
+The respondent is asked if they prefer to take the gamble or receive a sure amount of money $z$. There are 20 respondents, we start from lower values of $z$ and proceed to higher values (e.g., from $z=100k$, $z=300k$, $z=600k$, $z=900k$).
+
+Among the 20 respondents, suppose 5 respondents say they prefer 100k for sure over the gamble, and 10 respondents say they prefer 300k for sure over the gamble. These 10 individuals are clearly trying to avoid risk, it seems natural too call them *risk averse*. They are avoiding the gamble even though on average they would get from the gamble more than what they are getting for sure. The problem is that they don't get the average value from the gamble, but only get one realization from the random variable, and these individuals who are risk averse are afraid of the downside risk of getting only 0 dollars from the gamble.
+
+As we increase the value of $z$, we should expect more and more of our respondents been willing to accept the certainty offer over the risky gamble. Suppose 15 respondents say they prefer 600k for sure over the gamble, and all 20 respondents say they prefer 900k for sure over the gamble. The last 5 individuals were unwilling to accept 600k for sure, and really wanted to have a 50 percent chance of getting 1 million dollars, even though 600k is more than the expected value of the gamble. It seems natural to call these people "risk loving". Even though on average they would get less from the gamble than what they are getting for sure, they still prefer to take the gamble because they love the risk/excitement/thrill of possibly getting 1 million dollars.
+
+### Certainty equivalent and risk premium
+
+Given the axiomatic assumptions on preferences over gambles (e.g., completeness, transitivity, continuity, monotonicity, ... ), we can represent the preferences of the individuals over gamble using a Von Neumann-Morgenstern expected utility function. Given expected utility, the individual is indifferent between the gamble to a certain amount $z$ when:
+
+$$
+\begin{align}
+p_L \cdot U(x_L) + p_H \cdot U(x_H) &= 
+U\left( 
+  z^{\ast}\left(x_L, x_H, p_L, p_H\right) 
+  \right)
+\end{align}
+$$
+
+$z^{\ast}\left(x_L, x_H, p_L, p_H\right)$ is the **Certainty Equivalent** of the gamble. Suppose we have a slider in our survey, we could ask each respond to move the slider and find the value of $z$ where they would be indifferent between the gamble and the certain amount $z$, given the values of $x_L$, $x_H$, $p_L$, and $p_H$ that are hypothesized in the survey. 
+
+Risk premium is defined as the difference between the expected value of the gamble and the certainty equivalent:
+
+$$
+\begin{align}
+\text{RiskPremium}\left(x_L, x_H, p_L, p_H\right) &=
+  E\left[X\right] - Z^{\ast}\left(x_L, x_H, p_L, p_H\right)\\
+\end{align}
+$$
+
+If the risk premium is positive, the individual is risk averse. Utility is such that, the individual prefers to receive less for certain than to face the gamble that has a higher expected value. If the risk premium is negative, the individual is risk loving. If the risk premium is zero, the individual is risk neutral.
+
+Clearly, the value of Risk Premium, which we can directly measure from the survey, is determined by the utility function, $U\left(X\right)$. It seems that it should be possible to back out the utility function that would rationalize the risk premium that we elicit from the survey for a particular individual, when combined with information on $x_l$, $x_H$, $p_L$, and $p_H$.
+
+Clearly and intuitively, whether the risk premium is positive or negative should relate to the curvature of the utility function. If we have a strictly increasing function $U$ that is convex, then that would seem to rationalize individuals with risk loving behaviors: they have increasing marginal utility of consumption, so the value of earning the next 10k is larger than the value of losing 10k. On the other hand, if we have a strictly increasing function $U$ that is concave, then that would seem to rationalize individuals with risk averse behaviors: they have decreasing marginal utility of consumption, so the value of earning the next 10k is smaller than the value of losing 10k.
+
+![risk_premium_crra_cara](_img/risk_premium_crra_cara.png)
+
+```python
+import numpy as np
+from matplotlib.patches import fancybboxpatch
+
+# draw a python graph that visualizes the risk premium, and certainty equivalent. 
+# specifically, draw two plots. 
+# 1. in both plots, the x-axis is consumption, and y-axis is utility
+# 2. in the first plot, draw a utility function that is strictly increasing and concave
+# 3. in the second plot, draw a utility function that is strictly increasing and convex
+# 4. in both plots, we highlight along the x-axis points x_l=2, x_h=10, and the expected value e[x]=6, given p_l=0.5, p_h=0.5. mark u(x_l), u(x_h), and u(e[x]) on the y-axis, and also mark e(u(x)) on the y-axis.
+# 5. along the x-axis, find the certainty equivalent z* such that u(z*)=e(u(x)), and mark z* on the x-axis.
+# 6. mark along the x-axis, using a underbrace the risk premium e[x]-z*
+import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
+
+# parameters
+x_l, x_h = 2, 10
+p_l, p_h = 0.5, 0.5
+e_x = p_l * x_l + p_h * x_h  # expected value = 6
+
+# create x values for plotting
+x = np.linspace(0.5, 12, 1000)
+
+# define utility functions
+def u_concave(x):
+    return np.sqrt(x)  # concave utility (risk averse)
+
+def u_convex(x):
+    return x**2  # convex utility (risk loving)
+
+# calculate utility values at key points
+u_concave_l = u_concave(x_l)
+u_concave_h = u_concave(x_h)
+u_concave_e_x = u_concave(e_x)
+e_u_concave = p_l * u_concave_l + p_h * u_concave_h
+
+u_convex_l = u_convex(x_l)
+u_convex_h = u_convex(x_h)
+u_convex_e_x = u_convex(e_x)
+e_u_convex = p_l * u_convex_l + p_h * u_convex_h
+
+# find certainty equivalents
+z_concave = e_u_concave**2  # inverse of sqrt
+z_convex = np.sqrt(e_u_convex)  # inverse of x^2
+
+# risk premiums
+rp_concave = e_x - z_concave
+rp_convex = e_x - z_convex
+
+# create subplots
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
+
+# plot 1: concave utility (risk averse)
+ax1.plot(x, u_concave(x), 'b-', linewidth=2, label='u(x) = √x')
+ax1.plot([x_l, x_h], [u_concave_l, u_concave_h], 'ro-', markersize=8, linewidth=2, alpha=0.7)
+ax1.axvline(x_l, color='red', linestyle='--', alpha=0.5)
+ax1.axvline(x_h, color='red', linestyle='--', alpha=0.5)
+ax1.axvline(e_x, color='green', linestyle='--', alpha=0.7)
+ax1.axvline(z_concave, color='orange', linestyle='--', alpha=0.7)
+
+ax1.axhline(u_concave_l, color='red', linestyle=':', alpha=0.5)
+ax1.axhline(u_concave_h, color='red', linestyle=':', alpha=0.5)
+ax1.axhline(u_concave_e_x, color='green', linestyle=':', alpha=0.7)
+ax1.axhline(e_u_concave, color='purple', linestyle=':', alpha=0.7)
+
+ax1.plot(x_l, u_concave_l, 'ro', markersize=8)
+ax1.plot(x_h, u_concave_h, 'ro', markersize=8)
+ax1.plot(e_x, u_concave_e_x, 'go', markersize=8)
+ax1.plot(z_concave, e_u_concave, 'o', color='orange', markersize=8)
+
+# add risk premium bracket for concave
+ax1.annotate('', xy=(z_concave, -0.3), xytext=(e_x, -0.3),
+            arrowprops=dict(arrowstyle='<->', color='red', lw=2))
+ax1.text((z_concave + e_x)/2, -0.5, f'risk premium\n{rp_concave:.2f}', 
+         ha='center', va='top', fontsize=10, color='red')
+
+ax1.set_xlabel('consumption (x)')
+ax1.set_ylabel('utility u(x)')
+ax1.set_title('risk averse (concave utility)')
+ax1.grid(true, alpha=0.3)
+ax1.set_xlim(0, 12)
+ax1.set_ylim(-0.8, 4)
+
+# add labels
+ax1.text(x_l, -0.1, f'x_l={x_l}', ha='center', va='top')
+ax1.text(x_h, -0.1, f'x_h={x_h}', ha='center', va='top')
+ax1.text(e_x, -0.1, f'e[x]={e_x}', ha='center', va='top', color='green')
+ax1.text(z_concave, -0.1, f'z*={z_concave:.2f}', ha='center', va='top', color='orange')
+
+ax1.text(-0.5, u_concave_l, f'u(x_l)={u_concave_l:.2f}', ha='right', va='center')
+ax1.text(-0.5, u_concave_h, f'u(x_h)={u_concave_h:.2f}', ha='right', va='center')
+ax1.text(-0.5, e_u_concave, f'e[u(x)]={e_u_concave:.2f}', ha='right', va='center', color='purple')
+
+# plot 2: convex utility (risk loving)
+ax2.plot(x, u_convex(x), 'b-', linewidth=2, label='u(x) = x²')
+ax2.plot([x_l, x_h], [u_convex_l, u_convex_h], 'ro-', markersize=8, linewidth=2, alpha=0.7)
+ax2.axvline(x_l, color='red', linestyle='--', alpha=0.5)
+ax2.axvline(x_h, color='red', linestyle='--', alpha=0.5)
+ax2.axvline(e_x, color='green', linestyle='--', alpha=0.7)
+ax2.axvline(z_convex, color='orange', linestyle='--', alpha=0.7)
+
+ax2.axhline(u_convex_l, color='red', linestyle=':', alpha=0.5)
+ax2.axhline(u_convex_h, color='red', linestyle=':', alpha=0.5)
+ax2.axhline(u_convex_e_x, color='green', linestyle=':', alpha=0.7)
+ax2.axhline(e_u_convex, color='purple', linestyle=':', alpha=0.7)
+
+ax2.plot(x_l, u_convex_l, 'ro', markersize=8)
+ax2.plot(x_h, u_convex_h, 'ro', markersize=8)
+ax2.plot(e_x, u_convex_e_x, 'go', markersize=8)
+ax2.plot(z_convex, e_u_convex, 'o', color='orange', markersize=8)
+
+# add risk premium bracket for convex
+ax2.annotate('', xy=(e_x, -8), xytext=(z_convex, -8),
+            arrowprops=dict(arrowstyle='<->', color='red', lw=2))
+ax2.text((z_convex + e_x)/2, -15, f'risk premium\n{rp_convex:.2f}', 
+         ha='center', va='top', fontsize=10, color='red')
+
+ax2.set_xlabel('consumption (x)')
+ax2.set_ylabel('utility u(x)')
+ax2.set_title('risk loving (convex utility)')
+ax2.grid(true, alpha=0.3)
+ax2.set_xlim(0, 12)
+ax2.set_ylim(-20, 120)
+
+# add labels
+ax2.text(x_l, -2, f'x_l={x_l}', ha='center', va='top')
+ax2.text(x_h, -2, f'x_h={x_h}', ha='center', va='top')
+ax2.text(e_x, -2, f'e[x]={e_x}', ha='center', va='top', color='green')
+ax2.text(z_convex, -2, f'z*={z_convex:.2f}', ha='center', va='top', color='orange')
+
+ax2.text(-0.5, u_convex_l, f'u(x_l)={u_convex_l:.0f}', ha='right', va='center')
+ax2.text(-0.5, u_convex_h, f'u(x_h)={u_convex_h:.0f}', ha='right', va='center')
+ax2.text(-0.5, e_u_convex, f'e[u(x)]={e_u_convex:.0f}', ha='right', va='center', color='purple')
+
+plt.tight_layout()
+plt.show()
+
+print(f"concave utility (risk averse):")
+print(f"  certainty equivalent z* = {z_concave:.3f}")
+print(f"  risk premium = e[x] - z* = {e_x} - {z_concave:.3f} = {rp_concave:.3f}")
+print(f"\nconvex utility (risk loving):")
+print(f"  certainty equivalent z* = {z_convex:.3f}")
+print(f"  risk premium = e[x] - z* = {e_x} - {z_convex:.3f} = {rp_convex:.3f}")
+```
+
+### Taylor approximation of expected utility and utility at certainty equivalent
+
+Again, remember we have data on risk premium from the survey. We want to use that information to back out information about the $U$ function. We proceed below to derive a relationship between risk premium, variance of the gamble, and the curvature of the utility function.
+
+First, starting with the utility equality:
+
+$$
+\begin{align}
+U(z^{\ast}) &= p_L \cdot U(x_L) + p_H \cdot U(x_H)
+\end{align}
+$$
+
+Let $\pi$ denote risk premium. Since $Z^{\ast} = E[X] - \pi$, we have:
+
+$$
+\begin{align}
+U(E[X] - \pi) &= p_L \cdot U(x_L) + p_H \cdot U(x_H)
+\end{align}
+$$
+
+Second, we approximate the expected utility function by taking a second-order Taylor expansion of $U(x_L)$ and $U(x_H)$ around $E[X]$:
+
+$$
+\begin{align}
+U(x_i) &\approx U(E[X]) + U'(E[X])(x_i - E[X]) + \frac{1}{2}U''(E[X])(x_i - E[X])^2
+\end{align}
+$$
+
+Substituting $U(x_l)$ and $U(x_h)$ into the expected utility, we have:
+
+$$
+\begin{align}
+p_L \cdot U(x_L) + p_H \cdot U(x_H) &\approx
+U(E[X]) \\
+&\quad + U'(E[X])\underbrace{[p_L(x_L - E[X]) + p_H(x_H - E[X])]}_{=0} \\
+&\quad + \frac{1}{2}U''(E[X])[p_L(x_L - E[X])^2 + p_H(x_H - E[X])^2]\\
+&= U(E[X]) + \frac{1}{2}U''(E[X])\text{Var}(X)
+\end{align}
+$$
+
+The first derivative term cancels out because $p_L(x_L - E[X]) + p_H(x_H - E[X]) = p_L \cdot x_L + p_H \cdot x_H - E[X] = E[X] - E[X] = 0$. And the third term also simplifies greatly because $p_L(x_L - E[X])^2 + p_H(x_H - E[X])^2 = \text{Var}(X)$.
+
+Third, using second order taylor approximation, we expand $U(E[X] - \pi)$ around $E[X]$:
+$$
+\begin{align}
+U(E[X] - \pi) &\approx U(E[X]) - \pi U'(E[X]) + \frac{1}{2}\pi^2 U''(E[X])\\
+&\approx U(E[X]) - \pi U'(E[X])
+\end{align}
+$$
+
+Above, we ignore the $\frac{1}{2}\pi^2 U''(E[X])$ term assuming that the risk premium $\pi$ is small. It is important to keep in mind that we are dealing with approximations that converges to equality as $\pi$ goes to zero. We face this tension between the survey experiment, where we presumably need to have large gaps in $x_L$ and $x_H$ to elicit meaningful responses from individuals, and the theoretical derivation here, where we need $\pi$ to be small for the approximation to be valid. This tension is there for any mapping between empirical survey/data to production functions, utility functions, and expected utility functions.
+
+Fourth, given our second order Taylor approximations, we can now approximate equate the two sides of our certainty equivalent equation:
+
+$$
+\begin{align}
+U(E[X]) - \pi U'(E[X]) &= U(E[X]) + \frac{1}{2}U''(E[X])\text{Var}(X)\\
+  -\pi U'(E[X]) &= \frac{1}{2}U''(E[X])\text{Var}(X)\\
+  \frac{\pi \cdot 2}{\text{Var}\left(X\right)} &= -\frac{U''(E[X])}{U'(E[X])}
+\end{align}
+$$
+
+The $U(E[X])$ terms cancel out on both sides. Rearranging the equation, we have derived a relationship between risk premium, variance of the gamble, and the curvature of the utility function. We call negative one times the ratio of second derivative to first derivative the **local coefficient of absolute risk aversion** at point $E[X]$.
+
+We observe $\pi$ from the survey, we can calculate $\text{Var}(X)$ given $x_L$, $x_H$, $p_L$, and $p_H$. Therefore, we can back out the local coefficient of absolute risk aversion at point $E[X]$.
+
+### Absolute and relative risk aversion
+
+In addition to absolute risk aversion, we can also define relative risk aversion:
+
+$$
+\begin{align}
+\text{coefficientOfAbsoluteRiskAversion} &= -\frac{ U''(w)}{U'(w)}\\
+\text{coefficientOfRelativeRiskAversion} &= -\frac{w \cdot U''(w)}{U'(w)}
+\end{align}
+$$
+
+The coefficient of relative risk aversion is the elasticity of the marginal utility with respect to wealth/consumption level $w$. The difference between absolute and relative risk aversion is that absolute risk aversion measures the instantaneous rate of change in marginal utility, while relative risk aversion measures the percentage change in marginal utility for a percentage change in wealth/consumption.
+
+*Section corrections thanks to*:
+
+- Aleksandr Smolin, 2025-12-03 14:23:33
+
+### Local result and global relations, CARA utility
+
+Given our local survey information, which now provides us with local information on absolute and relative risk aversion at point $E[X]$, can we back out the entire utility function? Yes, if we are willing to assume that the local relationship holds globally. Specifically, if we assume that for any $w$, we will always have the same coefficient of absolute risk aversion, or the same coefficient of relative risk aversion, then we can solve for the utility function as an ordinary differential equation.
+
+If $-\frac{U''(x)}{U'(x)} = \alpha$, we have constant absolute risk aversion. Solving for $U$, we first have:
+
+$$
+\begin{align}
+\frac{U''(x)}{U'(x)} &= -\alpha\\
+\frac{d}{dx}\ln(U'(x)) &= -\alpha
+\end{align}
+$$
+
+Second, we integrate over $x$ to find marginal utility:
+
+$$
+\begin{align}
+\ln(U'(x)) &= -\alpha x + C_1\\
+U'(x) &= C_2 e^{-\alpha x}
+\end{align}
+$$
+
+where $C_2 = e^{C_1}$ is a positive constant. Third, we integrate again to find utility:
+
+$$
+\begin{align}
+U(x) &= \int C_2 e^{-\alpha x} dx\\
+&= -\frac{C_2}{\alpha} e^{-\alpha x} + C_3\\
+&= A e^{-\alpha x} + B
+\end{align}
+$$
+
+Note that utility's scale and location do not matter, so $A = -\frac{C_2}{\alpha}$ and $B = C_3$ can be any constants as long as $A < 0$ to ensure that $U'(x) > 0$. Note that this is also called the exponential utility function, and CARA utility. This is convenient to work with because the derivatives of exponential functions are easy to compute. The underlying assumption here is that the instantaneous rate of change in marginal utility is constant, regardless of the level of wealth/consumption. Because of this assumption, the level of wealth/consumption does not affect the individual's attitude towards risk.
+
+### Local result and global relations, CRRA utility
+
+Proceeding as in the last section, now assume that for any $w$, we will always have the same coefficient of relative risk aversion, then we can solve for the utility function as an ordinary differential equation.
+
+If $-\frac{U''(x)\cdot x}{U'(x)} = \gamma$, we have constant relative risk aversion. Solving for $U$, we first have:
+
+$$
+\begin{align}
+-\frac{x \cdot U''(x)}{U'(x)} &= \gamma\\
+\frac{U''(x)}{U'(x)} &= -\frac{\gamma}{x}\\
+\frac{d}{dx}\ln(U'(x)) &= -\frac{\gamma}{x}
+\end{align}
+$$
+
+Second, integrating to find marginal utility, we have:
+
+$$
+\begin{align}
+\ln(U'(x)) &= -\gamma \ln(x) + C_1\\
+\ln(U'(x)) &= \ln(x^{-\gamma}) + C_1\\
+U'(x) &= C_2 x^{-\gamma}
+\end{align}
+$$
+
+Where $C_2 = e^{C_1}$ is a positive constant. Third, integrating again to find utility:
+
+For $\gamma \neq 1$:
+$$
+\begin{align}
+U(x) &= \int C_2 x^{-\gamma} dx\\
+&= C_2 \frac{x^{-\gamma+1}}{-\gamma+1} + C_3\\
+&= \frac{C_2}{1-\gamma} x^{1-\gamma} + C_3
+\end{align}
+$$
+
+The value of $C_2$ must be positive to ensure that $U'(x) > 0$, but the scale and location of utility do not matter, so $C_2$ and $C_3$ can be any constants as long as $C_2 > 0$. When $\gamma = 1$, we have log utility:
+
+$$
+\begin{align}
+U(x) &= \int C_2 x^{-1} dx\\
+&= C_2 \ln(x) + C_3
+\end{align}
+$$
+
+Under CRRA utility, we are assuming that the percentage change in marginal utility for a percentage change in wealth/consumption is constant, regardless of the level of wealth/consumption. Because of this, the level of wealth/consumption does affect the individual's attitude towards risk, however, the proportional allocation of resources to risky investments when both safe and risky investments are available does not depend on the level of wealth/consumption.

@@ -1,0 +1,125 @@
+## Binary preference to real-valued utility function
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Real-valued utility function mapping from goods space to real line
+
+Individuals have preferences over elements of the consumption set. Each element of the consumption set can be summarized by a bundle/vector of characteristics quantified in the $\mathbb{R}^n_+$ space. Utility functions give economists a shortcut: rather than getting lost in $n$-dimensional characteristics/commodity/consumption-set space, we dimension reduce to the real numbers, and use this single dimension to capture our relative preferences over the rich array of elements in our consumption set.
+
+Given some consumption bundle $x \in \mathbb{R}^N_+$, the real-valued utility function $u: \mathbb{R}^N_+ \rightarrow \mathbb{R}$ that represents the binary preference relationship $\precsim$, assigns a unique value to $x$ along the real line, such that for alternative bundle $\widehat{x} \in \mathbb{R}^{N}_+$, $u(\widehat{x}) \le u(x)$, if and only if $\widehat{x} \precsim x$.
+
+> Theorem: a real-valued function that represents the binary preference relations exists if preferences satisfy completeness, transitivity, continuity, and strict monotonicity axioms
+
+### Proof strategy
+
+A proof has segments/steps. Each segment has inputs and outputs. The final segment leads to the theorem's conclusion. The inputs for each segment are either assumptions or results from prior steps. Sometimes, we might not understand all segments of a proof, or maybe we have not yet fully proven prior segments, but we can still proceed to work on later segments.
+
+If not all assumptions are used, that means some assumptions are stronger than needed for the results and can be weakened. 
+
+In this proof, we have the following segments/steps:
+
+1. Definition, define a ray of consumption bundles defined by a real-scalar value, to compare all alternative bundles against.
+2. Use "completeness" to divide all components of array of bundles on the ray into two sets: those weakly preferred to $x$ and those that $x$ is weakly preferred to.
+3. Use "strict monotonicity" to show that all elements of the first set are weakly preferred to all elements of the second set.
+4. Use "continuity" to show that both sets are closed, and thus have maximum and minimum elements, respectively.
+5. Use set intersection to define the set of bundles on the ray that are indifferent to $x$, and show that this set is non-empty.
+6. Use "strict monotonicity" to show that the set of bundles on the ray that are indifferent to $x$ is a singleton set.
+7. Use the unique scalar value on the ray that is indifferent to $x$ to define the utility function, and use "transitivity" and "strict monotonicity" to show that the utility function represents the binary preference relation.
+
+### Using completeness, transitivity, continuity, and strict monotonicity to construct a real-valued utility function that represents binary preference relations
+
+First, let $e$ be an element of the consumption set, $e \in \mathbb{R}^{N}_{++}$ and $e = \left(e_1, e_2, \dots, e_{N-1}, e_N \right)$ where $e_j\in \mathbb{R}_{++}$ for all $j \in \left\{1,2, \dots, N-1, N\right\}$. We define the continuum of consumption bundles that spans in the direction of $e$ from the origin as $\mathcal{E} = \left\{ k \cdot e \mid k \in \mathbb{R}_+ \right\}$, $\mathcal{E}$ is the ray from the origin that shoots through $e$.
+
+Without loss of generality, we can pick $e_j=1$ for all $j \in \left\{1,2, \dots, N-1, N\right\}$, such that $e = \left(1, 1, \dots, 1, 1\right)$ and the continuum of consumption bundles that spans in the direction of $e$ from the origin is $\mathcal{E} = \left\{ k \cdot e \mid k \in \mathbb{R}_+ \right\} = \left\{ \left(k, k, \dots, k, k\right) \mid k \in \mathbb{R}_+ \right\}$.
+
+Second, by **completeness**, for any bundle $x \in \mathbb{R}^{N}_+$, and for any bundle on the ray $k \cdot e \in \mathcal{E}$, either $x \precsim k \cdot e$ or $k \cdot e \precsim x$. We define two sets, set A consists of all elements of the ray that $x$ is weakly preferred to, and set B are all elements of the ray that are weakly preferred to $x$. Specifically, we have:
+
+$$
+\begin{align*}
+A(x) = \left\{ k \cdot e \in \mathcal{E} \mid k \cdot e \precsim x \right\}\\
+B(x) = \left\{ k \cdot e \in \mathcal{E} \mid x \precsim k \cdot e \right\}
+\end{align*}
+$$
+
+Third, by **strict monotonicity**, we know that for any two bundles on the ray, $k_1 \cdot e$ and $k_2 \cdot e$, if $k_1 < k_2$, then $k_1 \cdot e \prec k_2 \cdot e$. This means that all elements of $B(x)$ are weakly preferred to all elements of $A(x)$. We also know that both sets $A(x)$ and $B(x)$ are non-empty. Specifically, by **strict monotonicity**, there exists some sufficiently large $k^{high} \in \mathbb{R}_+$ such that $k_{j} \ge x_{j}$ for all $j$, which means that $k^{high} \cdot e \in B(x)$, thus $B(x)$ is non-empty. Similarly for $A(x)$. 
+
+Fourth, by the **continuity** axiom of preference, we know that both sets $A(x)$ and $B(x)$ are closed sets along the ray $\mathcal{E}$. (The continuity axiom states that any "at least as good as" and "no better than" sets with respect to $x\in \mathbb{R}^{N}_+$ are closed.) Given that the set $A(x)$ is closed and bounded above (by elements of $B$), it has a maximum element, call this element $k^{A(x),max} \cdot e$. Similarly, given that the set $B$ is closed and bounded below (by elements of $A$), it has a minimum element, call this element $k^{B(x), min} \cdot e$.
+
+Fifth, by definition, the intersection of $A$ and $B$ is the set of points on the ray that are **indifferent** to $x$, specifically:
+
+$$
+\begin{align}
+C(x) = A(x) \cap B(x) = \left\{ k \cdot e \in \mathcal{E} \mid 
+k \cdot e \sim x
+ \right\}
+\end{align}
+$$
+
+The intersection of two closed sets is also a closed set. Thus, the intersection $A(x) \cap B(x)$ is a closed set along the ray $\mathcal{E}$, between the $k^{B(x), min} \cdot e$ and $k^{A(x), max} \cdot e$, specifically:
+
+$$
+\begin{align}
+C(x) = \left\{
+   k \cdot e \in \mathcal{E} \mid 
+  k \in \left[k^{B(x),min} , k^{A(x),max}\right]
+   \right\}
+\end{align}
+$$
+
+For $C(x)$ to be non-empty, we need to show that $k^{B(x), min} \le k^{A(x), max}$. Suppose not, i.e., suppose $k^{B(x), min} > k^{A(x), max}$, then there is a gap between the two sets A and B. This means that there exists some $\widetilde{k} \in \mathbb{R}_+$ such that $k^{A(x), max} < \widetilde{k} < k^{B(x), min}$, which means that $\widetilde{k} \cdot e \notin A(x)$ and $\widetilde{k} \cdot e \notin B(x)$. This contradicts the **completeness** axiom of preference. Thus, we must have $k^{B(x), min} \le k^{A(x), max}$, which means that the intersection set $C(x)$ is non-empty.
+
+Sixth, we only have a "real-valued" function if preference for some bundle is mapped to a unique scalar value; it is not a function, if there is a set of scalar values that the bundle maps to. Hence, we need to have $C(x)$ not only being non-empty, but also be a singleton set. Specifically, this means $k^{B(x), min} = k^{A(x), max}$. Suppose not, i.e., suppose $k^{B(x), min} < k^{A(x), max}$, then there exists some $\widehat{k} \in \mathbb{R}_+$ such that $k^{B(x), min} < \widehat{k} < k^{A(x), max}$, which means that $\widehat{k} \cdot e \in C(x)$, and thus $\widehat{k} \cdot e \sim x$. By **strict monotonicity**, for all $k > \widehat{k}$, we have $k \cdot e \succ x$, which contradicts that $k^{A(x), max} \cdot e \sim x$. 
+
+Seventh, now we can use the values of $k$ to characterize the real-valued utility function. Suppose we have bundles $x, \widehat{x} \in \mathbb{R}^{N}_+$, and their corresponding unique scalar values on the ray are $k_x$ and $k_{\widehat{x}}$, such that $x \sim k_x \cdot e$ and $\widehat{x} \sim k_{\widehat{x}} \cdot e$. We define the utility function as:
+
+$$
+\begin{align}
+u(x) = k_x\\
+u(\widehat{x}) = k_{\widehat{x}}
+\end{align}
+$$
+
+By **transitivity**, when $\widehat{x} \precsim x$, we have:
+
+$$
+\begin{align}
+\begin{gathered}
+k_{\widehat{x}} \cdot e \sim \widehat{x} \precsim x \sim k_x \cdot e\\
+k_{\widehat{x}} \cdot e \precsim  k_x \cdot e\\
+\end{gathered}
+\end{align}
+$$
+
+By **strict monotonicity**, this implies that:
+
+$$
+\begin{align}
+\begin{gathered}
+\Rightarrow u(\widehat{x}) = k_{\widehat{x}} \le k_x = u(x)\\
+\Rightarrow u(\widehat{x}) \le u(x)\\
+\end{gathered}
+\end{align}
+$$
+
+Since the theorem is an "if and only if" statement, we also need to show the reverse direction. When $u(\widehat{x}) \le u(x)$, we have:
+
+$$
+\begin{align}
+\begin{gathered}
+u(\widehat{x}) = k_{\widehat{x}} \le k_x = u(x)\\
+k_{\widehat{x}} \cdot e \precsim  k_x \cdot e\\
+\Rightarrow \widehat{x} \sim k_{\widehat{x}} \cdot e \precsim k_x \cdot e \sim x\\
+\Rightarrow \widehat{x} \precsim x\\
+\end{gathered}
+\end{align}
+$$
+
+We have shown that the utility function $u: \mathbb{R}^{N}_+ \rightarrow \mathbb{R}$ represents the binary preference relation $\precsim$. Note that this function is not unique. In step one, we picked $e_j=1$ for all $j \in \left\{1,2, \dots, N-1, N\right\}$, but $e\in \mathbb{R}^{N}_{++}$ can be any vector with strictly positive elements. Different choices of $e$ lead to different utility functions that represent the same binary preference relation.
+
+Note that we can additionally show that the real-valued utility function constructed above is continuous as well.

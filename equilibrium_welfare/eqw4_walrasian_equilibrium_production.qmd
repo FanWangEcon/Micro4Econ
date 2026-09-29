@@ -1,0 +1,200 @@
+## Walrasian equilibrium with production
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Goods and individuals
+
+Suppose we have eight goods, let's index these with $k$ from 1 through $N$, where $N=8$. A bundle of goods is $\mathbf{x} = \left(x_1, x_2, \ldots, x_N\right)$. These goods can be physical goods, and can also be time, which is an input for production (work time) and also input for utility (leisure time).
+
+We use superscript to denote individual j, so individual j's bundle of goods is $\mathbf{x}^j = \left(x^j_1, x^j_2, \ldots, x^j_N\right)$. We have $J$ consumers, the set of consumers is $\mathcal{J} = \left\{1, 2, \ldots, J\right\}$.
+
+Rather than thinking about these as 8 goods, these can be re-interpreted as 2 goods over 2 times over 2 states of the world. In a world with perfect information, perfect monitoring, and where any state-contingent claims (financial products) can be traded, these (8 goods or 2 goods x 2 times x 2 states) are equivalent. If individuals can only save with a bond that generates the same return in all states of the world, markets are "incomplete", because this bond will not pay off differently in different states of the world.
+
+### Individual's resources and the utility maximization problem
+
+Where do these goods come from? They can come from endowments, which have already been produced. $\mathbf{e}^j = \left(e^j_1, e^j_2, \ldots, e^j_N\right)$ is individual $j$'s endowment vector over the $N$ goods.
+
+Additionally, the economy might produce new goods. Suppose we have $I$ firms, indexed with $i$ from 1 through $I$, and the set of firms is $\mathcal{I} = \left\{1, 2, \ldots, I\right\}$. Each firm has a production function that transforms inputs into outputs.
+
+Let's define the ownership in these firms, each individual $j$ owns a share $\theta_{ji}$ of firm $i$, where $\sum_{j=1}^J \theta_{j i} = 1$ for all $i$, and $\theta_{j i} \geq 0$ for all $j$ and $i$.
+
+Given prices for each good, the resources available for our individuals arise from two sources: income from endowments and income from firms profits. Note that a part of the endowment is time endowment, so income from endowment can include wage income if the individual sells labor time.
+
+Let $\mathbf{p}$ be the vector of prices for the $N$ goods, then individual $j$'s income is:
+
+$$
+\begin{aligned}
+  \Omega^j\left(
+    \mathbf{p}, 
+    \left\{ \theta_{j i} \right\}_{i=
+    1}^I, 
+    \left\{ \pi^i \right\}_{i=1}^I
+  \right) = \mathbf{p} \cdot \mathbf{e}^j + \sum_{i=1}^I \theta_{j i} \cdot \pi^i (\mathbf{p})
+\end{aligned}
+$$
+
+Note that the profit $\pi^i (\mathbf{p})$ for firm $i$ is the profit function (given optimal choices). It's a function of prices only, because the firm optimally chooses its inputs and outputs to maximize profit given prices.
+
+So now, the utility maximization problem for individual $j$, in a setting with endowments and production, can be written as:
+
+$$
+\begin{aligned}
+\begin{gathered}
+  \max_{\mathbf{x}} \quad u^j\left(\mathbf{x}\right) \\
+  \text{s.t.} \quad \mathbf{p} \cdot \mathbf{x} 
+  \leq \Omega^j\left(
+    \mathbf{p}, 
+    \left\{ \theta_{j i} \right\}_{i=1}^I , 
+    \left\{ \pi^i \right\}_{i=1}^I
+    \right)
+\end{gathered}
+\end{aligned}
+$$
+
+$u^j\left(\mathbf{x}^j\right)$ can be the utility for individual $j$ over goods from one period of time, or the utility over goods from multiple periods and states of the world.
+
+### The firm's production plans and production possibility set
+
+We have already learned about production function, now we generalize the idea. A firm maps inputs to outputs, we developed specific parametric functional forms for the firm's problem, but more generally, a firm is a technology that converts multiple inputs to perhaps multiple outputs.
+
+Given a $N$ vector of goods, some goods might be inputs that a firm takes, and other goods are outputs that a firm generates. We define a "production plan" as $\mathbf{y} = (y_1, y_2, ..., y_N)$, where $y_k > 0$ means good k is produced (output) for the firm, and $y_k < 0$ means good k is used as an input. If $y_k=0$, then this input is not involved in the firm's production process. Using our firm index notation, we have, for firm $i$, the production plan:
+
+$$
+\begin{aligned}
+  \mathbf{y}^i = \left(y^i_1, y^i_2, \ldots, y^i_N\right)
+\end{aligned}
+$$
+
+We denote the set of all production plans that firm $i$ can choose from is denoted as $Y^i \subset \mathbb{R}^N$. Suppose $N=2$, and we have a Cobb-Douglas production function with labor as the only input and there is a single output, the set of all production plans is:
+
+$$
+\begin{aligned}
+  Y^i = \left\{(y_1, y_2) \mid y_2 \leq A^i ( - y_1 )^{\alpha^i}, \quad y_1 \leq 0 \right\}
+\end{aligned}
+$$
+
+Where $y_1$ is labor input (negative) and $y_2$ is output (positive), and $A^i>0$ and $0<\alpha^i<1$ are firm-specific parameters of the production function. $Y^i$ is the set of all feasible production plans for firm $i$, it is the production possibility set for firm $i$.
+
+We can furthermore, define the aggregate production possibility of the whole economy, which is the sum of individual firms' production possibility sets:
+
+$$
+\begin{aligned}
+  Y = \left\{\sum_{i=1}^I \mathbf{y}^i \mid \mathbf{y}^i \in Y^i \quad \forall i = 1, 2, \ldots, I\right\}
+\end{aligned}
+$$
+
+### The firm's production plans and succinct expression of the profit maximization problem
+
+Previously, using $w$ for wage and $l$ for labor inputs and $p$ for the output price, we would have written the firm's profit maximization problem as:
+
+$$
+\begin{aligned}
+\begin{gathered}
+\max_{l \geq 0} \quad p \cdot A_i \cdot l^{\alpha_i} - w \cdot l
+\end{gathered}
+\end{aligned}
+$$
+
+Given our new production plan notations, the firm's profit maximization problem, with only labor input, can be now written equivalently as:
+
+$$
+\begin{aligned}
+\begin{gathered}
+\max_{y_1 < 0} \quad 
+p_2 \cdot y_2 - p_1 \cdot \left(- y_1\right) \\
+\text{where} \quad
+y_2 = A_i \left(- y_1\right)^{\alpha_i}
+\end{gathered}
+\end{aligned}
+$$
+
+Alternatively and more succinctly, we can express the objective function as the product of the price and the production plan vector, and the choice set as the production possibility set:
+
+$$
+\begin{aligned}
+\begin{gathered}
+\pi^{i}\left(\mathbf{p}\right) = 
+\max_{\mathbf{y} \in Y^i}
+\thinspace
+\mathbf{p} \cdot \mathbf{y}
+\end{gathered}
+\end{aligned}
+$$
+
+$\pi^{i}\left(\mathbf{p}\right)$ is the profit function for firm $i$, which gives the maximum profit that firm $i$ can achieve given prices $\mathbf{p}$ and the production possibility set $Y^i$. 
+
+### Excess demand and labor input example
+
+We now define excess demand for good $k$ as the total demand for good $k$ across all individuals minus the sum of total endowment of good $k$ and the total output of good $k$ from all firms:
+
+$$
+\begin{aligned}
+  Z_k(\mathbf{p}) = \sum_{j=1}^J x^j_k\left(\mathbf{p}\right) 
+  - \sum_{j=1}^J e^j_k - \sum_{i=1}^I y^i_k(\mathbf{p})
+\end{aligned}
+$$
+
+$x^j_k\left(\mathbf{p}\right)$ is individual $j$'s demand for good $k$ given prices $\mathbf{p}$, and $y^i_k(\mathbf{p})$ is firm $i$'s supply (if positive) or demand (if negative) of good $k$ given prices $\mathbf{p}$.
+
+We now build on our labor input and output example. In an economy with only two goods, time (good 1) and consumption (good 2), we have two excess demands equations. The inputs to the utility function are leisure time (good 1) and consumption good (good 2), and the input to the production function are labor time (good 1) and the output is consumption good (good 2).
+
+Suppose the endowment of the consumption good is zero, $e^1_2 = 0$, and the endowment of labor time is 24 hours, $e^1_1 = 24$. Given prices $\mathbf{p}$, if the firm demands 9 hours of labor time, $y^1_1(\mathbf{p}) = -9$, and the individual demands 16 hours of leisure time, then we have excess demand for the time good:
+
+$$
+\begin{aligned}
+  Z_1(\mathbf{p}) &= 16 - 24 - (-9) = +1
+\end{aligned}
+$$
+
+Suppose $A^1 = 1$ and $\alpha^1 = 0.5$, then the firm's output is $y^1_2 = 1 \cdot (9)^{0.5} = 3$. At $\mathbf{p}$, if the individual demands 2 units of consumption good, then we have excess supply of the consumption good:
+
+$$
+\begin{aligned}
+  Z_2(\mathbf{p}) &= 2 - 0 - 3 = -1
+\end{aligned}
+$$
+
+### Walrasian equilibrium with production definition
+
+Given (a) the vectors of endowment $\left\{e^j\right\}_{j \in \mathcal{J}}$, (b) the vectors of firm ownership shares $\left\{\left\{\theta_{ji}\right\}_{i \in \mathcal{I}}\right\}_{j \in \mathcal{J}}$ (we take these shares as given), (c) the individual-specific utility functions $\left\{u^j\right\}_{j \in \mathcal{J}}$, and (d) the firm-specific production possibility sets $\left\{Y^i\right\}_{i \in \mathcal{I}}$, a Walrasian equilibrium with production consists of demands $\left\{\mathbf{x}^{j*}\right\}_{j \in \mathcal{J}}$, production plans $\left\{\mathbf{y}^{i*}\right\}_{i \in \mathcal{I}}$, and prices $\mathbf{p}^*$ such that:
+
+1. Firm optimality. For each firm $i \in \mathcal{I}$, the production plan $\mathbf{y}^{i*}$ maximizes their profit given the prices: 
+
+$$
+\begin{align}
+\begin{gathered}
+\mathbf{y}^{i*} = \arg\max_{\mathbf{y} \in Y^i} \thinspace \mathbf{p}^* \cdot \mathbf{y}.
+\end{gathered}
+\end{align}
+$$
+ 
+2. Individual/household optimality. For each individual $j \in \mathcal{J}$, the allocation $\mathbf{x}^{j*}$ maximizes their utility given their budget constraint, which is a function of the profit $\left\{ \pi^{i} \left(\mathbf{p}^{\ast}\right) \right\}_{i=1}^I$:
+
+$$
+\begin{align}
+\begin{gathered}
+\mathbf{x}^{j*} = 
+\argmax_{\mathbf{x}} \thinspace u^j\left(\mathbf{x}\right)\\ 
+\quad \text{s.t.:} \quad \mathbf{p}^* \cdot \mathbf{x} \leq \Omega^j\left(\mathbf{p}^*, 
+\left\{ \theta_{j i} \right\}_{i=1}^I, 
+\left\{ \pi^{i} \left(\mathbf{p}^{\ast}\right) \right\}_{i=1}^I
+\right)
+\end{gathered}
+\end{align}
+$$
+
+3. Market clearing. For each good $k = 1, 2, \ldots, N$, excess demand is zero:
+
+$$
+\begin{aligned}
+  Z_k(\mathbf{p}^*) = 0 \quad \forall k = 1, 2, \ldots, N
+\end{aligned}
+$$
+
+Endowments, firm ownership shares, individual utility functions, and firm production possibility sets are exogenously given and jointly induce the equilibrium prices and quantities in this economy with production.

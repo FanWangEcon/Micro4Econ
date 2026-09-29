@@ -1,0 +1,7 @@
+# Utility Functions
+
+CES utility with fixed costs, and quasilinear utility.
+
+{{< include cutil1_ces_utility_without_with_fixedcosts.qmd >}}
+
+{{< include cutil2_quasilinear_utility_utilmax_expmin.qmd >}}

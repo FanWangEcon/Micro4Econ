@@ -1,0 +1,225 @@
+## Entrepreneurial occupational choice
+
+There is a bifurcation between the individual/household's and the firm's problem. But firms arise endogenously when individuals/households make the decision to hire others.
+
+### State variables and choices variables
+
+There are $T$ periods, at the start of each period we know:
+
+- $a_t$ amount of savings/borrowing at the start of a period.
+- $\epsilon_t$ entrepreneurial-productivity shock, random unobserved by econometrician, but known by the individual.
+- $\Lambda$ entrepreneurial-productivity type, permanent and unobserved by econometrician, but known by the individual
+
+An individual makes these choices:
+
+- $o_t$: chooses to be a firm operator or not
+- $k_t$: capital rented, static choice, a choice when operating a firm
+- $l_t$: labor units hired, static choice, a choice when operating a firm
+- $a_{t+1}$: dynamic savings and borrowing, endogenous asset state for next period
+
+The production function is $f(\Lambda, \epsilon_t, k_t, l_t)$, and suppose that:
+
+- $\frac{df}{d\Lambda} > 0$: higher talent higher output.
+- $\frac{df}{d\epsilon_t} > 0$: higher productivity shock, higher output.
+- $\frac{d^2f}{d\epsilon_t d\Lambda} > 0$: higher talent even more productive with higher productivity shock.
+
+Let $u(c_t)$ be the per-period utility function, which is increasing in consumption. 
+
+### The resource maximization problem 
+
+There is only one period. We do not need time subscripts. We are assuming that this individual either has time to work for others or will use his time to run a business ($e=1$). If this person runs a business, he can choose to potentially rent capital and hire labor (he might or might not depending on his production function). 
+
+This individual's utility maximization problem can be divided into two parts, first we consider the individual's current period resource maximization problem. We denote resources by $\Omega$. The individual, by choosing over occupations and inputs, maximizes current resources available for consumption and savings:
+
+$$
+\begin{gathered}
+  \Omega^{\ast}\left(a, \Lambda, \epsilon\right) = 
+  \max_{
+    \begin{array}{c}
+      e \in\left\{0, 1\right\}\\
+      k \in \mathcal{R}_+\\
+      l \in \mathcal{R}_+
+    \end{array}
+  }
+  \left(
+  \begin{array}{c}
+  \underbrace{\left(1-e\right) \cdot w}_{
+    \text{Wage income if work: } e=0
+  }\\ 
+   + 
+  \underbrace{e\cdot \left(
+    p \cdot f\left(\Lambda, \epsilon, k, l\right)
+    - l \cdot w - k \cdot \left(r + \delta\right)
+  \right)}_{
+    \text{Profit if run business: } e=1
+  } \\ 
+  + \underbrace{a \cdot (r+1)}_{\text{Endowed principals and interests.}}
+  \end{array}
+  \right)\\
+  v\left(a, \Lambda, \epsilon\right) = u\left(c^{\ast}\left(a, \Lambda, \epsilon\right)\right)
+\end{gathered}
+$$
+
+### Profit maximization and occupational choice
+
+The current period resource maximization problem can be solved in two stages. First, solve for the profit function, $\pi^{\ast}\left(\Lambda, \epsilon_t\right)$:
+
+$$
+\begin{align}
+  \pi^{\ast}\left(\Lambda, \epsilon\right) = 
+  \max_{k,l} 
+  p \cdot f(\Lambda, \epsilon, k, l) - l \cdot w - k \cdot \left(r + \delta\right)
+\end{align}
+$$
+
+Then we can solve for whether $e=1$ or $e=0$ is preferred. The maximum resource level is equal to:
+
+$$
+\begin{align}
+  \Omega^{\ast}\left(a, \Lambda, \epsilon\right) 
+  =& 
+  \max_{
+      e \in\left\{0, 1\right\}
+  }
+  \left(1-e\right) \cdot w   + 
+  e\cdot\pi^{\ast}\left(\Lambda, \epsilon\right) + a \cdot (r+1)\\
+  =& w + a\cdot \left(r+1\right) + \max_{
+      e \in\left\{0, 1\right\}
+  }
+  e \cdot \left(
+    \pi^{\ast}\left(\Lambda, \epsilon\right)
+    - w
+  \right) \\
+  =&w + a\cdot \left(r+1\right) + 
+  \underbrace{\max\left\{0, 
+    \pi^{\ast}\left(\Lambda, \epsilon\right)
+    - w \right\}}_{
+      \text{Entrepreneurial excess-wage gain}
+      }\\
+\end{align}
+$$
+
+Let $\epsilon^{\ast}\left(\Lambda\right)$ be the threshold value of shock where $\pi^{\ast}\left(\Lambda, \epsilon^{\ast}\right) = w$, then:
+
+$$
+\begin{align}
+  e^{\ast}\left(\Lambda, \epsilon\right) 
+  =& 
+  \begin{cases}
+      0 & \text{if }  \epsilon \le \epsilon^{\ast}\left(\Lambda\right)  \\
+      1 & \text{if }  \epsilon > \epsilon^{\ast}\left(\Lambda\right)
+  \end{cases}
+\end{align}
+$$
+
+Firms arise endogenously in this setting, with each individual making her own decision about whether to work for others or to hire others to work. The wage rate along with the interest rate can be equilibrium objects that are jointly determined by the distribution of entrepreneurial productivity type $F(\Lambda)$, the distribution of entrepreneurial productivity shocks $F(\epsilon)$, and the selection of individuals into entrepreneurship.
+
+### The dynamic savings problem
+
+Now we write down the dynamic savings problem. One of the very convenient thing here is that we have a dynamic problem overall, dynamic in savings, however, our occupational choice and firm's problem is static. This allows us to easily solve the problem in stages.
+
+Note that below we are only putting the savings choice (constrained to be positive for savings) below the max symbol. Our entrepreneurial occupational choice and firm's problem are embedded in $\Omega^{\ast}\left(a_t, \Lambda, \epsilon_t\right)$, which captures static within-period problems that impact resource availability 
+
+$$
+\begin{align}
+\begin{gathered}
+V_t\left(a_t, \epsilon_t, \Lambda\right) = 
+\max_{
+  \begin{array}{c}
+    a_{t+1} \in \mathcal{R}_+ \\
+  \end{array}
+}
+u\left(c_t\right) + 
+\beta\cdot
+\int_{\epsilon_{\text{min}}}^{\epsilon_{\text{max}}} 
+V_{t+1}\left(a_{t+1}, \epsilon_{t+1}, \Lambda\right)\cdot
+f\left(\epsilon_{t+1}\mid \epsilon_{t}\right)\cdot
+d\epsilon_{t+1}\\
+c_t + a_{t+1} = \Omega^{\ast}\left(a_t, \Lambda, \epsilon_t\right)\\
+\end{gathered}
+\end{align}
+$$
+
+Now we have a model that endogenously generate savings distributions, entrepreneurial occupational choices, distribution of firm sizes, many of the most important components of the whole economy. Furthermore, in this setting, the individual is supplying labor to other entrepreneurs when she is not running her own business and supplying savings to banks to be lent to entrepreneurs. The entrepreneurs are demanding labor and capital.
+
+With the ingredients here, we have set up a dynamic general equilibrium model and can proceed to solve for distributions of wealth, firm sizes, occupational choices, and equilibrium labor and capital prices. All these induced by (endogenous to) the distribution of productivity types and shocks as well as preference (utility function) and technology (production function) parameters.
+
+### Separating $V^{e}$ and $V^{w}$
+
+We now rewrite the dynamic problem, distinguishing between the discrete occupation choice problem and the continuous asset choice problem. Let $V^e_t$ bet the value function for the entrepreneur at time $t$, and let $V^w_t$ be the value function for the wage worker at time $t$. Let's also assume that the shock process is iid and there is no serial correlation. This is just a more detailed version of what we have already written down, this version highlights the occupational choice more clearly.
+
+We first have, for $V^{e}_t$:
+
+$$
+\begin{align}
+\begin{gathered}
+V^e_t\left(a_t, \epsilon_t, \Lambda\right) = 
+\max_{
+  \begin{array}{c}
+    a_{t+1} \in \mathcal{R}_+ \\
+  \end{array}
+}
+u\left(c_t\right) + 
+\beta\cdot\int_{\epsilon_{\text{min}}}^{\epsilon_{\text{max}}} 
+V_{t+1}\left(a_{t+1}, \epsilon_{t+1}, \Lambda\right)\cdot
+f\left(\epsilon_{t+1}\right)\cdot
+d\epsilon_{t+1}\\
+c_t + a_{t+1} = 
+a_t \cdot \left(1+r\right) + 
+\pi^{\ast}\left(\Lambda, \epsilon_t\right)\\
+\end{gathered}
+\end{align}
+$$
+
+Then, for $V^{w}_t$:
+
+$$
+\begin{align}
+\begin{gathered}
+V^w_t\left(a_t, \Lambda\right) = 
+\max_{
+  \begin{array}{c}
+    a_{t+1} \in \mathcal{R}_{+} \\
+  \end{array}
+}
+u\left(c_t\right) + 
+\beta\cdot
+\int_{\epsilon_{\text{min}}}^{\epsilon_{\text{max}}} 
+V_{t+1}\left(a_{t+1}, \epsilon_{t+1}, \Lambda\right)\cdot
+f\left(\epsilon_{t+1}\right)\cdot
+d\epsilon_{t+1}\\
+c_t + a_{t+1} = 
+a_t \cdot \left(1+r\right) + w\\
+\end{gathered}
+\end{align}
+$$
+
+And, for $V_t$, we have:
+
+$$
+\begin{align}
+V_t\left(a_t, \epsilon_t, \Lambda\right) = \max\left\{
+  V^e_t\left(a_t, \epsilon_t, \Lambda\right),
+  V^w_t\left(a_t, \Lambda\right)
+\right\}
+\end{align}
+$$
+
+We could rewrite future value as:
+
+$$
+\begin{align}
+&\int_{\epsilon_{\text{min}}}^{\epsilon_{\text{max}}} 
+V_{t+1}\left(a_{t+1}, \epsilon_{t+1}, \Lambda\right)\cdot
+f\left(\epsilon_{t+1}\right)\cdot
+d\epsilon_{t+1}\\
+=&  F\left(\epsilon_{t+1} < \epsilon^{\ast}_{t+1}\left(\Lambda\right)\right)
+\cdot V^w_{t+1}\left(a_{t+1}, \Lambda\right) 
++\int_{\epsilon^{\ast}_{t+1}\left(\Lambda\right)}^{\epsilon_{\text{max}}} 
+V^e_{t+1}\left(a_{t+1}, \epsilon_{t+1}, \Lambda\right)\cdot
+f\left(\epsilon_{t+1}\right)\cdot
+d\epsilon_{t+1}\\
+\end{align}
+$$
+
+Again, what we have here is identical (except we assume iid shocks) to the one line value function in the previous subsection. This is not the case in this setting, but it could often significantly simplify the problem when we can separate the overall value function into these different components that correspond to discrete choices, if we are dealing with discrete choices.

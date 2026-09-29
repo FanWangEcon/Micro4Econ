@@ -1,0 +1,381 @@
+## Occupational choice, borrowing with default, equilibrium wages, and the wedge between the borrowing and savings interest rates
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Occupational choice as wage worker or entrepreneur, alternative returns
+
+Building on our prior model of occupational choice without uncertainty, as well as our model of borrowing with default, now we consider the problem of occupational choice with uncertainty, in an expected utility framework.
+
+An individual makes a choice between being a wage worker or an entrepreneur. If the individual chooses to be a wage worker, they earn a fixed wage $w$ per period, without uncertainty. If the individual chooses to be an entrepreneur, they invest lumpy capital of $k$ units.
+
+There is a productivity shock, $\epsilon=0$ or $\epsilon=1$, which occurs with probability $1-p$ and $p$ respectively. If the productivity shock is $\epsilon=1$, the entrepreneur earns revenue given production function $A \cdot l^{\alpha}$, where $A>0$ is the individual-specific productivity parameter, $l$ is labor hired, and $\alpha \in \left(0,1\right)$ is the output elasticity of labor, which is common across all individuals. If the productivity shock is $\epsilon=0$, the entrepreneur earns nothing.
+
+Whether $\epsilon=0$ or $\epsilon=1$, the entrepreneur pays wage $w$ per unit of labor hired. The hiring decision, just like the capital decision, is made prior to the realization of the productivity shock.
+
+### Financing capital and wage payments
+
+To finance lumpy capital investment as well as labor costs, the entrepreneur can borrow from the bank at interest rate $r$. Wage payments are made via bank loans, so that workers do not face wage payment risks.
+
+When $\epsilon=1$, the entrepreneur repays the bank $r\cdot k$ for capital rental, and also repays the bank $(1+r) \cdot w \cdot l$ for the wage that the bank pre-paid for the firm plus interests on the wage-loans. The firm is actually paying back $(1+r)\cdot k - k$ for the "physical-capital" loan, and the $k$ term cancels out because there is no depreciation by implicit assumption. But the labor cost loan is a "working-capital" loan, where all of the borrowed amount went to workers and there is nothing "physical" left to be returned to the bank to cancel out the principal.
+
+When $\epsilon=0$, the entrepreneur defaults on the loan, and the bank gets nothing. Default means the entrepreneur is not responsible for the wage payment nor the capital rental fees, which the bank covered prior to the realization of uncertainty. Under default, the bank still gets the principal for physical capital $k$.
+
+### Expected utility, optimal labor demand, and occupational choice
+
+Previously, when we solved for the firm's problem, we just considered the expected profit for the firm. But now, expected utility, not profit determines occupational choice.
+
+Given utility function $u\left(c\right)$, the expected utility maximization problem for the entrepreneur is:
+
+$$
+\begin{align}
+V^{entrep}\left(p, a, A \mathrel{;} w, r, r^s\right) =
+\max_{l \geq 0}
+\left(
+\begin{array}{c}
+p \cdot u\left(
+  a \cdot \left(1 + r^s\right) + A \cdot l^{\alpha} - 
+  \left(
+    \left(1+r\right) \cdot w \cdot l +  r \cdot k
+  \right)
+  \right)\\
++\left(1-p\right) \cdot u\left(
+  a \cdot \left(1+r^s\right)
+  \right)
+\end{array}
+\right)
+\end{align}
+$$
+
+Note that in this setting, $k$ is implicitly embedded into $A$, it is a lumpy capital investment so there is no margin for choice except to invest or not invest. The solution to the problem gives us the optimal labor demand $l^{*}\left(A \mathrel{;} w, r\right)$, which is the solution to:
+
+$$
+\begin{align}
+l^{*}\left(A \mathrel{;} w, r\right) = \argmax _{l \geq 0} A \cdot l^{\alpha} - (1+r)\cdot w \cdot l
+\end{align}
+$$
+
+The optimal labor choice is a function of the borrowing interest rate, wage, and individual-productivity parameters. Since the entrepreneur has no obligations when $\epsilon=0$, the optimal labor demand does not depend on $p$. In addition to earnings from wage or entrepreneurship, individuals also have assets $a$ that earn interest at rate $r^s$, which is the savings interest rate. 
+
+The value from being a wage worker does not have uncertainty:
+
+$$
+\begin{align}
+V^{wage}\left(a \mathrel{;} w, r^s\right) = u\left(
+  a \cdot \left(1 + r^s  \right) + w
+  \right)
+\end{align}
+$$
+
+The firm is paying the worker when $\epsilon=1$, and the bank is paying the worker when $\epsilon=0$.
+
+The occupational choice is made by comparing $V^{entrep}$ and $V^{wage}$. The overall value function is:
+
+$$
+\begin{align}
+V\left(p, a, A \mathrel{;} w, r, r^s\right) =
+\max_{o\in \left\{0, 1\right\}}
+\left(
+  \begin{array}{c}
+  o \cdot V^{entrep}\left(p, a, A \mathrel{;} w, r, r^s\right)\\
+  + (1-o) \cdot V^{wage}\left(a \mathrel{;} w, r^s\right)
+  \end{array}
+\right)
+\end{align}
+$$
+
+We use $o=1$ to denote the choice of being an entrepreneur, and $o=0$ to denote the choice of being a wage worker. The optimal occupational choice is given by $o^{*}\left(p, a, A \mathrel{;} w, r\right)$. Note that we are modeling the extensive margin occupational choice here, i.e. whether to be an entrepreneur or a wage worker, rather than the intensive margin choice of how much labor to supply as a wage worker. When an individual is a wage worker, the individual does not hold shares in the profits of any firms. When an individual is an entrepreneur, the individual holds 100 percent of the shares of his/her own firm. This is a setting where we have endogenized the share holding of individuals across firms. 
+
+### Aggregate supply and demand of labor
+
+In this model, firms demand loans and labor, individuals supply savings and labor. Additionally, firms generate outputs, and individuals consume outputs. The price of outputs is normalized to 1.
+
+What is the total supply of labor? Given a unit mass of individuals in this economy, and let $F\left(p, a, A\right)$ denote the joint distribution of firm/individual-specific uncertainty for production, savings, and productivity, the total supply of labor is given by the integral over all individuals who choose to be not become entrepreneurs:
+
+$$
+\begin{align}
+L^{s}\left(w, r, r^s\right) =
+\int
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 0
+\right\}
+dF\left(p, a, A\right)
+\end{align}
+$$
+
+Labor demand is given by the sum of optimal labor demand across all entrepreneurs:
+
+$$
+\begin{align}
+L^{d}\left(w, r, r^s\right) =
+\int  
+l^{*}\left(A \mathrel{;} w, r\right)
+\cdot
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 1
+\right\}
+dF\left(p, a, A\right)
+\end{align}
+$$
+
+The supply and demand of labor are equalized at the start of the period, before the realization of individual-specific uncertainty. In this setting we are assuming that individual shocks are independently drawn for each individual, so there are no aggregate risks.
+
+### The aggregate supply and demand of savings and loans
+
+What about the supply and demand in the credit market? In this setting here, we have two periods to consider. At the start of the period, the total loans lent out must be equal to the total savings deposited. At the end of the period, given the realization of uncertainty, the total repayments from entrepreneurs must be equal to the total returns to savers.
+
+In our setting, at the start of the period, the supply of savings is fixed and exogenous to the interest rates. In a dynamic model, the distribution of savings would be endogenous to expectations of future interest rates.
+
+$$
+\begin{align}
+K^{s} =
+\int
+a\thinspace
+dF\left(a\right)
+\end{align}
+$$
+
+The demand for loans is equal to the total borrowing to cover capital rental rental and wages.
+
+$$
+\begin{align}
+K^{d}\left(w, r, r^s\right) =
+\int
+\left(k + w \cdot l^{*}\left(A \mathrel{;} w, r\right)\right) \cdot
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 1
+\right\}
+dF\left(p, a, A\right)
+\end{align}
+$$
+
+### Banks' zero profit condition: Total withdrawals from savings and total repayments from entrepreneurs
+
+The total returns to savers (withdrawals) is given by:
+
+$$
+\begin{align}
+B^{cost}\left(r^s\right) &=
+\left(1 + r^s\right) \cdot
+\int
+a\thinspace
+dF\left(a\right)\\
+&= \left(1 + r^s\right) \cdot K^{s}
+\end{align}
+$$
+
+The total repayments from entrepreneurs is the sum of interest rates on capital as well as principal and interests repayments for bank-prepaid-wages from entrepreneurs who do not default, additionally, regardless of default status, the bank always gets back the principal for physical capital $k$. Hence, the total repayments from entrepreneurs is given by:
+
+$$
+\begin{align}
+B^{rev}\left(w, r, r^s\right) =&
+\int p 
+  \left( r \cdot k + 
+  \left(1+r\right) 
+   w \cdot l^{*}\left(A \mathrel{;} w, r\right) 
+  \right)
+\mathbb{1}\left\{
+  o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 1
+\right\}
+dF\left(p, a, A\right)\\
+&+ 
+  k
+  \int
+\mathbb{1}\left\{
+  o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 1
+\right\}
+dF\left(p, a, A\right)\\
+\end{align}
+$$
+
+Note that $p$ is inside the first integral because we are allowing for it to be heterogeneous across individuals. We take $k$ out of the second integral because we assume the size of capital investment is the same across all entrepreneurs.
+
+We can also think about $B^{rev}\left(w, r, r^s\right)$ as revenues for the bank and $B^{cost}\left(r^s\right)$ as costs for the bank. The bank takes deposit and lending interest rates as given, and we assume perfect competition in the banking sector, so that banks make zero profits in equilibrium. This means that we must have: $B^{cost}\left(r^s\right) = B^{rev}\left(w, r, r^s\right)$ as the zero profit condition for banks.
+
+### Equilibrium borrowing and savings interest rate wedge
+
+In this competitive setting. At equilibrium, credit demand and supply are equalized, and we have: $K^d(w, r, r^s) =  K^s$. Total withdrawals and repayments are equalized as well under a zero profit condition for the financial intermediary, and we must have: $B^{cost}\left(r^s\right) = B^{rev}\left(w, r, r^s\right)$.
+
+When $p = 1$, withdrawals are equal to total savings times $(1+r^s)$, and repayments are equal to total loans times $(1+r)$. Thus, we must have: $(1+r) = (1+r^s)$, which means the borrowing and savings interest rates are the same.
+
+If $0 < p < 1$ is homogeneous across individuals, then total withdrawals would still be equal to total savings times $(1+r^s)$, but total repayments would be equal to $p$ times total loans times $(1+r)$. Thus, to equalize total withdrawals and repayments, we must have: $p \cdot (1+r) = (1+r^s)$, this means that the borrowing interest rate must be higher than the savings interest rate to compensate for the default risk.
+
+When $p$ is heterogeneous across individuals, we do not have an explicit formula for the equilibrium relationship between $r$ and $r^s$. We will end up with a wedge such that that the borrowing rate is sufficiently high to cover the heterogeneous default risks across entrepreneurs.
+
+We are ignoring additional costs of financial intermediation, besides costs of repaying deposits with interests. If there are other costs of bank operation, the wedge between the borrowing and savings interest rates would be larger.
+
+### Equilibrium across markets
+
+Overall, in this economy, we have three market clearing conditions, for the (1) labor market, (2) credit market, and (3) consumption/output goods market. We have individuals and financial intermediaries in this economy. We solve for optimal choices for the individuals in this economy who supply credit, endogenously sort into demanders of credit and labor and producer of output or supplier of labor, and also consume/demand outputs. Additionally, we have a zero profit condition for the financial intermediaries.
+
+These conditions jointly determine the equilibrium wage rate $w^{*}$, borrowing interest rate $r^{*}$, and savings interest rate $r^{s*}$. The residual market of outputs clears automatically given the other three markets clear by Walras' Law: outputs are produced only by entrepreneurs, who hire labor and borrow capital to produce outputs.
+
+The model generates, given the joint $F(p, a, A)$ distribution and equilibrium prices, endogenous firm-size distribution, endogenous share of entrepreneurs, endogenous labor supply distribution, and endogenous capital stock distribution, among other things. All of these could potentially be mapped to data, and one could adjust parameters of the model in order to match moments in the data. Note that in our specification, we did not allow for heterogeneous utility functions, but built heterogeneity through production function heterogeneities, initial savings distribution heterogeneities, and default probability heterogeneities.
+
+### Does the output market clear? the aggregate supply and demand of consumption goods
+
+We now show that the consumption/output goods market clear when the credit and labor markets clear.
+
+For the consumption goods (there is only one in this economy), how much resources are available for consumption? Total resource available are the sum of endowments and outputs. Endowments in this case are the sum of savings that households bring into the period. Outputs are the total outputs from entrepreneurs when $\epsilon=1$. Hence, the total resources available for consumption, or the "supply" of goods, is given by:
+
+$$
+\begin{align}
+Y^s\left(w, r, r^s\right) =&
+\int
+a\thinspace
+dF\left(a\right)\\
+&+
+\int
+p \cdot
+  A \cdot
+  \left(
+    l^{*}\left(A \mathrel{;} w, r\right)
+  \right)^{\alpha}
+\cdot
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 1
+\right\}
+dF\left(p, a, A\right)
+\end{align}
+$$
+
+The demand for goods can be decomposed into three components corresponding to aggregate income sources that equal aggregate consumption: (1) demand from savers, which includes everyone, for both principal and savings interests; (2) demand for those who choose to be workers, with the wage income they earn for certain; (3) demand for those who choose to be entrepreneurs, with the profits they earn when $\epsilon=1$. The first component is the same as $W(r^s)$. The total demand for goods is given by:
+
+$$
+\begin{align}
+&Y^d\left(w, r, r^s\right)\\
+=& \left(1 + r^s\right) \cdot
+\int a\thinspace dF\left(a\right)\\
+&+
+w \cdot
+\int
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 0
+\right\}
+dF\left(p, a, A\right)\\
+&+
+\int
+p 
+\left(
+\begin{array}{c}
+  A \cdot
+  \left(
+    l^{*}\left(A \mathrel{;} w, r\right)
+  \right)^{\alpha}\\
+  - \left(
+    \left(1+r\right) \cdot w \cdot l^{*}\left(A \mathrel{;} w, r\right) + r \cdot k
+  \right)
+\end{array}  
+\right)
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 1  
+\right\}
+dF\left(p, a, A\right)
+\end{align}
+$$
+
+We show that the supply and demand for goods are equalized in equilibrium in three steps, using (1) the bank's zero profit condition, (2) the labor market clearing condition, and (3) the credit market clearing condition.
+
+First, in equilibrium, given the bank's zero profit condition, we can simplify the expression for aggregate demand. The earnings from savings is equal to the costs for non-default firms plus aggregate capital. In other words, return to savings is paid out as costs of firm, except for the capital principal. Specifically, we have:
+
+$$
+\begin{align}
+&Y^d\left(w, r, r^s\right)\\
+=& w \cdot
+\int
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 0
+\right\}
+dF\left(p, a, A\right)\\
+&+\int
+p\cdot 
+\left(
+  A \cdot
+  \left(
+    l^{*}\left(A \mathrel{;} w, r\right)
+  \right)^{\alpha}
+\right)\cdot
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 1  
+\right\}
+dF\left(p, a, A\right)\\
+&+
+k \cdot
+\int
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 1  
+\right\}
+dF\left(p, a, A\right)
+\end{align}
+$$
+
+Given this, the aggregate excess demand for the consumption good is given by:
+
+$$
+\begin{align}
+&Y^d\left(w, r, r^s\right) - Y^s\left(w, r, r^s\right)\\
+=& w \cdot
+\int
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 0
+\right\}
+dF\left(p, a, A\right)\\
+&+
+k \cdot
+\int
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 1  
+\right\}
+dF\left(p, a, A\right)\\
+&- \int
+  a\thinspace
+dF\left(a\right)\\
+\end{align}
+$$
+
+Second, we use the equilibrium labor supply and demand condition to replace out the integral for supply of workers by the integral for demand of labor. After rearranging terms, we have:
+
+$$
+\begin{align}
+&Y^d\left(w, r, r^s\right) - Y^s\left(w, r, r^s\right)\\
+=&
+\int
+\left(k +
+  w \cdot
+  l^{*}\left(A \mathrel{;} w, r\right)
+\right)
+\cdot
+\mathbb{1}\left\{
+ o^{*}\left(p, a, A \mathrel{;} w, r, r^s\right) = 1
+\right\}
+dF\left(p, a, A\right)\\
+&- \int
+  a\thinspace
+dF\left(a\right)\\
+\end{align}
+$$
+
+Third, the remaining expressions are the demand and supply of capital, which are equalized in equilibrium. Hence we have:
+
+$$
+\begin{align}
+&Y^d\left(w, r, r^s\right) - Y^s\left(w, r, r^s\right) = K^{d}\left(w, r, r^s\right) - K^{s}= 0
+\end{align}
+$$
+
+What we just demonstrated is Walras' Law in action: if all but one markets clear, the last market must clear as well.
+
+### Policies
+
+We can use this model to study the impact of credit market policies. For example, suppose the government decides to subsidize borrowing. Savers get the same interest rate as prior, but borrowers pay $(1+r\cdot(1-\tau))$, where $0 < \tau < 1$ is the subsidy rate. How would this policy impact occupational choice, equilibrium wages, and interest rates? 
+
+Taking the subsidy costs as "manna from heaven", we can resolve the equilibrium, and analyze the (1) partial equilibrium effects of the borrowing rate reduction on firms' borrowing and entrepreneurial choices, (2) general equilibrium effects of the policy also through changing the equilibrium prices.
+
+Alternatively, we could balance the government's budget by imposing a tax on wages to pay for the borrowing subsidies. Then we have another equilibrium objective to clear: given the interest rate subsidy, we need to solve for the wage tax rate such that the government's budget is balanced. The general equilibrium effects of the policy would be further complicated.
+
+Consumption equivalence variation (CEV) can be used to measure welfare effects of policies in this setting. Given the joint distribution $F(p, a, A)$, we can compute the expected utility across all individuals before and after the policy change, and compute the CEV that would make individuals indifferent between the pre-policy and post-policy scenarios. Specifically, CEV computes how much more consumption (as a percentage) individuals would need in the pre-policy scenario to be as well off as in the post-policy scenario. This is a widely used welfare metric.

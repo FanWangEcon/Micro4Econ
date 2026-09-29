@@ -1,0 +1,66 @@
+## The Market for childcare
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### How many markets to study jointly?
+
+In conducting equilibrium analysis, a critical decision is how many markets to study jointly. Suppose we are studying the market for childcare in Harris County, Texas. We might be interested in the market for teachers for childcare centers, the market for spots in childcare centers, as well as the general labor market for parents/caregivers in the county.
+
+Given that Harris county is large, potentially, the childcare market and its policies do not impact the wages in other segments of the Houston labor market, except for the wages in the market for childcare teachers. Thus, we might take the wages from the rest of the labor market as given, and only study the wages of childcare workers. This is related to the concept of a small open economy in international trade, where a small country takes the world prices as given.
+
+To study equilibrium, we need to model demand and supply. So we will:
+
+1. Model the demand for childcare spots by caregivers; model the supply of childcare spots by childcare centers.
+2. Model the demand for childcare teachers by childcare centers; model the supply of childcare teachers by potential childcare workers.
+
+Assuming perfect competition, we find market clearing prices for childcare spots and childcare teachers, taking non-childcare wages as given.
+
+### The demand for childcare spots
+
+To model the demand for childcare spots, we need to determine the number of alternative care options available to caregivers. These could be:
+
+1. Care at home
+2. Care at childcare center
+
+Given only two options, care at home and care at childcare center, we need to model the tradeoffs caregivers make when choosing between these two options.
+
+1. Care at home: caregiver forgoes labor income but pays no childcare cost.
+2. Care at childcare center: caregiver pays childcare cost but can work and earn labor income, policy might subsidize part of the childcare cost contingent on household income.
+
+### The supply of childcare spots and demand for childcare teachers
+
+For childcare centers, we need to model the production function for childcare spots. We could assume that childcare centers produce childcare spots using labor inputs, which can be college educated workers and non-college educated workers.
+
+The profit for the childcare center is the price of a childcare spot times the quantity of spots minus the cost of labor inputs. The childcare center chooses labor inputs to maximize profit, taking wages and price of childcare spot as given.
+
+We can divide the childcare centers problems into the problem of supplying childcare spots and the problem of demanding childcare teachers.
+
+The problem of demand for childcare teachers is a cost minimization problem, where the childcare center minimizes the cost of labor inputs subject to producing a given quantity of childcare spots. The solution to this problem gives us the demand for childcare teachers as a function of wages and quantity of childcare spots, as well as the cost function, which gives us the minimum cost of producing a given quantity of childcare spots as a function of wages.
+
+The problem to supply childcare spots is a profit maximization problem, where the childcare center maximizes profit by choosing the quantity of childcare spots to supply, taking the price of childcare spots and the cost function as given. The solution to this problem gives us the supply of childcare spots as a function of the price of childcare spots and wages.
+
+### The supply of childcare teachers
+
+The supply of childcare teachers can be modeled as a labor supply problem, where potential childcare workers choose to work as childcare teachers or not based on the wages offered in the childcare market compared to their outside options. The outside option could be to work at an exogenous wage in the general labor market. Wages in the general labor market and the childcare market for college educated and non-college educated workers can be different.
+
+A part of the tradeoff for someone considering working as a childcare teacher is between the wage offered in the childcare market and the wage they could earn in the general labor market. But if this was the only tradeoff, depending on which wage is higher, everyone would work in one market or the other. Thus, we need to consider aspects of tradeoff that are individual-specific, that are unobserved by the econometrician, but known to the individual making these decisions.  
+
+### Equilibrium and market clearing 
+
+In this setting, we can solve for the market clearing wages for teachers and prices for childcare spots by equating supply and demand in both markets simultaneously.
+
+We can potentially simplify the problem by imposing restrictions on production function and preferences. For example, if we assume that the production function for childcare spots is Leontief, then the demand for childcare teachers does not depend on the price of childcare spots. Given the number of spots to produce, the demand for childcare teachers is fixed. This simplifies the equilibrium problem, as we can solve for the market clearing wage for childcare teachers given quantity of childcare spots needed.
+
+In studying both the labor supply and childcare demand decisions, given their decision choice nature, we can model the value from each alternative as indirect utility, and model the choice over alternatives as comparing the values across alternatives. The alternative-specific value equations can be a function of the pecuniary costs and benefits of each alternative, as well as individual-specific unobserved random components. This gives rise to a multinomial discrete choice model where the solutions provide the probability of individuals choosing each alternative.
+
+### Policy analysis
+
+Suppose we have a policy that provides a finite number of free childcare spots to parents, based on some income criteria. We can analyze the impact of this policy by modeling it as spots that are randomly assigned to eligible parents. This changes the budget constraint for parents who receive a free spot, as they can now send their child to childcare without paying the cost, while still being able to work and earn labor income. We can then solve for the new equilibrium wages and prices in the childcare market, taking into account the change in demand for childcare spots due to the policy. We can compare the new equilibrium to the original equilibrium to assess the impact of the policy on wages, prices, and quantities in the childcare market.
+
+Rather than studying one unified market, we could also model geography explicitly, with information on the geographical distribution of centers, and the geographic distribution of potential childcare workers and caregivers. Caregiver and teachers could be choosing not just between care types but also locations of care. This would lead to a spatial equilibrium model of childcare market. In this setting, we could study the equilibrium effects of policies that provide subsidies for spots in childcare centers in certain locations.

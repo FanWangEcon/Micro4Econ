@@ -1,0 +1,322 @@
+## Willingness to Pay, Constant Elasticity, and Utility Function
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Data on willingness to pay
+
+There is some survey that elicits willingness to pay (WTP) for air pollution reduction. The survey asks:
+
+1. Suppose we are at pollution level $P_{c}$, which might be the current level of pollution the respondent is facing or some hypothetical level in a survey experiment. Suppose that utility is monotonically decreasing in pollution.
+2. Suppose we reduce pollution level to $P_{n}<P_{c}$, the deviation in pollution is $\Delta_P = P_{c}-P_{n} >0$.
+3. Support your current level of economic resources (reflected as consumption) is $C_{c}$. $C_{c}$ might be your actual level of consumption or some hypothetical level in a survey experiment. Suppose that utility is monotonically increasing in consumption.
+4. How much of your economic resource $C_c$ are you willing to give up if pollution reduces $P_c$ to $P_n$, for you to be indifferent between the world with high $(C_{c}, P_{c})$ and lower levels of both $(C_{n}, P_{n})$, where $C_n$ is the level of resources you will have after giving up $\Delta_C$.
+5. Let's define the amount you are willing to give up is $\Delta_C = C_c - C_n > 0$. If $\Delta_C$ is positive, you are willing to give up some consumption to have lower pollution. If $\Delta_C$ is zero, you are not willing to give up any consumption to have lower pollution.
+
+What are the pieces of data we get from this survey experiment?
+
+1. Current hypothetical or actual consumption level $C_c$ and current pollution level $P_c$.
+2. Survey proposed hypothetical new pollution level $P_n$ and deviation $\Delta_P$.
+3. *Respondent answer*: Willingness to pay $\Delta_C$.
+
+These data points might be obtained from multiple survey experiments, and multiple respondents within each. An important point to note. $\Delta_C$ is a function of $C_c$, $P_c$, and $\Delta_P$. If two individuals with the same $C_c$ and $P_c$ and facing the same $\Delta_P$ give different $\Delta_C$ answers, then they have different preference parameters. But in generally, differences in $\Delta_C$ answers can be due to differences in any of the three arguments: $C_c$, $P_c$, and $\Delta_P$. In another word, people with different "willingness to pay" might share the same preferences.
+
+### Indifference and willingness to pay
+
+Why did we gather the willingness to pay data? We want to capture the utility function, but we can not measure utility directly. But through questions on willingness to pay, we can get data that help us infer the marginal rate of substitution (MRS) between pollution and consumption, which in turn helps us pin down preference parameters in a utility function up to some normalization. 
+
+Suppose we have utility function $U(C,P)$, where $C$ is the consumption and $P$ is the pollution level. Suppose that the derivative of $U$ with respect to $C$ is positive, and the derivative of $U$ with respect to $P$ is negative. That is, more consumption is preferred, and less pollution is preferred.
+
+Willingness to pay is related to $U(C,P)$ as follows, given $C_c$, $P_c$, and $\Delta_P$, solve for the $\Delta_C^{\ast}(C_c, P_c, \Delta_P)$:
+
+$$
+\begin{align*}
+U(C_c, P_c) &=
+U\left(
+    C_c - \Delta_C^{\ast}(C_c, P_c, \Delta_P),
+    P_c - \Delta_P
+    \right)\\
+0 &=
+U(C_c, P_c) - 
+U\left(
+    C_c - \Delta_C^{\ast}(C_c, P_c, \Delta_P),
+    P_c - \Delta_P
+\right)\\
+\end{align*}
+$$
+
+Given the Equation $U(C_c, P_c)$, considering total derivative, we know that $dU$ is equal to the partial of $U$ with respect to $C$ times $dC$, plus the partial of $U$ with respect to $P$ times $dP$:
+
+$$
+\begin{align*}
+dU &= \frac{\partial U}{\partial C} dC + \frac{\partial U}{\partial P} dP
+\end{align*}
+$$
+
+These $d$ notations are differential notations to represent infinistesimally small changes in $U$, $C$, and $P$. We use the $\Delta$ notation to represent finite changes in $C$ and $P$. When $\Delta_P$ is small, we can approximate the indifference in utility ($dU=0$) with the joint changes in $C$ and $P$ that assures indifference. We have:
+
+$$
+\begin{align*}
+0 &\approx \frac{\partial U}{\partial C} \left(-\Delta_C^{\ast}(C_c, P_c, \Delta_P)\right) + \frac{\partial U}{\partial P} \left(-\Delta_P\right)\\
+\frac{
+    \frac{\partial U}{\partial P} \rvert_{(C_c, P_c)}
+    }{
+    \frac{\partial U}{\partial C} \rvert_{(C_c, P_c)}
+    }
+&\approx
+- \frac{\Delta_C^{\ast}(C_c, P_c, \Delta_P)}{\Delta_P}
+\end{align*}
+$$
+
+The left hand side is the marginal rate of substitution between pollution and consumption, which is the rate at which the consumer is willing to trade off pollution for consumption. 
+
+Note:
+
+- the MRS is negative. This makes sense: the derivative of $U$ with respect to $P$ is negative, and the derivative of $U$ with respect to $C$ is positive.
+- This MRS is evaluated at the point $(C_c, P_c)$, which is the current level of consumption and pollution or the hypothetical levels proposed by the survey. Derivatives can differ at different $(C, P)$ points, and hence MRS might differ at different points, even though the underlying preference/utility function $U$ is the same
+- Additionally, the MRS formula above is equal as $\Delta_P$ approaches zero. But in practice, I can not ask a respondent what is the willingness to pay given an infinitesimally small change in $P$. So in practice, $\Delta_P$ is some finite number that might need to be large enough to elicit a meaningful response. Hence, two individuals, with the same $U(C,P)$, and the same $(C_c, P_c)$, but facing different $\Delta_P$ values, might give different $\Delta_C^{\ast}$ answers.
+- In practice, we are dealing with approximating the ratio of slopes. [Finite difference](https://en.wikipedia.org/wiki/Finite_difference) methods provide insights on how to best approximate derivatives using finite changes.
+
+### Local to global relationships
+
+Suppose we are able to approximate the MRS at a particular point $(C, P)$, and we know the values of $C$ and $P$ at that point. Can we back out the utility function $U(C,P)$ from this local information?
+
+We can impose some assumptions on what local information is globally invariant. Let's consider two alternatives. (1) The elasticity of the additive inverse of MRS is constant with respect to the ratio $\frac{P}{C}$, and this will induce the CES utility function form. (2) The elasticity of the additive inverse of MRS is constant with respect to $P$ only, and this will induce the quasi-linear utility function form.
+
+By the definition of elasticity, we have under the two alternatives:
+
+$$
+\begin{align*}
+\frac{d \ln\left(-\frac{\frac{\partial U(C,P)}{\partial P}}{\frac{\partial U(C,P)}{\partial C}}\right)}{d \ln(\frac{P}{C})} &= \nu\\
+\frac{d \ln\left(-\frac{\frac{\partial U(C,P)}{\partial P}}{\frac{\partial U(C,P)}{\partial C}}\right)}{d \ln(P)} &= \nu\\
+\end{align*}
+$$
+
+The assumption is that $\nu$ is the same everywhere for all levels of $C$ and $P$. Note that we have to take the inverse of MRS because MRS is negative. When we say that the derivative of something with respect to something else is constant, that means we are dealing with a line, and the $\nu$ is the slope, we have, under the first scenario:
+
+$$
+\begin{align*}
+\ln(-MRS) &= \Lambda + \nu \cdot \ln\left(\frac{P}{C}\right)\\
+\ln\left(-\frac{U_P\left(C,P\right)}{U_C\left(C,P\right)}\right) &= 
+\Lambda + \nu \cdot \ln\left(\frac{P}{C}\right)\\
+\end{align*}
+$$
+
+And under the second scenario:
+
+$$
+\begin{align*}
+\ln(-MRS) &= \Lambda + \nu \cdot \ln\left(P\right)\\
+\ln\left(-\frac{U_P\left(C,P\right)}{U_C\left(C,P\right)}\right) &= 
+\Lambda + \nu \cdot \ln\left(P\right)\\
+\end{align*}
+$$
+
+Given the partial differential equation here:
+
+$$
+\begin{align*}
+\ln\left(-\frac{U_P\left(C,P\right)}{U_C\left(C,P\right)}\right) &= 
+\Lambda + \nu \cdot \ln\left(\frac{P}{C}\right)\\
+\end{align*}
+$$
+
+Under the first scenario, MRS depends on the ratio of inputs. Under the second scenario, MRS depends on pollution level only.
+
+### WTP Data to parameters
+
+For both these scenarios, we have above one equation with two unknown parameters. Consider the first scenario. How do we find the parameters for $\nu$ and $\Lambda$? We can not identify these with data from response to one willingness to pay question only. But if we have data from multiple willingness to pay questions, we can set up a system of equations and solve for the parameters. Consider $N$ willingness to pay questions, indexed by $i=1,2,\ldots,N$. Each question provides us with one equation:
+
+$$
+\begin{align*}
+\ln\left(-MRS_i\right) &= 
+\Lambda + \nu \cdot \ln\left(\frac{P_{c,i}}{C_{c,i}}\right)\\
+\end{align*}
+$$
+
+Then we can run a log linear regression of $\ln(-MRS_i)$ on a constant and $\ln\left(\frac{P_{c,i}}{C_{c,i}}\right)$ to estimate $\Lambda$ and $\nu$. Similarly, for the second scenario, we can run a log linear regression of $\ln(-MRS_i)$ on a constant and $\ln\left(P_{c,i}\right)$ to estimate $\Lambda$ and $\nu$.
+
+If $N=2$, we can solve the two equations with two unknowns exactly. If $N>2$, we can use ordinary least squares to estimate the parameters.
+
+### Utility function from constant elasticity assumptions
+
+Under our local to global assumptions, we derived two partial differential equations. Solving these partial differential equations for $U(C,P)$, we arrive at two different functional forms for the utility function.
+
+Under the first scenario, the solution to the partial differential equation is the CES utility function:
+
+$$
+\begin{align*}
+U(C,P) &=
+\begin{cases}
+G\left(C^{1+\nu} - \exp{(\Lambda)} \cdot P^{1+\nu}\right) & \nu \neq -1\\
+G\left(\ln\left(C\right) - \exp{(\Lambda)} \cdot \ln(P) \right) & \nu = -1
+\end{cases}\\
+\end{align*}
+$$
+
+where $G(\cdot)$ is some differentiable function. Note that we can not identify $G$ from the willingness to pay information on relative preferences for $C$ vs $P$. Also note that in pinning down utility functions, the "scale" and "location" of utility function are not identified. We can multiply utils by 100 (scale) or add 50 utils (location) without changing the underlying relative preferences for $C$ vs $P$.
+
+Under the second scenario, the solution to the partial differential equation is the quasi-linear utility function:
+
+$$
+\begin{align*}
+U(C,P) &=
+\begin{cases}
+G\left(C - \exp{(\Lambda)} \cdot \frac{P^{1+\nu}}{1 + \nu}\right) & \nu \neq -1\\
+G\left(C - \exp{(\Lambda)} \cdot \ln(P) \right) & \nu = -1
+\end{cases}\\
+\end{align*}
+$$
+
+where $G(\cdot)$ is some differentiable function.
+
+Contrasting these with our production functions prior. For production function, we assumed that inputs have positive marginal effects, and that output is positive, and output is zero at zero inputs. These assumptions are not relevant for utility. We can have increasing and decreasing utility given "inputs", and the level of utility, whether it is positive or negative, is not relevant.
+
+### CES utility visualization
+
+We plot via python contours of the indifference curves for both utility aggregators across different values of the parameters $\nu$ and $\Lambda$.
+
+![CES Utility Contours](_img/issues_20250930_gpp_wtp2u_ces.png)
+
+```python
+# We have equations:
+#   - \widetilde{U}(C, P) = C^{1+\nu} - \exp{(\Lambda)} \cdot P^{1+\nu}, if nu != -1.
+#   - \widetilde{U}(C, P) = \ln\left(C\right) - \exp{(\Lambda)} \cdot \ln(P), if nu = -1.
+# loop over combinations of nu and lambda:
+#   1. nu = -0.5, lambda = log(0.5)
+#   2. nu = 0, lambda = log(0.5)
+#   3. nu = 0.5, lambda = log(0.5)
+#   4. nu = -0.5, lambda = 0
+#   5. nu = 0.0, lambda = 0
+#   6. nu = 0.5, lambda = 0
+#   7. nu = -0.5, lambda = log(2)
+#   8. nu = 0.0, lambda = log(2)
+#   9. nu = 0.5, lambda = log(2)
+# Generate contour 3 by 3 contour plots, with 1,2,3 first row, 4,5,6 second row, 7,8,9 third row.
+# Specifically, in each plot:
+# (1) The x-axis is pollution (P), the y-axis is consumption (C), and the z-axis is \widetilde{U}(C, P)
+# (2) generate contour plot of \widetilde{U} for values of C and P between 0 and 1
+# (3) the contour plots should each have 5 levels, use darkred to darkgreen color map, and show contour value levels for each contour line
+
+nu_lambda_combos = [
+    (-0.5, np.log(0.5)),
+    (0.0, np.log(0.5)),
+    (0.5, np.log(0.5)),
+    (-0.5, 0.0),
+    (0.0, 0.0),
+    (0.5, 0.0),
+    (-0.5, np.log(2)),
+    (0.0, np.log(2)),
+    (0.5, np.log(2)),
+]
+
+C_grid = np.linspace(0.01, 1, 100)
+P_grid = np.linspace(0.01, 1, 100)
+C_mesh, P_mesh = np.meshgrid(C_grid, P_grid)
+
+fig, axes = plt.subplots(3, 3, figsize=(16, 16))
+contour_colors = LinearSegmentedColormap.from_list("custom_rg", ["red", "green"], N=7)
+
+for idx, (nu, Lambda) in enumerate(nu_lambda_combos):
+    ax = axes[idx // 3, idx % 3]
+    if nu != -1:
+        U_mesh = C_mesh ** (1 + nu) - np.exp(Lambda) * P_mesh ** (1 + nu)
+    else:
+        U_mesh = np.log(C_mesh) - np.exp(Lambda) * np.log(P_mesh)
+    levels = np.linspace(np.min(U_mesh), np.max(U_mesh), 7)
+    cs = ax.contour(
+        C_mesh, P_mesh, U_mesh, levels=levels, cmap=contour_colors, linewidths=2
+    )
+    ax.clabel(cs, inline=True, fontsize=10, fmt="%.2f")
+    ax.set_title(f"$\\nu$={nu}, $\exp(\\Lambda)$={np.exp(Lambda):.2f}")
+    ax.set_xlabel("Consumption (C)")
+    ax.set_ylabel("Pollution (P)")
+    ax.grid(True)
+
+plt.tight_layout()
+plt.suptitle(
+    "Contour Plots of $\\widetilde{U}(C, P)$ for Different $\\nu$ and $\\Lambda$",
+    fontsize=18,
+    y=1.02,
+)
+plt.show()
+```
+
+### Quasilinear utility visualization
+
+![quasilinear Utility Contours](_img/issues_20250928_gpp_wtp2u_linc.png)
+
+```python
+import numpy as np
+from matplotlib.colors import LinearSegmentedColormap
+import matplotlib.pyplot as plt
+import matplotlib.cm as cm
+
+# 2025-10-15 12:20:09, AIS = 
+# We have equations:
+#   - \widetilde{C}(C, P) = C - \exp{(\Lambda)} \cdot \frac{P^{1+\nu}}{1+\nu}, if nu != -1.
+#   - \widetilde{C}(C, P) = C - \exp{(\Lambda)} \cdot \ln(P), if nu = -1.
+# loop over combinations of nu and lambda:
+#   1. nu = -0.5, lambda = log(0.5)
+#   2. nu = 0, lambda = log(0.5)
+#   3. nu = 0.5, lambda = log(0.5)
+#   4. nu = -0.5, lambda = 0
+#   5. nu = 0.0, lambda = 0
+#   6. nu = 0.5, lambda = 0
+#   7. nu = -0.5, lambda = log(2)
+#   8. nu = 0.0, lambda = log(2)
+#   9. nu = 0.5, lambda = log(2)
+# Generate contour 3 by 3 contour plots, with 1,2,3 first row, 4,5,6 second row, 7,8,9 third row.
+# Specifically, in each plot:
+# (1) The x-axis is pollution (P), the y-axis is consumption (C), and the z-axis is \widetilde{C}(C, P)
+# (2) generate contour plot of \widetilde{C} for values of C and P between 0 and 1
+# (3) the contour plots should each have 5 levels, use darkred to darkgreen color map, and show contour value levels for each contour line
+
+nu_lambda_combos = [
+    (-0.5, np.log(0.5)),
+    (0.0, np.log(0.5)),
+    (0.5, np.log(0.5)),
+    (-0.5, 0.0),
+    (0.0, 0.0),
+    (0.5, 0.0),
+    (-0.5, np.log(2)),
+    (0.0, np.log(2)),
+    (0.5, np.log(2)),
+]
+
+C_grid = np.linspace(0.01, 1, 100)
+P_grid = np.linspace(0.01, 1, 100)
+C_mesh, P_mesh = np.meshgrid(C_grid, P_grid)
+
+fig, axes = plt.subplots(3, 3, figsize=(16, 16))
+contour_colors = LinearSegmentedColormap.from_list("custom_rg", ["red", "green"], N=7)
+
+for idx, (nu, Lambda) in enumerate(nu_lambda_combos):
+    ax = axes[idx // 3, idx % 3]
+    if nu != -1:
+        U_mesh = C_mesh - np.exp(Lambda) * P_mesh ** (1 + nu) / (1 + nu)
+    else:
+        U_mesh = C_mesh - np.exp(Lambda) * np.log(P_mesh)
+    levels = np.linspace(np.min(U_mesh), np.max(U_mesh), 7)
+    cs = ax.contour(
+        C_mesh, P_mesh, U_mesh, levels=levels, cmap=contour_colors, linewidths=2
+    )
+    ax.clabel(cs, inline=True, fontsize=10, fmt="%.2f")
+    ax.set_title(f"$\\nu$={nu}, $\exp(\\Lambda)$={np.exp(Lambda):.2f}")
+    ax.set_xlabel("Consumption (C)")
+    ax.set_ylabel("Pollution (P)")
+    ax.grid(True)
+
+plt.tight_layout()
+plt.suptitle(
+    "Contour Plots of $\\widehat{C}(C, P)$ for Different $\\nu$ and $\\Lambda$",
+    fontsize=18,
+    y=1.02,
+)
+plt.show()
+```

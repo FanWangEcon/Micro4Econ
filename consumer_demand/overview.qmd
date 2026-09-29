@@ -1,0 +1,7 @@
+# Demand
+
+Marshallian and Hicksian demand, and income and substitution effects.
+
+{{< include cdem1_utilmax_marshallian_expmin_hicksian_demand.qmd >}}
+
+{{< include cdem2_income_effects_substitution_effects.qmd >}}

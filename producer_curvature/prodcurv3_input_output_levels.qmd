@@ -1,0 +1,96 @@
+## Properties of production function and isoquant
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Properties of production function
+
+Production function, in the context of economic models, captures "technological" input and output relationship. Given inputs $x \in \mathcal{R}_+^N$, the function $f$ maps inputs to some output $y \in \mathcal{R}_+$. This means that $f: \mathcal{R}_+^{N} \rightarrow R_+$. One could think about the inputs that a firm purchases that generates the outputs for the firm, or think about the inputs for an individual, exercise and diet, that generate health outcomes for the individual. The relationship between inputs and outputs can be very complex, much of production function analysis generalizes and summarizes complex relationships into functional forms that we can work with mathematically.
+
+Some common assumptions on production functions include:
+
+1. No free stuff: $f(0) = 0$
+2. More input gets more output: $\frac{\partial f(x)}{\partial x_i} > 0$ for all $i \in \left\{1, \dots N\right\}$ 
+3. No jumps: $\lim_{x \rightarrow c} f(x) = f(c)$ for all $x\in \mathcal{R}_+^{N}$
+
+Additionally, we might set assumptions on the curvature of the production function. A common assumption on production functions is strictly concavity, which means, for all $\widehat{x} \in \mathcal{R}_+^N$ and $\overline{x} \in \mathcal{R}_+^N$, and $\alpha \in [0,1]$:
+
+$$
+f\left( 
+  \alpha \cdot \widehat{x}  +
+  \left(1 - \alpha \right)  \cdot \overline{x}
+\right) >
+\alpha \cdot f(\widehat{x}) + 
+\left(1 - \alpha\right) \cdot f(\overline{x})
+$$
+
+Remember that:
+
+- Concavity means that a function evaluated at the weighted average of two points is greater than the weighted average of the function evaluated at those two points.
+- And note that the domain of function $f$ is $\mathcal{R}_+^N$, and $N$ could be greater than 1. When $N=2$, the weighted averages of two points on a surface are points on the straight line between those two points.
+
+A weaker assumption is strict quasi-concavity. Under strict quasi-concavity, for all $\widehat{x} \in \mathcal{R}_+^N$ and $\overline{x} \in \mathcal{R}_+^N$, and $\alpha \in [0,1]$:
+
+$$
+f\left( 
+  \alpha \cdot \widehat{x}  +
+  \left(1 - \alpha \right)  \cdot \overline{x}
+\right) >
+\min \left( f(\widehat{x}), f(\overline{x}) \right)
+$$
+
+- In $N=1$, this means that the function evaluated at any point between $\widehat{x}$ and $\overline{x}$ is greater than the minimum of the function evaluated at the two end points.
+- In $N=2$, this means that when we draw a straight line between two points on the surface, the function evaluated at any point on that straight line is greater than the minimum of the function evaluated at those two end points.
+- Quasiconcavity is weaker than concavity, meaning it is more general (allows for more possible types of functions). If a function is concave, it is quasiconcave. A function that is not concave could still be quasiconcave.
+
+The assumptions discussed here are useful for setting a "benchmark" and do not need to apply in empirical analysis.
+
+*Section corrections thanks to*:
+
+- Eden Yang, 2025-09-29 17:39:27
+
+### Strictly increasing and strictly quasi-concave when N=2
+
+When $N=1$, a strictly increasing function is also strictly quasi-concave. When $N=1$, quasiconcavity encompasses both concave function, convex functions, and partly concave and partly convex functions, as long as the function is strictly increasing.
+
+When $N=2$, strictly increasing does not speak to the effects of input changes when one input decreases and the other input increases. Now, with strict quasi-concavity, we gain additional results on the relative value of $f$ evaluated at points along the straight line between $\widehat{x}$ and $\overline{x}$, which includes linear combinations with increasing and decreasing input pairs, compared to $f$ evaluated at those end points. Furthermore, strictly increasing informs us that all points strictly higher (to the top right) than the straight line between $\widehat{x}$ and $\overline{x}$ also are better than $\min \left( f(\widehat{x}), f(\overline{x}) \right)$.
+
+### Isoquant
+
+Importantly, we isolate the set of $x$ inputs that generate the same output $y$, and define this set as the Isoquant:
+
+$$
+\text{ISOQUANT}(y) = \left\{
+  x \in R_+^N \mid
+  f(x) = y
+\right\}
+$$
+
+The isoquant is a constraint on input combinations. Suppose the production function is $f(x) = x_1^{\alpha}\cdot x_2^{\beta}$, then on a two-dimensional space, we can think about the isoquant as, $g : \mathcal{R}_+ \rightarrow \mathcal{R}_+$, $x_2 = g(y, x_1) = \left(\frac{y}{x_1^{\alpha}}\right)^{\frac{1}{\beta}}$.
+
+We can take derivative of the isoquant, which measures its slope, capturing the relative rate of change for the two inputs that would be required to preserve production at the same level. This slope depends on the marginal rate of substitution between inputs, which is the ratio of the partial derivatives of output with respect to each input at the point of interest.
+
+Thinking about these tradeoffs between inputs that produce the same output is critical for a firm or an individual making decisions about inputs. If this set of input combinations along the isoquant all produce the same output, then one can solve for the cost minimizing set of input choices, in isolation from the larger decision of how many inputs to produce.
+
+In the Cobb-Douglas example, if we take the derivative of the isoquant, given that $\frac{d \left( \frac{y}{x_1^{\alpha}} \right)}{d x_1} = -\alpha y x_1^{-\alpha-1}$, we get:
+
+$$
+\begin{align*}
+\frac{d x_2}{d x_1} &=
+\frac{\partial g(y, x_1)}{\partial x_1} \\
+&= -\frac{\alpha}{\beta} \cdot
+\left(\frac{y}{x_1^{\alpha}}\right)^{\frac{1}{\beta}} \cdot
+\frac{1}{x_1} \\
+&= -\frac{\alpha}{\beta} \cdot
+\frac{x_2}{x_1} \\
+&= -\frac{\partial f(x)/\partial x_1}{\partial f(x)/\partial x_2} \\
+&= -\text{MRTS}(x)
+\end{align*}
+$$
+
+$\text{MRTS}(x)$ is the marginal rate of technical substitution, which measures the rate at which one input can be substituted for another while keeping output constant. The negative sign indicates that to maintain the same level of output, an increase in one input must be compensated by a decrease in the other input.

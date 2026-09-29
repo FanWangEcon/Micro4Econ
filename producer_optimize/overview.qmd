@@ -1,0 +1,9 @@
+# Cost Minimization and Profit Maximization
+
+Cost and profit functions, curvature, and the envelope theorem.
+
+{{< include prodopti1_costmin_profitmax.qmd >}}
+
+{{< include prodopti2_costconcave_profitconvex.qmd >}}
+
+{{< include prodopti3_envelope_shephard.qmd >}}

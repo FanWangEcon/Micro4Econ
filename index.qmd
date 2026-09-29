@@ -1,0 +1,29 @@
+# Preface {.unnumbered}
+
+These notes were developed for a microeconomic theory course. They move from short starting examples through producer theory, producer examples, consumer theory, choice under uncertainty, and equilibrium.
+
+**Author:** [Fan Wang](https://fanwangecon.github.io)
+
+Contact and additional resources: [fanwangecon.github.io](https://fanwangecon.github.io)
+
+**Topics Covered**
+
+The book is organized into six parts:
+
+1. **Introduction** — Labor demand, labor supply, aggregation, and a tax example
+2. **Producer theory** — Production-function curvature, CES production, and cost minimization and profit maximization
+3. **Producer examples** — Dynamic human capital, discrete producer choices, and credit-market frictions
+4. **Consumer theory** — Preferences, utility, and demand
+5. **Choice under uncertainty** — Risk aversion and risky investment
+6. **Equilibrium** — Walrasian equilibrium and welfare theorems, then equilibrium examples
+
+**Source**
+
+All course notes are available on GitHub: [github.com/FanWangEcon/Micro4Econ](https://github.com/FanWangEcon/Micro4Econ)
+
+```{=latex}
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\setcounter{chapter}{0}
+```

@@ -1,0 +1,15 @@
+# Production Function Curvature
+
+Local derivatives, marginal rates of substitution, input-output levels, and concavity.
+
+{{< include prodcurv1_ces_local_to_global.qmd >}}
+
+{{< include prodcurv2_ces_mrts.qmd >}}
+
+{{< include prodcurv3_input_output_levels.qmd >}}
+
+{{< include prodcurv4_input_curvature.qmd >}}
+
+{{< include prodcurv5_quasiconcave_examples.qmd >}}
+
+{{< include prodcurv6_input_output_units_elasticity.qmd >}}

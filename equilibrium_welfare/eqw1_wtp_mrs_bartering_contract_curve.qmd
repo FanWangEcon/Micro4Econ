@@ -1,0 +1,89 @@
+## Differences in marginal rate of substitution and existence of mutually beneficial trades
+
+### Pareto improving allocations compared to endowment
+
+Given endowment vector over $N$ goods for $J$ individuals:
+
+$$
+\begin{aligned}
+\begin{gathered}
+  \mathbf{e}^j = \left(e^j_1, e^j_2, \ldots, e^j_N\right)\\
+  \mathbf{E} = \sum_{j=1}^J \mathbf{e}^j = \left(\sum_{j=1}^J e^j_1, \sum_{j=1}^J e^j_2, \ldots, \sum_{j=1}^J e^j_N\right) = \left(E_1, E_2, \ldots, E_N\right)
+\end{gathered}
+\end{aligned}
+$$
+
+Can we find alternative allocations $\left\{\mathbf{x}^j\right\}_{j=1}^J$ such that the total allocations equals total endowment, but there is at least one individual strictly better off and everyone else is at least indifferent? If such an allocation exists, then there is an opportunity for mutually beneficial trade, and bartering between individuals can be mutually beneficial.
+
+Given an individual real-valued utility function $u^j$, we say an allocation is Pareto improving compared to the endowment allocation if:
+
+$$
+\begin{aligned}
+\begin{gathered}
+  \sum_{j=1}^J \mathbf{x}^j = \mathbf{E}, \quad \text{and} \quad 
+  u^j\left(\mathbf{x}^j\right) \geq u^j\left(\mathbf{e}^j\right) \quad\\
+   \forall j = 1, 2, \ldots, J, \quad \text{with at least one strict inequality}
+\end{gathered}
+\end{aligned}
+$$
+
+Pareto efficiency is reached when no further Pareto improving allocations exist. Specifically, an allocation $\left\{\mathbf{x}^j\right\}_{j=1}^J$ is Pareto efficient if there does not exist another allocation $\left\{\mathbf{x'}^j\right\}_{j=1}^J$ that is Pareto improving compared to $\left\{\mathbf{x}^j\right\}_{j=1}^J$:
+
+### Variations in willingness to pay, exchange and bartering, and convergence in marginal rate of substitution
+
+Suppose one conducts a survey with Ahspur and Iuh, asking them if they were to receive one more hour of yoga class time (Y), how many units of make-up (M, in ml) they are willing to give up in exchange:
+
+- Ahspur responds that she is willing to give up 2 units of M for 1 unit of Y.
+- Iuh responds that she is willing to give up 5 units of M for 1 unit of Y.
+
+Suppose both Ahspur and Iuh already have some existing levels of yoga class time and make-up (their current endowments), also suppose preferences are strictly monotonic and strictly convex.  To make both better off:
+
+- Iuh gives 3 ml. of makeup to Ahspur
+- Ahspur gives 1 hour of yoga time to Iuh
+
+This is a good deal for Iuh, who give up less than 5 ml. of makeup for 1 hour of yoga time. This is also a good deal for Ahspur, who received more than 2 ml. of makeup for 1 hour of yoga time.
+
+As we have discussed prior, these willingness to pay survey measurements capture the Marginal Rate of Substitution. Specifically: 
+
+$$
+\begin{aligned}
+  MRS^{Ahspur}_{YM} &= \frac{\partial U^{Ahspur}/ \partial Y}{\partial U^{Ahspur}/ \partial M} = \frac{2}{1}\\
+  MRS^{Iuh}_{YM} &= \frac{\partial U^{Iuh}/ \partial Y}{\partial U^{Iuh}/ \partial M} = \frac{5}{1}\\
+\end{aligned}
+$$
+
+Compared to Ahspur, Iuh values $Y$ relatively more than $M$. After our exchange, given strictly monotonic and strictly convex preferences, the gap in willingness-to-pay/MRS between Ahspur and Iuh shrinks: 
+
+- Ahspur, having received more makeup and lost yoga time, would value $Y$ relatively more than before.
+- Iuh, having received more yoga time and lost makeup, would value $Y$ relatively less than before.
+
+When the MRSs equalize, there is no further opportunity for mutually beneficial trade between Ahspur and Iuh. Note that the differences in willingness to pay does not imply that Ahspur and Iuh have different preferences, they could have identical preferences but different endowments. Regardless if their differences in willingness to pay is due to different preferences or different endowments, as long as their willingness to pay differ, there exists an opportunity for mutually beneficial trade.
+
+### Contract curve and bartering equilibrium
+
+The contract curve is the set of all Pareto efficient allocations in an Edgeworth box. In the context of bartering between individuals, the contract curve represents the allocations where no further mutually beneficial trades can be made. At any point on the contract curve, the marginal rates of substitution (MRS) between the two individuals are equalized.
+
+Given endowments, not all points along the contract curve are achievable through bartering. The bartering equilibrium is the specific point on the contract curve that can be reached through a series of mutually beneficial trades starting from the initial endowment allocation.
+
+Formally, bartering equilibrium includes all allocations $\left\{\mathbf{x}^j\right\}_{j=1}^J$ such that: (1) they exhaust resources; (2) they do not make anyone worse off; and (3) they lie on the contract curve where MRSs are equalized across individuals. Formally, the bartering equilibrium allocations satisfy: 
+
+$$
+\begin{aligned}
+\begin{gathered}
+  \sum_{j=1}^J \mathbf{x}^j = \mathbf{E}, \quad 
+  u^j\left(\mathbf{x}^j\right) \geq u^j\left(\mathbf{e}^j\right)\\
+  \forall j = 1, 2, \ldots, J, \\  
+  \text{and} \quad 
+  MRS_{k,k'}^{j} = MRS_{k,k'}^{j'}\\
+  \forall j, j' = 1, 2, \ldots, J  \quad
+  \text{and} \quad \forall k, k' = 1, 2, \ldots, N
+\end{gathered}
+\end{aligned}
+$$
+
+Bartering equilibrium is a subset of the contract curve. Overall, and additionally, these terminologies are helpful in considering the bartering economy:
+
+1. Contract curve: the set of all Pareto efficient allocations in an Edgeworth box.
+2. Bartering equilibrium: the segment along the contract curve that can be reached through a series of mutually beneficial trades starting from the initial endowment allocation.
+3. Lens: the area in the Edgeworth box where mutually beneficial trades can occur, bounded by the indifference curves of the two individuals at their initial endowment point, the bartering equilibrium lies within this lens.
+4. Core: in a two-person economy, the core coincides with the bartering equilibria.

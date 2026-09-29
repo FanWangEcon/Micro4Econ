@@ -1,0 +1,108 @@
+## Utility maximization and expenditure minimization
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Utility maximization, Marshallian demands, and the indirect utility function
+
+Suppose utility follows the key axioms of completeness, transitivity, strict monotonicity, and convexity.
+
+Marshallian demands are the solutions to utility maximization subject to a budget constraint, and the demand for each good is a function of the prices of all goods, $\mathbf{p}$, and the overall level of resources, $y$.
+
+$$
+\begin{align}
+  \begin{split}
+    \mathbf{x}^{\text{m}}\left(
+        \mathbf{p}, y
+      \right) &=
+    \arg \max_{\mathbf{x}} 
+    u\left(
+      \mathbf{x}
+    \right) \\
+    &\text{s.t. }
+    \mathbf{p} \cdot \mathbf{x} \leq y
+  \end{split}
+\end{align}
+$$
+
+Note that in the expression above, $\argmax$ is the "argument" that maximized the objective function given constraint. Note also that given strictly monotonic preference, the resource constraint will always bind because any remaining resources can be used to increase utility.
+
+Evaluating the utility function at the constrained utility maximizing Marshallian demands gives the indirect utility function, 
+
+$$
+v\left(
+  \mathbf{p}, y
+\right)
+$$
+
+, which we also refer to as the value function.
+
+$$
+\begin{align}
+  \begin{split}
+    v\left(
+      \mathbf{p}, y
+    \right) &=
+    u\left(
+      \mathbf{x}^{\text{m}}\left(
+        \mathbf{p}, y
+      \right)
+    \right)
+  \end{split}
+\end{align}
+$$
+
+Note that the value function is determined by the price vector and resources, these are the "states", and the demands are the "controls". The value of the "value function" differs depending on the states, which determine the optimal "controls".
+
+### Expenditure minimization, Hicksian demands, and the expenditure function
+
+Hicksian demands are the solutions to expenditure minimization subject to achieving a target utility level, $v$, and the demand for each good is a function of the prices of all goods, $\mathbf{p}$ and the target utility level, $v$.
+
+$$
+\begin{align}
+  \begin{split}
+    \mathbf{x}^{\text{h}}\left(
+        \mathbf{p}, v
+      \right) &=
+    \arg \min_{\mathbf{x}} 
+    \mathbf{p} \cdot \mathbf{x} \\
+    &\text{s.t. }
+    u\left(
+      \mathbf{x}
+    \right) \geq v
+  \end{split}
+\end{align}
+$$
+
+The utility target constraint states that the utility achieved by the demand choices must equal or exceed target (scalar) utility level $v \in \mathbb{R}$. This constraint will always bind because under strict monotonicity, if it does not bind, we can reduce cost by decreasing demands and still reach target utility.
+
+Evaluating the budget at the Hicksian demands gives the expenditure function, 
+
+$$
+e\left(
+  \mathbf{p}, v
+\right)
+$$
+
+.
+
+$$
+\begin{align}
+  \begin{split}
+    e\left(
+      \mathbf{p}, v
+    \right) &=
+    \mathbf{p} \cdot 
+    \mathbf{x}^{\text{h}}\left(
+      \mathbf{p}, v
+    \right)
+  \end{split}
+\end{align}
+$$
+
+Similar to the value function, the expenditure function is determined by prices and target utility levels, which jointly determine choices. The price vector along with target utility value are the "states", and demand choices are the "controls".

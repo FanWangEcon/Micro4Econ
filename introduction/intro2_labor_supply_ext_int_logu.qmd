@@ -1,0 +1,231 @@
+## Static labor supply examples
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Tradeoff between consumption and leisure
+
+Individuals and firms make decisions. Through economic models, we want to capture the core tradeoffs for the decision of interest that we are studying. What do we gain by choosing something this way or another way, and what do we lose? What are the individual and market characteristics that impact our choices?
+
+Consider the decision over consumption and leisure. Let $u(c,l)$ be the utility function over $c$ and $l$, and assume that $u$ is differentiable. What is the tradeoff between $l$ leisure and $c$ consumption? If I have more leisure, perhaps less time spent working, and perhaps less money for consumption.
+
+To capture this tradeoff, we need some resource constraints. Let $l = g(n)$ be a differentiable time constraint function that maps hours worked to leisure, with higher $n$ lowering $l$. $g(n) = T-n$ for example. Let $c = h(n)$ be a differentiable resource constraint function that maps hours worked to consumption, with higher $n$ increasing $c$. $h(n) = w\cdot n + e$ for example, where $w$ is wage and $e$ is endowment.
+
+The individual's optimization problem is:
+
+$$
+\begin{aligned}
+    \max_{n \in R_{+}} u\left(h(n), g(n)\right)
+\end{aligned}
+$$
+
+The first order condition is:
+
+$$
+\begin{aligned}
+    \frac{du}{dn} &= 
+    \frac{\partial u}{\partial c} \cdot \frac{dh}{dn} + 
+    \frac{\partial u}{\partial l} \cdot \frac{dg}{dn}
+\end{aligned}
+$$
+
+At optimal choices:
+
+$$
+\begin{aligned}
+    \frac{\partial u}{\partial c} \cdot \frac{dh}{dn} = -
+    \frac{\partial u}{\partial l} \cdot \frac{dg}{dn}
+\end{aligned}
+$$
+
+$\frac{\partial u}{\partial c}$ is the marginal utility of consumption, $\frac{\partial u}{\partial l}$ is the marginal utility of leisure. $\frac{dh}{dn}$ is the marginal increase in consumption from working one more hour, $\frac{dg}{dn}$ is the marginal decrease in leisure from working one more hour.
+
+The optimality condition here describes the tradeoff between consumption and leisure. On the one hand, working one more hour increases consumption by $\frac{dh}{dn}$, which increases utility by $\frac{\partial u}{\partial c} \cdot \frac{dh}{dn}$. On the other hand, working one more hour decreases leisure by $\frac{dg}{dn}$, which decreases utility by $\frac{\partial u}{\partial l} \cdot -\frac{dg}{dn}$. At the optimum, the marginal increase in utility from working one more hour is equal to the marginal decrease in utility from working one more hour.
+
+### Tradeoff between consumption and leisure, discrete
+
+First order condition makes sense when we consider continuous choices. But we know that the critical labor supply decision is often discrete: work or not work, and if work, part time or full time.
+
+To consider this, we modify the choice set of the consumption and leisure problem:
+
+$$
+\begin{aligned}
+    \max_{n \in \left\{M_i\right\}_{i=1}^J } u\left(h(n), g(n)\right)
+\end{aligned}
+$$
+
+Perhaps $J=3$, and $\left\{M_i\right\}_{i=1}^3 = \left\{0, \frac{T}{2}, T\right\}$, that is, not work, work part time, or work full time, where $T$ is total time available.
+
+In this setting, the gains and losses to consumption and utility shifts between these three discrete alternatives. The maximization problem is no longer differentiable, and we cannot use first order conditions to characterize the tradeoff. Instead, we can compute the utility at each discrete choice, and compare the utility across choices. This means comparing three utilities and finding the max:
+
+$$
+\begin{aligned}
+\max\left(
+    u\left(h(0), g(0)\right), 
+    u\left(h\left(\frac{T}{2}\right), g\left(\frac{T}{2}\right)\right), 
+    u\left(h(T), g(T)\right) 
+    \right)
+\end{aligned}
+$$
+
+Let $\mathcal{A}$ be the choice set, whether discrete or continuous, the optimal choice is:
+
+$$
+\begin{aligned}
+    n^{\ast} = \argmax_{n \in \mathcal{A}} u\left(h(n), g(n)\right)
+\end{aligned}
+$$
+
+### Log utility and linear budget
+
+Given log utility, we have:
+
+$$
+\begin{aligned}
+    u(c, l) = \ln(c) + \psi \cdot \ln(l)
+\end{aligned}
+$$
+
+Let $n$ be hours working and $T$ be total hours, the time constraint is:
+
+$$
+\begin{aligned}
+    l + n &= T
+\end{aligned}
+$$
+
+Let $w$ be wage and $e \ge 0$ be endowment, the resource constraint is:
+
+$$
+\begin{aligned}
+    c = w\cdot n + e
+\end{aligned}
+$$
+
+These are linear constraint. The utility maximization problem is:
+
+$$
+\begin{aligned}
+    \max_{n} \ln(w\cdot n + e) + \psi \cdot \ln(T-n)
+\end{aligned}
+$$
+
+What is the choice set for $n$?
+
+If $n\in\mathcal{R}$, that means $n$ could be positive or negative. When $n$ is positive, the individual works. When $n$ is negative, the individual hires other to increase his own leisure time.
+
+If $n \ge 0$, $0$ is potential binding constraint, when $e>0$.
+
+If $n\in\mathcal{R}$, there are still two "natural constraints" induced by log utility. The individual would at most work $<T$ hours, and hire at most $>\frac{-e}{w}$ hours of work. These "natural constraints" are never binding.
+
+### Unconstrained continuous labor supply decision
+
+We now solve the continuous problem:
+
+$$
+\begin{aligned}
+    n^{\ast}(w) = \argmax_{n \in \mathcal{R}} 
+    \ln(w\cdot n + e) + \psi \cdot \ln(T-n)
+\end{aligned}
+$$
+
+$n^{\ast}(w)$ is the optimal unconstrained continuous labor supply choice that is a function of wage $w$. There is a wage, $w^{\ast}$, at which the individual begins to work, and below which the individual hires others.
+
+$n^{\ast}(w)$ is the root of the following equation:
+
+$$
+\begin{aligned}
+  \frac{w}{w\cdot n^{\ast}(w) + e} &= 
+  \frac{\psi}{T- n^{\ast}(w)}\\
+  T\cdot w - n^{\ast}(w)\cdot w &= 
+  \psi\cdot w \cdot n^{\ast}(w) + \psi \cdot e\\
+  n^{\ast}(w) &= 
+  \frac{
+    T \cdot w - \psi \cdot e
+  }{
+    \psi \cdot w + w
+  }\\
+  n^{\ast}(w) &= 
+  \frac{
+    T 
+  }{
+    \psi + 1
+  } -
+  \frac{1}{w}\cdot
+  \frac{
+     \psi \cdot e
+  }{
+    \psi + 1
+  }
+\end{aligned}
+$$
+
+Note that:
+
+- $n^{\ast}(w)$ is increasing in $w$.
+- $\lim_{w \rightarrow \infty} n^{\ast}(w) = \frac{T}{\psi+1}$, which is the maximum hours the individual would work. 
+- As long as $e>0$, $\lim_{w \rightarrow 0} n^{\ast}(w) = -\infty$, the individual would hire an ever larger number of worker-hours as wage decreases. 
+- The labor supply curve is at the same time a supply and demand curve, depending on $w$, and it is non-linear,
+
+We can find $w^{\ast, \text{workorhire}}$, which is the root of the following equation:
+
+$$
+\begin{aligned}
+\frac{
+  T 
+}{
+  \psi + 1
+} &=
+\frac{1}{w^{\ast, \text{workorhire}}}\cdot
+\frac{
+    \psi \cdot e
+}{
+  \psi + 1
+}\\
+w^{\ast, \text{workorhire}} &=
+\frac{\psi+1}{T}\cdot
+\frac{
+    \psi \cdot e
+}{
+  \psi + 1
+}\\
+w^{\ast, \text{workorhire}} &=
+\frac{\psi\cdot e}{T}\\
+\end{aligned}
+$$
+
+We are deriving here the threshold value of wages where the individual switches from hiring others to work to working for others. $w^{\ast, \text{workorhire}}$ is increasing in endowment $e$ (higher endowment increases the value of wage needed to switch to working for others), increasing in preference for leisure $\psi$ (higher preferences for leisure increases the value of wages needed to switch to working for others), and decreasing in total time available $T$ (higher total available time lowers the value of wages needed to switch to working for others).
+
+### Discrete optimal labor supply decision
+
+Now suppose $n \in \left\{0, \frac{T}{2} \right\}$.
+
+We now solve the discrete problem:
+
+$$
+\begin{aligned}
+    n^{\ast, \text{discrete}}(w) = \argmax_{n \in \left\{0, \frac{T}{2}\right\}} \ln(w\cdot n + e) + \psi \cdot \ln(T-n)
+\end{aligned}
+$$
+
+$n^{\ast, \text{discrete}}(w)$ is the optimal discrete labor supply choice that is a function of wage $w$. There is a reservation wage, $w^{\ast, \text{res}}$, over which the individual works $\frac{T}{2}$ hours, and below which the individual does not work.
+
+$w^{\ast, \text{res}}$ is the root of the following equation:
+
+$$
+\begin{aligned}
+  \ln\left(w^{\ast, \text{res}} \cdot \frac{T}{2} + e\right) + \psi \cdot \ln\left(\frac{T}{2}\right) 
+  &= 
+  \ln(e) + \psi \cdot \ln(T)\\
+  w^{\ast, \text{res}} 
+  &= 
+  \frac{\exp\left(\ln(e) + \psi\ln(2)\right) - e}{0.5\cdot T}
+\end{aligned}
+$$
+
+Note that $w^{\ast, \text{res}}$ is increasing in endowment $e$, preference for leisure $\psi$, and decreasing in total time $T$.

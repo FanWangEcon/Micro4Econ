@@ -1,0 +1,10 @@
+# Conda environment for rendering the Micro4Econ Quarto book.
+# Create:  conda env create -f environment.yml
+# Update:  conda env update -f environment.yml --prune
+name: wk_micro4econ
+channels:
+  - conda-forge
+dependencies:
+  - quarto
+  - r-base>=4.3
+  - tectonic

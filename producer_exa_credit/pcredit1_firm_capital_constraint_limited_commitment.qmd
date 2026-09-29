@@ -1,0 +1,234 @@
+## Endogenous capital constraint with limited commitment
+
+### The entrepreneur-firm's problem
+
+There are $T$ periods. At the start of each period, we know:
+
+- $a_t$: amount of savings/borrowing at the start of a period.
+- $\Lambda_t$: entrepreneurial-productivity type.
+
+Suppose the individual has already chosen to be an entrepreneur, the individual makes these choices:
+
+- $k_t$: capital rented, static choice, a choice when operating a firm
+- $l_t$: labor units hired, static choice, a choice when operating a firm
+- $a_{t+1}$: future savings.
+
+The production function is $f(\Lambda, k_t, l_t)$, and suppose that:
+
+- $\frac{df}{d\Lambda} > 0$: higher talent, higher output.
+
+### The one period problem and entrepreneurial selection
+
+Rather than worrying about dynamics, we focus on the static intra-period firm's maximization problem. Since this is a static problem, we do not need time subscripts. The profit maximization problem is:
+
+$$
+\begin{gathered}
+  \max_{
+    \begin{array}{c}
+      k \le \overline{k}\left(\Lambda, a\right) \\
+      l \in \mathbb{R}_+
+    \end{array}
+  }
+  \left(
+    f(\Lambda, k, l)
+    - l \cdot w - k \cdot r
+  \right)\\
+\end{gathered}
+$$
+
+We have in the problem above, normalized output price to one and also assumed that the depreciation of capital is zero. 
+
+The problem above contains a new element, the endogenous borrowing constraint $k \le \overline{k}(\Lambda, a)$, which is determined by the individual's entrepreneurial type $\Lambda$ and the individual's savings $a$. The individual can only borrow up to $\overline{k}(\Lambda, a)$ from the bank. 
+
+The presence of this constraint is very important. Without the constraint, we have a full separation between the **entrepreneur** and the **financier**. Someone with high $\Lambda$ would always be able to get the optimal amount of capital $k$ given prices, regardless of the $a$, savings/wealth level of the individual. And those with lots of $a$ can earn high returns through saving their money at the bank and the bank lending out to high ability entrepreneurs.
+
+In reality, however, we know that banks do not lend to everyone, and many with talents might be constrained in their ability to operate due to their lack of $a$/wealth. So the **entrepreneur** often has to be also already rich in $a$ for the bank to lend to them. Why does this reality exist? What economic incentive structure, information problems/frictions exist that lead to this reality?
+
+### L-only profit maximization, conditional on $k$
+
+Before we proceed to incentive compatibility, let's first solve the profit maximization problem conditional on $k$. The individual chooses labor $l$ to maximize profits given $k$. The profit maximization problem conditional on $k$ is:
+
+$$
+\begin{align}
+  \pi^{\ast}(\Lambda, k) = 
+  \max_{l} 
+  f(\Lambda, k, l) - l \cdot w - k \cdot r
+\end{align}
+$$
+
+Suppose we have a Cobb-Douglas production function, and assume that the function has decreasing returns to scale, so that $\alpha + \beta < 1$ and $\alpha, \beta \in (0,1)$:
+
+$$
+\begin{align}
+  f(\Lambda, k, l) = \Lambda \cdot k^{\alpha} \cdot l^{\beta}
+\end{align}
+$$
+
+The optimal choice for $l(k)$ is:
+
+$$
+\begin{align}
+  l^{\ast}(k) = \left(
+    \frac{\beta \cdot \Lambda}{w} 
+  \right)^{\frac{1}{1-\beta}} \cdot k^{\frac{\alpha}{1-\beta}}
+\end{align}
+$$
+
+Plugging $l(k)$ back into the profit function and simplifying, we have:
+
+$$
+\begin{align}
+  \pi^{\ast}(\Lambda, k) 
+  &= \underbrace{
+    \Lambda^{\frac{1}{1-\beta}} \cdot \left(\frac{\beta}{w}\right)^{\frac{\beta}{1-\beta}}
+  \cdot \left[
+    1 - \beta
+  \right] 
+  }_{\Gamma(\Lambda, w)}
+  \cdot k^{\frac{\alpha}{1-\beta}}
+  - k \cdot r\\
+  &= \Gamma(\Lambda, w) \cdot k^{\frac{\alpha}{1-\beta}} - k \cdot r
+\end{align}
+$$
+
+### Limited commitment and incentive compatibility constraint
+
+Now suppose that the bank is concerned about someone running away what what was borrowed. What happens with the $k$ borrowing process is:
+
+1. You borrow $k$ (e.g., a tractor).
+2. You use the $k$ for the period to produce and there are wears and tears, so at the end of the period, the $k$ is worth $(1-\delta) k$, but for simplicity, we assume $\delta=0$.
+3. You have to return $k$ along with $k\cdot r$ interest to the bank.
+4. Given depreciation, your total costs of borrowing $k$ is $k \cdot (r + \delta)$, again, we assume $\delta=0$ for simplicity.
+
+Suppose you borrowed in Houston, and you also live in Alaska. So you could run away to Alaska and not return the tractor. The bank would not be able to repossess the tractor. So the bank would only lend you if it is sure that you would not run away. 
+
+So there is now an incentive compatibility constraint that the individual has to satisfy, the value of reneging and running away must be the same or less than the value of staying and repaying. The bank's only decision is how much to lend $k$, so the bank, searches for an individual-specific threshold $\overline{k}(a, \Lambda)$ such that the individual with $(a, \Lambda)$ would not run away if $k \le \overline{k}(a, \Lambda)$ and would run away if $k > \overline{k}(a, \Lambda)$.
+
+Given $k$, if stay and repay:
+
+- Earns the profits from optimizing over labor choices conditional on $k$, the $\pi^{\ast}\left(\Lambda, \epsilon, k\right)$ we found, this includes paying $k \cdot (r + \delta)$ to the bank.
+- Keeps $a \cdot (r+1)$ stored at the bank.
+
+Given $k$, if run away:
+
+- Earns $\theta$ fraction of the profits from optimizing over labor choices conditional on $k$, the $\pi^{\ast}\left(\Lambda, \epsilon, k\right)$ we found.
+- Lose the $a \cdot (r+1)$ stored at the bank.
+- Keep $\theta$ fraction of non-depreciated $k$ borrowed from the bank.
+
+$\theta$ captures the extent to which you can successfully run away. 
+
+Given these, the incentive compatibility constraint is:
+
+$$
+\begin{align}
+  \pi^{\ast}(\Lambda, k)  + a \cdot (r+1)
+  \ge 
+  \theta \cdot \left(
+    \pi^{\ast}(\Lambda, k) + k
+  \right)
+\end{align}
+$$
+
+When someone comes to the bank, the bank knows the individual's $a$ savings level, suppose the bank also knows $\Lambda$ entrepreneurial type, then the bank can solve for the maximum $k$ that satisfies the incentive compatibility constraint above, which would be the maximum amount the bank is willing to lend, $\overline{k}(a, \Lambda)$.
+
+*Section corrections thanks to*:
+
+- Chad Stevenson, 2025-12-03 13:53:07
+
+### Solving for the endogenous borrowing constraint
+
+Plug in the profit function and rearranging, the incentive compatibility constraint can be rewritten as:
+
+$$
+\begin{align}
+  (1 - \theta) \cdot \Gamma(\Lambda, w) \cdot k^{\frac{\alpha}{1-\beta}} + a \cdot (r+1)
+  \ge 
+  k \cdot [r (1 - \theta) + \theta]
+\end{align}
+$$
+
+Intersection from a straight line and a concave curve:
+
+- Consider $k$ as the variable along the x-axis
+- The right hand side is linear in $k$, which means that the equation on the right hand side is a straight line through the origin with a positive slope. This is plotted in blue in the figure below.
+- On the left hand side, we start at $a \cdot (r+1)$ when $k=0$, and then the left hand side increases in $k$ at a decreasing rate, since $\frac{\alpha}{1-\beta} < 1$, we have a concave function. This is plotted in red in the figure below.
+- There exists a unique intersection point between the two curves, which we denote as $\overline{k}^{\ast}(a, \Lambda)$. The individual would not run away if $k \le \overline{k}^{\ast}(a, \Lambda)$ and would run away if $k > \overline{k}^{\ast}(a, \Lambda)$.
+
+We choose a number of numerical values for parameters below and visualize the two curves and their intersection. The individual here is able to finance much more than what they are able to just with their own individual savings, but they are not able to borrow up to any amount they want.
+
+![intersection plot](_img/entrepreneurial_choice_limited_commitment.png)
+
+```python
+# AI prompt for visualization:
+# Create visualization:
+# Let theta = 0.8
+# Let r= 0.05 and w = 1
+# Let \alpha = 0.3 and \beta = 0.4
+# Let \Lambda = 1
+# the x-axis shows levels k
+# we draw two lines.
+# the first line is blue, it plots the equation on the right-hand side above, draw the line starting at the origin and using the slope r*(1-theta) + theta
+# the second line is red, it plots the equation on the left-hand side above, draw the curve starting at a*(r+1) when k=0 and then increasing in k with decreasing slope. 
+# Label the two lines and add a legend.
+# Find the intersection point and label it as \overline{k}^*
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Parameters
+theta = 0.5
+r = 0.05
+w = 0.10
+alpha = 0.3
+beta = 0.4
+Lambda = 1
+a = 0.25  # set a=0 for illustration, can change as needed
+
+# Gamma(Lambda, w)
+Gamma = (Lambda**(1/(1-beta))) * (beta/w)**(beta/(1-beta)) * (1-beta)
+
+# Exponents
+k_exp = alpha/(1-beta)
+
+# k grid
+k = np.linspace(0, 5, 500)
+
+# Left-hand side (red curve)
+lhs = (1-theta)*Gamma*k**k_exp + a*(r+1)
+
+# Right-hand side (blue line)
+rhs_slope = r*(1-theta) + theta
+rhs = rhs_slope * k
+
+# Find intersection
+from scipy.optimize import fsolve
+
+def diff(k_val):
+  return (1-theta)*Gamma*k_val**k_exp + a*(r+1) - rhs_slope*k_val
+
+k_star = fsolve(diff, x0=1)[0]
+lhs_star = (1-theta)*Gamma*k_star**k_exp + a*(r+1)
+
+plt.figure(figsize=(8,5))
+plt.plot(k, rhs, label='Right-hand side: $k \\cdot [r(1-\\theta)+\\theta]$', color='blue')
+plt.plot(k, lhs, label='Left-hand side: $(1-\\theta)\\Gamma(\\Lambda, w)k^{\\frac{\\alpha}{1-\\beta}} + a(r+1)$', color='red')
+plt.scatter([k_star], [lhs_star], color='black', zorder=5)
+plt.annotate(r'$\overline{k}^*$', xy=(k_star, lhs_star), xytext=(k_star+0.2, lhs_star),
+       arrowprops=dict(arrowstyle='->', color='black'), fontsize=12)
+
+plt.xlabel('$k$')
+plt.ylabel('Value')
+plt.title('Borrowing Constraint: Intersection of LHS and RHS')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+```
+
+### Buera, Kaboski, and Shin (2011)
+
+See Buera, Francisco J., Joseph P. Kaboski, and Yongseok Shin. 2011. "Finance and Development: A Tale of Two Sectors." American Economic Review 101 (5): 1964-2002. 
+
+> We develop a quantitative framework to explain the relationship between aggregate/sector-level total factor productivity (TFP) and financial development across countries. Financial frictions distort the allocation of capital and entrepreneurial talent across production units, adversely affecting measured productivity. In our model, sectors with larger scales of operation (e.g., manufacturing) have more financing needs, and are hence disproportionately vulnerable to financial frictions. Our quantitative analysis shows that financial frictions account for a substantial part of the observed cross-country differences in output per worker, aggregate TFP, sector-level relative productivity, and capital-to-output ratios. (JEL E23, E44, O41, O47)
+
+https://www.aeaweb.org/articles?id=10.1257/aer.101.5.1964.

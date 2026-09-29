@@ -1,0 +1,95 @@
+## Aggregating over supply and demand
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Equilibrium wage and exogenous prices
+
+We have the labor supply curve, where $T$ is time availability, $\psi$ is the leisure preference parameter, and $e$ is the endowment:
+
+$$
+\begin{aligned}
+  n^{s, \ast}(w ; T, \psi, e)
+\end{aligned}
+$$
+
+And this labor demand curve, where $A$ is the firm's aggregate productivity level:
+
+$$
+\begin{aligned}
+     n^{d, \ast}\left(w; A\right) 
+\end{aligned}
+$$
+
+Assume that labor supply and demand functions are both positive over $w > 0$, and that labor supply is strictly increasing in $w$ while labor demand is strictly decreasing in $w$: 
+
+$$
+\begin{aligned}
+  \frac{\partial n^{s, \ast}(w ; T, \psi, e)}{\partial w} > 0, \quad
+  \frac{\partial n^{d, \ast}\left(w; A\right)}{\partial w} < 0
+\end{aligned}
+$$
+
+### Market clearing with one household and one firm
+
+Suppose we only have one firm and only one household/worker, all units of labor hired by the firm will come from this one worker.
+
+Let $\Omega = \left\{T, \psi, e, A\right\}$ be all parameters of the model. $w^{\ast, \text{equi}} (\Omega)$ is the wage rate that equates labor demand and supply given $\Omega$. The equilibrium wage is the root that solves the following non-linear equation:
+
+$$
+\begin{aligned}
+n^{d, \ast}\left(w^{\ast, \text{equi}}_1\left(\Omega\right); A\right) = 
+n^{s, \ast}(w^{\ast, \text{equi}}\left(\Omega\right);
+T, \psi, e)
+\end{aligned}
+$$
+
+Given the functional form we have, there will always be a unique equilibrium: the demand curve is strictly decreasing in $w_1$, the supply curve is strictly increasing in $w_1$, and labor demand at all $w_1$ levels is positive.
+
+### Market clearing with J households and K firms
+
+In the local labor market, we could have $J$ households with heterogeneous time availability, preferences, and endowments, and we could also have $K$ firms with heterogeneous production function parameters. 
+
+Note that all households and firms face the same prices. 
+
+Let $\widehat{\Omega} = \left\{\left\{T_j, \psi_j, e_j\right\}_{j=1}^J, \left\{A_k\right\}_{k=1}^K\right\}$ be all parameters of the model. $w^{\ast, \text{equi}}(\widehat{\Omega})$ is the wage rate that equates labor demand and supply given $\widehat{\Omega}$, which contains the characteristics of all households and firms. The equilibrium wage is the root that solves the following  equation:
+
+$$
+\begin{aligned}
+\sum_{k=1}^K 
+n^{d, \ast}\left(w^{\ast, \text{equi}}\left(\widehat{\Omega}\right); A_k\right) =
+\sum_{j=1}^J 
+n^{s, \ast}(w^{\ast, \text{equi}}\left(\widehat{\Omega}\right) ; 
+T_j, \psi_j, e_j)
+\end{aligned}
+$$
+
+Note that we are assuming that the households and the firms have different parameters but share the same utility maximization and profit maximization problems (same functional forms). Because of these, we do not need to put $k$ and $j$ subscripts on the optimal choice functions: The demand and supply functions are homogeneous across individuals, who differ in parameters for the functions. If we add $k$ and $j$ subscripts to the household's supply and firm's demand equations, that would be generalizing the structure here to allow for different functional forms across households and firms. 
+
+### Market clearing with distributions of households and firms
+
+Rather than using the summation sign, when we have the joint distribution of household and firm characteristics, we could replace the summation signs with integrals. we might have distribution information on preferences, resources, constraints and technologies, and we integrate over these distributions.
+
+Suppose now that for firms, productivity follows some cumulative distribution function $F(A)$, and suppose on the household side, time availability is homogeneous across households, but preferences and endowment follow some distribution and are correlated, then the market clearing condition becomes:
+
+$$
+\begin{aligned}
+\int
+n^{d, \ast}\left(w^{\ast, \text{equi}}; 
+ A\right) f(A) dA =
+\int\left(
+\int
+n^{s, \ast}(w^{\ast, \text{equi}} ; 
+T, \psi, e)
+f(e|\psi)de
+\right)
+f(\psi)d\psi
+\end{aligned}
+$$
+
+Given functional form assumptions on the marginal and conditional distribution functions, we can solve for the  integrals above and derive the equilibrium wage rate for $w$. In this setting, we say that we have a continuum of firms and households.

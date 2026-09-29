@@ -1,0 +1,258 @@
+## Uncertainty in production, hidden information, and costly state verification
+
+Previously, we discussed the possibility that individuals might run away, limited commitment, and endogenous incentive compatible borrowing constraint.
+
+### Production with uncertainty
+
+Suppose the firm/entrepreneur is staying for sure. But we add uncertainty to production. The production function is dependent on capital only, a productivity shock $\epsilon$ that is drawn after the firm borrows capital $k$ from the bank, and a productivity type value $A$ that the firm knows at the time of borrowing. Ex-post the realization of productivity shock $\epsilon$, the output of the firm is:
+
+$$
+\begin{align}
+  \text{Revenue} = f(k, A, \epsilon)
+\end{align}
+$$
+
+Where:
+
+- $f$ is strictly increasing in all its arguments, and concave in $k$.
+- At the time of $k$ decision making, the firm knows that the random variable $\epsilon$ follows a cumulative distribution function $F(\epsilon)$, but does not know the realization of $\epsilon$ yet.
+- Let the support of $\epsilon$ be $\epsilon \in [\underline{\epsilon}, \overline{\epsilon}]$.
+
+The expected output of the firm is:
+
+$$
+\begin{align}
+E_{\epsilon}[f(k, A, \epsilon)] = \int f(k, A, \epsilon) dF(\epsilon) 
+\end{align}
+$$
+
+As a mathematical note, we use the equation above, rather than the one below because F might not be continuous and might not have a pdf. It might also be a mixed distribution that is partly discrete and partly continuous. $dF(\epsilon)$ denotes integration with respect to the probability measure induced by the cdf $F$. If $F$ has a pdf $f(\epsilon)$, then the equation above is equivalent to:
+
+$$
+\begin{align}
+E_{\epsilon}[f(k, A, \epsilon)] = \int f(k, A, \epsilon) f(\epsilon) d\epsilon 
+\end{align}
+$$
+
+In one setup, $\epsilon$ might be either $0$ or $1$, with probability $p$ and $1-p$. In this case, the expected revenue is:
+
+$$
+\begin{align}
+E_{\epsilon}[f(k, A, \epsilon)] = p f(k, A, 1) + (1-p) f(k, A, 0)
+\end{align}
+$$
+
+We will focus on the mean here, because that is the objective of interest for firms that are risk neutral. For risk averse firms, they might care about the full distribution of returns beyond the mean.
+
+### The standard debt contract
+
+Jointly with uncertainty in production, there is also uncertainty in whether the firm can repay its loan. If things don't go well and the firm draws a low $\epsilon$, the output from the firm might not be sufficient to repay debt. As long as repayment is less than what is owed, we call this default. Assume that we are dealing with limited liability firms and the bank can only seize what the firm produces and not other assets of firm owners.
+
+Under a *standard debt contract*, we have:
+
+1. Repayment of $r\cdot k$ if the firm does not default.
+2. Bank seizes f(k, A, $\epsilon$) if the firm defaults and fails to repay $r\cdot k$.
+3. Bank sends an inspector to verify in case of default, and the bank pays a verification cost $v$ to inspect each firm.
+
+### Full information: Firm's problem with uncertainty in repayment, default
+
+Suppose the bank actually does not have to pay a verification cost to know what is happening at each firm. There is no hidden information problem. The bank knows exactly what the realization of $\epsilon$ is.
+
+Previously, we write down a firm's maximization problem, without uncertainty as and with output price normalized to 1 as:
+
+$$
+\begin{align}
+\max_k  f(k, A) - r\cdot k \\
+\end{align}
+$$
+
+With uncertainty under the standard debt contract, we have to not only adjust the revenue part of the equation, we also have the adjust for the repayment part of the equation above for the firm, depending on whether the firm defaults or not. 
+
+When does the firm default? The firm defaults when the output is less than what is owed, that is, when $\epsilon$ is such that $f(k, A, \epsilon) < r\cdot k$. The profit maximization problem of the firm is facing uncertainty and the standard debt contract is:
+
+$$
+\begin{align}
+\pi^{\ast}\left( 
+  r, A
+\right) = 
+\max_k  
+\int_{\epsilon : f(k, A, \epsilon) < r\cdot k} 
+\left( 0 \right) \cdot dF(\epsilon) +
+\int_{\epsilon : f(k, A, \epsilon) \ge r\cdot k}
+\left(f(k, A, \epsilon)  - r \cdot k \right) \cdot dF(\epsilon)
+\end{align}
+$$
+
+- $\pi^{\ast}(r, A)$ is the optimal expected profit of the firm given interest rate $r$ and productivity type $A$, it is not a function of $\epsilon$, which is not known at the time of borrowing.
+- The optimal capital choice can be denoted as $k^{\ast}(r, A)$.
+- When the firm defaults, it gets zero profit, all outputs are seized by the bank.
+- When the firm does not default, it pays back $r\cdot k$ to the bank, and keeps the rest of the output.
+- Note that the zero term above matters even though it is zero: we are looking at the overall expected profit, not the average profit conditional on not defaulting.
+
+### Hidden information: Firm's optimal reporting problem
+
+In the world without default, repayment is fixed at $r\cdot k$. But now, repayment is contingent on the output of the firm. If the output is low, the firm defaults and pays as little as nothing. If the output is high, the firm pays back $r\cdot k$. If the bank knows exactly how well the firm is doing, then the borrower will pay as it is supposed to. But if the bank does not know how well the firm is doing, then the borrower has an incentive to tell the bank that it is doing poorly, and default on their loan, even if they are actually doing well. This is a hidden information problem.
+
+A large bank lends to millions of customers and has a limited staff, there is an inherent information problem, an asymmetric information problem, with the entrepreneur-firm knowing exactly what the realization of $\epsilon$ is, but the bank does not. In the standard debt contract, the bank pays to verify if a firm defaults. But now, suppose the bank either is unable to afford the verification cost or the technology for verification is not available. In this case, the bank has no way of knowing how well the firm is doing and has to rely on the firm's reporting of $\epsilon$.
+
+Reporting adds another layer of decision to the firm's problem. In the full information setting, the only decision was the ex-ante capital decision. Now, ex-post the realization of uncertainty, given the realization of $\epsilon$, the firm has two choices, reporting truthfully or report an $\widehat{\epsilon}$ that is other than $\epsilon \neq \widehat{\epsilon}$. If the firm reports truthfully, it earns realized profits:
+
+$$
+\begin{align}
+\pi^{\ast, \text{truthful}}\left(r, A, k, \epsilon\right) = \max\left(f\left(k, A, \epsilon\right) - r\cdot k, 0\right)
+\end{align}
+$$
+
+$\pi^{\ast, \text{truthful}}\left(r, A, k, \epsilon\right)$ is the ex-post profit of the firm, given $r, A$ known at the time of deciding $k$, the first stage $k$ decision, and the realization of $\epsilon$, under truthful reporting. When the firm's revenue falls short of $r\cdot k$, the bank extracts all the outputs, and the firm gets zero profit.
+
+If the firm does not report truthfully, it solves the optimal reporting problem of what $\widehat{\epsilon}$ to report. Let $\epsilon^{\ast}$ be the threshold such that $f(k, A, \epsilon^{\ast}) = r\cdot k$. Suppose $\epsilon \ge \epsilon^{\ast}$, so the firm is doing well, and it can pay back $r\cdot k$. If it reports $\widehat{\epsilon} \ge \epsilon^{\ast}$, it pays $r \cdot k$ back to the bank, if it reports $\widehat{\epsilon} < \epsilon^{\ast}$, it pays $f(k, A, \widehat{\epsilon}) < r \cdot k$, since $f$ is strictly increasing in $\epsilon$, it will report $\widehat{\epsilon} = \underline{\epsilon}$ to maximize profits:
+
+$$
+\begin{align}
+  \underline{\epsilon} = 
+  \argmax_{\widehat{\epsilon}}
+  f\left(k, A, \epsilon\right) - 
+  \left(
+    r\cdot k \cdot 
+    \mathbf{1} \left\{
+      \widehat{\epsilon} \ge \epsilon^{\ast}
+      \right\} +
+    f\left(k, A, \widehat{\epsilon}\right) \cdot 
+    \mathbf{1} \left\{
+      \widehat{\epsilon} < \epsilon^{\ast}
+      \right\}
+  \right)
+\end{align}
+$$
+
+If the firm is doing poorly, $\epsilon < \epsilon^{\ast}$, then it cannot pay back $r\cdot k$. If it reports $\epsilon$, it will get zero profit. If it reports $\widehat{\epsilon} < \epsilon$, it will get $f(k, A, \epsilon) - f(k, A, \widehat{\epsilon}) > 0$. Hence, it will also report $\widehat{\epsilon} = \underline{\epsilon}$ to maximize profits.
+
+$$
+\begin{align}
+  \underline{\epsilon} = 
+  \argmax_{\widehat{\epsilon}}
+  f\left(k, A, \epsilon\right) - 
+  \left(
+    f\left(k, A, \widehat{\epsilon}\right) \cdot 
+    \mathbf{1} \left\{
+      \widehat{\epsilon} < \epsilon^{\ast}
+      \right\}
+  \right)
+\end{align}
+$$
+
+If the firm misreporting, given the optimal reporting strategy above, the profit for the misreporting firm is:
+
+$$
+\begin{align}
+  \pi^{\ast, \text{misreport}}\left(A, k, \epsilon\right) = f\left(k, A, \epsilon\right) - f\left(k, A, \underline{\epsilon}\right)
+\end{align}
+$$
+
+The profit under mis-reporting is not a function of the interest rate $r$. Should the firm report truthfully or misreport? Taking the max of the two profits above:
+
+$$
+\begin{align}
+  \pi^{\ast, \text{misreport}}\left(A, k, \epsilon\right) = 
+  \max \left(
+    \pi^{\ast, \text{truthful}}\left(r, A, k, \epsilon\right),
+    \pi^{\ast, \text{misreport}}\left(A, k, \epsilon\right)
+  \right)
+\end{align}
+$$
+
+- Since $f(k, A, \underline{\epsilon}) < r\cdot k$, profit is higher under misreporting when is $\epsilon > \epsilon^{\ast}$. 
+- When $\epsilon^{\ast} \ge \epsilon > \underline{\epsilon}$, there is positive profit   mis-reporting, but zero profit from truthful reporting.
+- If $\epsilon = \underline{\epsilon}$, then the firm is indifferent between reporting truthfully and mis-reporting.
+
+Overall, it is optimal to misreport under hidden information. This is bad news for the bank because every borrower will default.
+
+*Section corrections thanks to*:
+
+- Yalin Liu, 2025-10-15 15:37:32
+- Yubin Shin, 2025-12-03 13:11:32
+
+### Costly state verification and incentive compatibility for truthful reporting
+
+Now, we introduce the verification technology. Under the standard debt contract, the bank does not verify if the firm repays as contracted, but verifies if the firm defaults. 
+
+The optimal reporting problem for the firm where $\epsilon \ge \epsilon^{\ast}$ is now:
+
+$$
+\begin{align}
+  f\left(k, A, \epsilon\right) - r\cdot k   =
+  \max_{\widehat{\epsilon}}
+  f\left(k, A, \epsilon\right) - 
+  \left(
+    r\cdot k \cdot 
+    \mathbf{1} \left\{
+      \widehat{\epsilon} \ge \epsilon^{\ast}
+      \right\} +
+    r\cdot k\cdot 
+    \mathbf{1} \left\{
+      \widehat{\epsilon} < \epsilon^{\ast}
+      \right\}
+  \right)\\
+\end{align}
+$$
+
+If the firm misreports, upon verification that $\epsilon > \epsilon^{\ast}$, the bank will require $r\cdot k$ back. So the reporting decision does not matter, the firm is indifferent between reporting truthfully and misreporting. Similarly, the optimal reporting problem for the firm where $\epsilon < \epsilon^{\ast}$ is now:
+
+$$
+\begin{align}
+  0 = 
+  \max_{\widehat{\epsilon}}
+  f\left(k, A, \epsilon\right) - 
+  \left(
+    f\left(k, A, \epsilon\right) \cdot 
+    \mathbf{1} \left\{
+      \widehat{\epsilon} < \epsilon^{\ast}
+      \right\}
+  \right)
+\end{align}
+$$
+
+Misreporting does not change the profit of the firm, the firm is indifferent between reporting truthfully and misreporting. 
+
+The optimal profit from the sub-problem over the level of mis-reporting is the same as the profit from truthful reporting. Hence, the firm is indifferent between reporting truthfully and misreporting. The firm now has no incentive to misreport, given costly state verification conducted by the bank. If there are any punishments for misreporting discovered upon verification (e.g., legal penalties, loss of future access to credit), then the firm will strictly prefer to report truthfully.
+
+### Bank's profit with costly state verification
+
+The bank lends to a continuum of firms with total unit mass 1 at rate $r$. Ex-ante firms differ in how much they borrow due to heterogeneities in $A$. The bank pays verification costs $v$ for firms that default. Under a standard debt contract, the revenue for the bank is:
+
+$$
+\begin{align}
+\text{REV}^{\text{bank}}(r) = & 
+\int
+\left(
+\begin{array}{c}
+\int_{\epsilon: f(k^{\ast}, A, \epsilon) < r\cdot k^{\ast}} [f(k^{\ast}, A, \epsilon) - v] \cdot dF(\epsilon)\\
++\int_{\epsilon: f(k^{\ast}, A, \epsilon) \ge r\cdot k^{\ast}} r\cdot k^{\ast} \cdot dF(\epsilon) \\
+\end{array}
+\right) 
+dF(A) 
+\end{align}
+$$
+
+Where $k^{\ast} = k^{\ast}(r, A)$ is the optimal capital choice for firms. Given interest rate $r$, each type of firm (with different $A$) determines its optimal capital choice. Aggregating these up, we have the total expected revenue for the bank. The total amount of loans the bank gives out is:
+
+$$
+\begin{align}
+\text{LOANS}(r) = 
+ \left(\int k^{\ast}(r, A) \cdot dF(A)\right)
+\end{align}
+$$
+
+The cost to the bank of lending comes from raising the funds on capital markets or through depositors to supply these loans. Suppose the cost of funds is $r^{\text{save}}$, and the depositor pool is sufficiently large so the bank can raise as much capital as it needs, then the profit of the bank is:
+
+$$
+\begin{align}
+\pi^{\text{bank}}(r, r^{\text{save}}) = \text{REV}^{\text{bank}}(r) - r^{\text{save}} \cdot \text{LOANS}(r)
+\end{align}
+$$
+
+we can now solve for the level of $r$, which is the borrowing interest rate, at which the bank breaks even, $\pi^{\text{bank}}(r, r^{\text{save}}) = 0$. Due to verification costs, the borrowing rate $r$ will be higher than the cost of funds $r^{\text{save}}$, this wedge between the borrowing and savings rate is increasing in $v$.
+
+### Townsend (1979)
+
+Townsend (1979) is the seminal paper that introduced costly state verification and rationalized the standard debt contract. Townsend, R. M. Optimal Contracts and Competitive Markets with Costly State Verification. Journal of Economic Theory 1979, 21 (2), 265-293. https://doi.org/10.1016/0022-0531(79)90031-0.  The idea of costly state verification is applicable in non-firm-finance settings as well. For example, it has been applied in the setting of the optimal allocation of resources: Ben-Porath, E.; Dekel, E.; Lipman, B. L. Optimal Allocation with Costly Verification. The American Economic Review 2014, 104 (12), 3779-3813. https://www.jstor.org/stable/43495357.

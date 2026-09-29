@@ -1,0 +1,371 @@
+## Envelope Theorem, Implications of Optimality, Lagrange Multiplier, and Shephard's Lemma
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Envelope Theorem
+
+Let $a\in R$ and $b\in R$, consider the solutions the the maximization problem below along with the function evaluated at the optimal choice function:
+
+$$
+\begin{align}
+b^{\ast}(a) &= \argmax_{b} f(a, b)\\
+f^{\ast}(a) = f(a, b^{\ast}(a)) &= \max_{b} f(a, b)\\
+\end{align}
+$$
+
+The function $f$ is continuously differentiable over its domain. The optimal choice function, $b^{\ast}(a)$ is continuously differentiable over $a$.
+
+It seems obvious that a shift in $a$ could impact the optimal $b^{\ast}(a)$ choice. Equally obvious is that a shift in $a$ should also impact the objective function evaluated at the optimal choice, $f^{\ast}(a)$. What turns out to be very interesting and perhaps surprising is that even though $f^{\ast}(a)=f\left(a, b^{\ast}(a)\right)$ is a function of $b^{\ast}(a)$, $\frac{d b^{\ast}(a)}{d a}$ will not impact $\frac{d f^{\ast}(a)}{d a}$. This idea is encapsulated in the "envelope theorem". Specifically:
+
+$$
+\begin{align}
+\frac{d f^{\ast}(a)}{d a} &= \frac{d f(a, b^{\ast}(a))}{d a}\\
+&= \frac{\partial f(a, b^{\ast}(a))}{\partial a} + \frac{\partial f(a, b^{\ast}(a))}{\partial b}\cdot \frac{d b^{\ast}(a)}{d a}\\
+&= \frac{\partial f(a, b^{\ast}(a))}{\partial a} + 0 \cdot \frac{d b^{\ast}(a)}{d a}\\
+&= \frac{\partial f(a, b^{\ast}(a))}{\partial a}\\
+\end{align}
+$$
+
+The above derivation relies on $\frac{\partial f(a, b^{\ast}(a))}{\partial b}=0$, which is true by the definition of optimality: given $a$, $b^{\ast}$ is already the optimal choice, and the slope at optimal choice is $0$. In general, when we use the "envelope theorem", we remind ourselves of the optimality conditions (first-order-conditions) used to derive optimal choices, and plug them in as needed to help with eliminating terms in an otherwise seemingly more complex problem with many derivative terms.
+
+A few points to note:
+
+- While $\frac{\partial f(a, b^{\ast}(a))}{\partial b} = 0$, $\frac{\partial f(a, \widehat{b})}{\partial b} \neq 0$ if $\widehat{b} \neq b^{\ast}(a)$. 
+- While $\frac{d f^{\ast}(a)}{d a}$ is not a function of $\frac{d b^{\ast}(a)}{d a}$, it is a function of $b^{\ast}(a)$. We take the partial of $f$ with respect to $a$, and evaluate the partial at $b = b^{\ast}(a)$.
+- The Envelope Theorem is a "local" limiting result. The above equal does not apply if we have larger step increases in $a$, and evaluate a change in the optimal objective function given a large step shift.
+
+### Envelope Theorem and discount factor
+
+As an application of the envelop theorem result, consider the [two period consumption and savings problem](https://math4econ.github.io/derivative_application/htmlpdfm/K_save_households.html), where $e_1$ and $e_2$ are endowments, $s$ is savings if it is positive and borrowing if it is negative, and $\beta$ is the discount factor. The value function is equal to:
+
+$$
+\begin{gathered}
+v\left(\beta\right) = \max_{s} U(s, \beta)
+\end{gathered}
+$$
+
+where:
+
+$$
+\begin{align}
+U(s, \beta) = u\left(
+  e_1 - s
+\right) + 
+\beta \cdot u\left(
+  e_2 + s\cdot\left(1+r\right)
+\right)
+\end{align}
+$$
+
+The first order condition of the problem is that the marginal utility of additional savings today is equal to the marginal utility to having additional savings tomorrow, at the optimal savings choice $s^{\ast}(\beta)$:
+
+$$
+\begin{align}
+\frac{d U(\beta, s^{\ast}(\beta))}{d s} =0
+\end{align}
+$$
+
+We are interested in the marginal effect of $\beta$ on the value function. Using first order optimality conditions, we arrive at:
+
+$$
+\begin{align}
+\frac{d v\left(\beta\right)}{d\beta} &= 
+\frac{d U\left(\beta, s^{\ast}\left(\beta\right)\right)}{d\beta}\\
+&=
+\frac{\partial U\left(\beta, s^{\ast}\left(\beta\right)\right)}{\partial \beta} + 
+\frac{\partial U\left(\beta, s^{\ast}\left(\beta\right)\right)}{\partial s}\cdot
+\frac{d s^{\ast}\left(\beta\right)}{d \beta} \\
+&=
+\frac{\partial U\left(\beta, s^{\ast}\left(\beta\right)\right)}{\partial \beta} + 
+0\cdot \frac{d s^{\ast}\left(\beta\right)}{d \beta} \\
+&= u\left(
+  e_2 + s^{\ast}\left(\beta\right)\cdot\left(1+r\right)
+\right)\\
+\end{align}
+$$
+
+By invoking optimality condition, we have a significantly simpler derivative result than might have otherwise seemed initially. Note again we still have to solve for the optimal savings choice and plug that into the equation above.
+
+*Section correction thanks to*:
+
+- Eden Yang, 2025-10-14 15:46:39
+- Chad Stevenson, 2025-12-03 13:20:28
+
+### Envelope Theorem and Lagrange Multiplier from Cost Minimization
+
+Note that in the problem and illustrations above, the optimization problem is unconstrained, hence FOC implies that the objective function with respect to the choice, when evaluated at the optimal choice is equal to zero. Constrained problem have alternative first order optimality conditions, which we illustrate in this example here. 
+
+Given price vector $\left\{w_i\right\}_{i=1}^{N}$ and quantity $q$, the lagrangian for the cost minimization problem, evaluated at the optimal choices $\left\{x^{\ast}_i\left(\left\{w_j\right\}_{j=1}^{N}, q\right)\right\}_{i=1}^N$, is:
+
+$$
+\begin{aligned}
+\mathcal{L^{\ast}}(\left\{w_i\right\}_{i=1}^{N}, q) 
+&= \sum_{i=1}^N w_i \cdot x^{\ast}_i - \lambda^{\ast}\left(f(\left\{x^{\ast}_i\right\}_{i=1}^N) - q\right)
+\end{aligned}
+$$
+
+We now take the derivative of the Lagrangian evaluated at the optimal choices with respect to quantity, note that this is the same as taking the derivative of the cost function with respect to quantity, because at optimal choices, output equals to $q$. Specifically:
+
+$$
+\begin{aligned}
+\frac{d \sum_{i=1}^N w_i \cdot x^{\ast}_i }{ d q} = 
+\frac{d \mathcal{L^{\ast}}(\left\{w_i\right\}_{i=1}^{N}, q)}{ d q}
+&= \frac{ d \left(
+\sum_{i=1}^N w_i \cdot x^{\ast}_i - \lambda^{\ast}\left(f(\left\{x^{\ast}_i\right\}_{i=1}^N) - q\right)
+\right)}{d q}\\
+&= \frac{d
+\sum_{i=1}^N w_i \cdot x^{\ast}_i 
+}{d q} -
+\frac{d
+ \lambda^{\ast}\cdot f(\left\{x^{\ast}_i\right\}_{i=1}^N)
+}{d q} +
+\frac{d
+\lambda^{\ast}\cdot q
+}{d q}
+\end{aligned}
+$$
+
+For the three components above, first (the optimal choices are a function of $q$ along with the wage vector $\mathbf{w}$, we abbreviate the wage vector for space considerations):
+
+$$
+\begin{aligned}
+\frac{d
+\sum_{i=1}^N w_i \cdot x^{\ast}_i \left(q\right)
+}{d q} 
+&= \sum_{i=1}^N 
+w_i \cdot \frac{\partial x^{\ast}_i\left(q\right)}{\partial q}
+\end{aligned}
+$$
+
+Second:
+
+$$
+\begin{aligned}
+\frac{d
+ \lambda^{\ast}\left(q\right)\cdot 
+ f(\left\{x^{\ast}_i\left(q\right)\right\}_{i=1}^N)
+}{d q} 
+&= 
+\frac{\partial \lambda^{\ast}\left(q\right)
+}{\partial q}\cdot
+f\left(\left\{x^{\ast}_i\left(q\right)\right\}_{i=1}^N\right) +
+\lambda^{\ast}\left(q\right)\cdot 
+\sum_{i=i}^N
+\frac{
+\partial f\left(\left\{x^{\ast}_j\left(q\right)\right\}_{j=1}^N\right)
+}{
+\partial x_i
+} \cdot 
+\frac{\partial x_i^{\ast}\left(q\right)}{\partial q}
+\end{aligned}
+$$
+
+Third:
+
+$$
+\begin{aligned}
+\frac{d
+\lambda^{\ast}\left(q\right)\cdot q
+}{d q} &= 
+\frac{\partial \lambda^{\ast}\left(q\right)}{\partial q} \cdot q + 
+\lambda^{\ast}\left(q\right)
+\end{aligned}
+$$
+
+Note that, from the first order conditions of the cost minimization problem, we have 
+
+$$
+\frac{w_i}{\lambda^{\ast}\left(q, \mathbf{w}\right)} = 
+\frac{
+\partial f\left(\left\{x^{\ast}_j\left(q\right)\right\}_{j=1}^N\right)
+}{\partial x_i}
+$$
+
+. Additionally, from the derivative of the objective function with respect to the lagrange multiplier, at optimal choice, we also have$f\left(\left\{x^{\ast}_i\left(q\right)\right\}_{i=1}^N\right)=q$. Therefore:
+
+$$
+\begin{aligned}
+\frac{d
+\mathcal{L^{\ast}}(\left\{w_i\right\}_{i=1}^{N}, q)}{ d q}
+&= \frac{d
+\sum_{i=1}^N w_i \cdot x^{\ast}_i 
+}{d q} -
+\frac{d
+ \lambda^{\ast}\cdot f(\left\{x^{\ast}_i\right\}_{i=1}^N)
+}{d q} +
+\frac{d
+\lambda^{\ast}\cdot q
+}{d q}\\
+&= 
+\sum_{i=1}^N 
+w_i \cdot \frac{\partial x^{\ast}_i}{\partial q} - 
+\frac{\partial \lambda^{\ast}
+}{\partial q}\cdot
+f\left(\left\{x^{\ast}_i\right\}_{i=1}^N\right) -
+\lambda^{\ast}\cdot 
+\sum_{i=i}^N
+\frac{
+\partial f\left(\left\{x^{\ast}_j\right\}_{j=1}^N\right)
+}{
+\partial x_i
+} \cdot 
+\frac{\partial x_i^{\ast}}{\partial q} + 
+\frac{\partial \lambda^{\ast}}{\partial q} \cdot q + 
+\lambda^{\ast}\\
+&= \sum_{i=1}^N 
+\left(
+  w_i - 
+  \lambda^{\ast}\cdot 
+  \frac{
+  \partial f\left(\left\{x^{\ast}_j\right\}_{j=1}^N\right)
+  }{
+  \partial x_i
+  }
+\right)
+\cdot \frac{\partial x^{\ast}_i}{\partial q} +
+\left(
+  q-f\left(\left\{x^{\ast}_i\right\}_{i=1}^N\right)
+\right)\cdot
+\frac{\partial \lambda^{\ast}
+}{\partial q} +
+\lambda^{\ast}\\
+&= \sum_{i=1}^N 
+\left(0\right)
+\cdot \frac{\partial x^{\ast}_i}{\partial q} +
+\left(0\right)\cdot
+\frac{\partial \lambda^{\ast}
+}{\partial q} +
+\lambda^{\ast}\\
+&= \lambda^{\ast}
+\end{aligned} 
+$$
+
+In the example above. We invoked the optimality conditions for this constrained minimization problem to simplify an otherwise cumbersome looking derivatives.
+
+### Envelope Theorem and Lagrange Multiplier from Cost Minimization, total derivative
+
+Alternatively, we can use the total derivative approach to arrive at the same result as above. We can express the lagrangian as a function of the input choices, the lagrange multiplier, and quantity. Quantity has direct impacts, and indirect impacts through input choices and the lagrange multiplier:
+
+$$
+\begin{aligned}
+\mathcal{L^{\ast}}(\left\{x_i^{\ast}(q, \mathbf{w})\right\}_{i=1}^{N}, \lambda^{\ast}\left(q, \mathbf{w}\right), q)
+\end{aligned}
+$$
+
+So the derivative of the Lagrangian evaluated at the optimal choices with respect to quantity is:
+
+$$
+\begin{aligned}
+&\frac{d\mathcal{L^{\ast}}(\left\{x_i^{\ast}\left(q, \mathbf{w}\right)\right\}_{i=1}^{N}, \lambda^{\ast}\left(q, \mathbf{w}\right), q)
+}{ d q}\\
+=& \sum_{i=1}^N
+\frac{\partial \mathcal{L^{\ast}}
+}{\partial x_i} \cdot
+\frac{\partial x_i^{\ast}\left(q, \mathbf{w}\right)}{\partial q} +
+\frac{\partial \mathcal{L^{\ast}}
+}{\partial \lambda} \cdot
+\frac{\partial \lambda^{\ast}\left(q, \mathbf{w}\right)}{\partial q} +
+\frac{\partial \mathcal{L^{\ast}}
+}{\partial q}\\
+=& \sum_{i=1}^N
+0 \cdot
+\frac{\partial x_i^{\ast}\left(q, \mathbf{w}\right)}{\partial q} +
+0 \cdot
+\frac{\partial \lambda^{\ast}\left(q, \mathbf{w}\right)}{\partial q} +
+\frac{\partial \mathcal{L^{\ast}}
+}{\partial q}\\
+=& \lambda^{\ast}
+\end{aligned}
+$$
+
+The terms are equal to zero, because of the first order optimality conditions for the constrained minimization problem, which says that at optimal choices the derivative of the lagrangian with respect to the choice variables and the lagrange multiplier must be equal to zero. Specfically:
+
+$$
+\begin{aligned}
+\frac{\partial \mathcal{L^{\ast}}}{\partial x_i} &= 
+w_i - \lambda^{\ast}\cdot 
+\frac{\partial f\left(\left\{x^{\ast}_j\right\}_{j=1}^N\right)
+}{\partial x_i
+} = 0
+, \forall i\\
+\frac{\partial \mathcal{L^{\ast}}}{\partial \lambda} 
+&= f\left(\left\{x^{\ast}_i\right\}_{i=1}^N\right) - q =
+0\\
+\end{aligned}
+$$
+
+### Envelope Theorem and the effect of a shift in price on the cost function, Shephard's Lemma
+
+We can also use the envelope theorem to derive the effect of a shift in price on the Lagrangian evaluated at the optimal choices, or equivalently the cost function evaluated at the optimal choices.
+
+We can express the lagrangian as a function of the input choices, the lagrange multiplier, and $w_j$. $w_j$ has direct impacts, and indirect impacts through input choices and the lagrange multiplier:
+
+$$
+\begin{aligned}
+\mathcal{L^{\ast}}(\left\{x_i^{\ast}\left(q, \mathbf{w}\right)\right\}_{i=1}^{N}, \lambda^{\ast}\left(q, \mathbf{w}\right), w_j)
+\end{aligned}
+$$
+
+We are highlighting here that the optimal choice are a function of $w_j$, they are also a function of all other prices along with $q$. So the derivative of the Lagrangian evaluated at the optimal choices with respect to quantity is:
+
+$$
+\begin{aligned}
+\frac{d \sum_{i=1}^N w_i \cdot x^{\ast}_i}{dw_j}
+&= 
+\frac{d
+\mathcal{L^{\ast}}(\left\{x_i^{\ast}\left(q, \mathbf{w}\right)\right\}_{i=1}^{N}, \lambda^{\ast}\left(q, \mathbf{w}\right), w_j)
+}{ d w_j}\\
+&= \sum_{i=1}^N
+\frac{\partial \mathcal{L^{\ast}}
+}{\partial x_i} \cdot
+\frac{\partial x_i^{\ast}\left(q, \mathbf{w}\right)}{\partial w_j} +
+\frac{\partial \mathcal{L^{\ast}}
+}{\partial \lambda} \cdot
+\frac{\partial \lambda^{\ast}\left(q, \mathbf{w}\right)}{\partial w_j} +
+\frac{\partial \mathcal{L^{\ast}}
+}{\partial w_j}\\
+&= \sum_{i=1}^N
+0 \cdot
+\frac{\partial x_i^{\ast}\left(q, \mathbf{w}\right)}{\partial w_j} +
+0 \cdot
+\frac{\partial \lambda^{\ast}\left(q, \mathbf{w}\right)}{\partial w_j} +
+\frac{\partial \mathcal{L^{\ast}}
+}{\partial w_j}\\
+&= x_j^{\ast}(\left\{w_i\right\}_{i=1}^{N}, q)
+\end{aligned}
+$$
+
+This is Shephard's Lemma, which says that the derivative of the cost function with respect to price is equal to the optimal choice of the input associated with that price. This result is very useful in empirical work, as it allows us to back out optimal input choices from the cost function. We do this by taking the derivative of the cost function with respect to price, and evaluating the derivative at the observed prices. Shephard's Lemma applies when the cost function is continuously differentiable.
+
+One interesting thing to note here is that, why did we have to use the Lagrangian? why not directly take the derivative of the cost function with respect to price? Will we get the same result. Yes, we will. But it is only feasible if we have the solutions for the optimal conditional factor demand functions. Specifically, the derivative of the cost function with respect to price is:
+
+$$
+\begin{aligned}
+\frac{d \sum_{i=1}^N w_i \cdot x^{\ast}_i\left(q, \mathbf{w}\right)}{dw_j}
+&= \sum_{i=1}^N
+\frac{\partial (w_i \cdot x^{\ast}_i\left(q, \mathbf{w}\right))}{\partial w_j}\\
+&= \sum_{i=1}^N
+\left(
+\frac{\partial w_i}{\partial w_j} \cdot x^{\ast}_i\left(q, \mathbf{w}\right) +
+w_i \cdot \frac{\partial x^{\ast}_i\left(q, \mathbf{w}\right)}{\partial w_j}
+\right)
+\\
+&= x^{\ast}_j(w_j, q) +
+\sum_{i=1}^N
+w_i \cdot \frac{\partial x^{\ast}_i\left(q, \mathbf{w}\right)}{\partial w_j}\\
+\end{aligned}
+$$
+
+The first order condition of the Lagrangian-based cost minimization problem does not tell us what the marginal effect of a change in the price of $w_j$ on the optimal choice of $x^{\ast}_i$ is. So we are stuck, unless we have the solutions for the optimal conditional factor demand functions, in which case we can take the derivative of the optimal conditional factor demand functions with respect to price, and plug them in above. 
+
+By using the lagrangian, it turns out we don't need to know the marginal effect of a change in the price of $w_j$ on the optimal choice of $x^{\ast}_i$. The first order conditions of the lagrangian-based cost minimization problem are sufficient to eliminate terms and allow us to arrive at the Shephard's Lemma result.
+
+*Section corrections thanks to*:
+
+- Francis Boateng, 2025-10-15 15:34:15

@@ -1,0 +1,145 @@
+## Gender, production, sexual harassment, and legislation on firm size and harassment board
+
+### Production function with gender
+
+To start, consider there are female (F) and male (M) workers, they have have differing levels of relative productivity as well as possibly firm-specific elasticity of substitution. Let $F$ and $M$ be units of male and female labor. Firm $i$'s production function over female and male workers is:
+
+$$
+\begin{aligned}
+    g_i(F, M)
+\end{aligned}
+$$
+
+For firms that are price takers, the firm's profit maximization problem is:
+
+$$
+\begin{aligned}
+    \max_{F \in R_+, M \in R_+} \left(g_i(F, M) - F\cdot w^F - M \cdot w^M\right)
+\end{aligned}
+$$
+
+We let the output price be the numeraire price. 
+
+### Production with sexual harassment
+
+Suppose now there is some statistical "diffusion" process that generates intensity of sexual harassment. Let the intensity measure be $\phi \in [0,1]$, and it is determined by the presence of male and female workers whose interaction lead to sexual harassment.
+
+In the absence of sexual harassment, $\phi=0$. In the worst case, $\phi=1$. $\phi$ impacts the productivity of the firm overall by reducing the amount of labor supplied by female workers, which directly reduced labor input from female workers and reduces male labor marginal productivity as well.
+
+To model this, we modify the production function so that female labor input is now $\widehat{F} = \left( 1- \phi \right) \cdot F$ rather than $F$. The new production function is:
+
+$$
+\begin{aligned}
+  g_i\left(\widehat{F}, M\right) = g_i\left(
+      \left(1-\phi\right) \cdot F, M
+    \right)
+\end{aligned}
+$$
+
+Suppose that the cross derivative is positive, $\frac{\partial^2 g_i(\widehat{F}, M)}{\partial M \partial \widehat{F}} > 0$, then an increase in $\phi$ reduces male labor productivity as well, $\frac{\partial^2 g_i(\widehat{F}, M)}{\partial M \partial \phi } < 0$. 
+
+Assume that $\phi$ is a *mixed* random variable with both discrete and continuous support. There is some chance for $\phi=0$, which is a function of the number of $M$ and $F$ workers, $P\left(\phi=0; F,M\right)$. Otherwise, the distribution of $\phi$ follows the distribution function $F\left(\phi < \widehat{\phi} ; F, M\right)$, with pdf $f(\cdot)$.
+
+We rewrite the firm's profit maximization problem as:
+
+$$
+\begin{aligned}
+    \max_{F \in R_+, M \in R_+} \left(
+      \begin{array}{c}
+      P\left(\phi=0; F, M\right)\cdot g_i\left(F, M\right) + \\
+      \left(1 - P\left(\phi=0; F, M\right) \right)\cdot
+      \int_{0}^{1} g_i\left(\left(1-\phi\right) \cdot F, M\right) \cdot 
+      f\left(\phi ; F, M\right) \cdot d \phi \\
+      \end{array}
+      \right) - F\cdot w^F - M \cdot w^M
+\end{aligned}
+$$
+
+The firm faces certainty in costs, but uncertainty in return in different states of the world. Depending on the realization of $\phi$. 
+
+A potential key mechanism is that the elasticity of substitution's effects of relative demand for female and male workers is now potentially magnified through the sexual harassment, which impacts relative productivity between female and male workers.
+
+Additionally, we assume the firm has rational expectation of the effects of harassment on labor productivities. It could be that the firm does not know the source of the potentially reduced relative productivity for women, but it knows the distribution of the realized productivity effects given combinations of female and worker counts. 
+
+### Production with sexual harassment, and new harassment reporting structure
+
+Under a new law, firms with equal or more than $\Omega$ units of workers are required to set up a board to handle harassment cases, at cost $\chi$. Let $b \in \left\{0, 1\right\}$ be the decision to set up the board or not. Assume each harassment incidence has $R$ chance of been reporting. For firms meeting the size requirement, upon reporting, if a firm does not have a board set up, the firm would be fined by amount $\Delta$.
+
+In terms of the harassment processes, we assume that the chances and intensity of harassment would be equal or less once the board is established:
+
+- Chance of harassment goes down with when $b=1$: $$P\left(\phi=0; F, M, b=1\right) \ge P\left(\phi=0; F, M, b=0\right)$$
+- Intensity of harassment goes down when $b=1$, stochastic dominance: $$F\left(\phi \le \widehat{\phi}; F, M, b=1\right) \ge F\left(\phi \le \widehat{\phi}; F, M, b=0\right)$$
+
+The incentive for setting up the board is that, if a board is set up:
+
+- Losses: have to pay $\chi$ cost for board set-up.
+- Gains: possibly reduced chances as well as intensity for harassment with the board and consequently improved productivity.
+- Gains: if harassment does happen and there is reporting, a firm with the board would not face $\Delta$ fines imposed on firms without board for firms with total worker count over the threshold $\Omega$.
+
+We rewrite the firm's problem. The choice set now has three components:
+
+$$
+\begin{aligned}
+F \in R_+, M \in R_+, b \in \left\{0, 1\right\}
+\end{aligned}
+$$
+
+Expected output/revenue of the firm is similar to before, with the addition of $b$ into the harassment diffusion process:
+
+$$
+\begin{aligned}
+      \text{Exp. Rev.} =&\underbrace{P\left(\phi=0; F, M, b\right)\cdot g_i\left(F, M\right)}_{
+        \text{Exp. rev. no harassment}} \\
+       &+\underbrace{\left(1 - P\left(\phi=0; F, M, b\right) \right)\cdot\left(
+        \int_{0}^{1} g_i\left(\left(1-\phi\right) \cdot F, M\right) \cdot f\left(\phi ; F, M, b\right) \cdot d \phi
+      \right)}_{\text{Expected revenue with harassment}} \\
+\end{aligned}
+$$
+
+Expected cost of the firm now has now both an uncertain and a certain component:
+
+$$
+\begin{aligned}
+      \text{Exp. Cost} =& 
+      \underbrace{\left(
+        \left(1 - P\left(\phi=0; F, M, b\right) \right) \cdot R
+      \right)}_{
+        \text{Chance of } \left(\text{any harassment} \times {\text{reported}}\right)
+      } \cdot 
+      \underbrace{\left(
+        \Delta \cdot \left(1-b\right) \cdot \mathbf{1}\left\{ F + M \ge \Omega \right\}
+      \right)}_{
+        \substack{
+          \text{Pay } \Delta \text{ fine if}\\
+          \left(1\right):\thinspace\thinspace b=0, \text{ no board}\\
+          \left(2\right):\thinspace\thinspace F+M\ge \Omega, \text{ above size requirement}
+        }
+      } \\
+      & + \underbrace{b\cdot \chi + F\cdot w^F + M \cdot w^M}_{
+        \text{harassment-realization invariant costs}
+      } 
+\end{aligned}
+$$
+
+Combining the terms together, the overall optimization, given the new law, can be now written as:
+
+$$
+\begin{aligned}
+    \max_{F \in R_+, M \in R_+, b \in \left\{0, 1\right\}} 
+    \left(
+    \begin{array}{c}
+      \begin{array}{c}
+      P\left(\phi=0; F, M, b\right)\cdot g_i\left(F, M\right) \\
+      + \left(1 - P\left(\phi=0; F, M, b\right) \right)\cdot\left(\begin{array}{c}
+        \int_{0}^{1} g_i\left(\left(1-\phi\right) \cdot F, M\right) \cdot f\left(\phi ; F, M, b\right) \cdot d \phi\\
+        - R \cdot \Delta \cdot \left(1-b\right) \cdot \mathbf{1}\left\{ F + M \ge \Omega \right\}\\
+        \end{array}
+      \right) \\
+      \end{array}\\
+       - \left(
+        F\cdot w^F - M \cdot w^M - b\cdot \chi
+      \right)
+    \end{array}
+    \right)
+\end{aligned}
+$$

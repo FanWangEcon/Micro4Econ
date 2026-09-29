@@ -1,0 +1,102 @@
+## Tax and labor supply and demand
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Tax on workers and labor supply and demand curves
+
+GIven labor supply: 
+$$
+\begin{aligned}
+  n_1^{s, \ast}(w_1, \tau) &= 
+  \frac{
+    T 
+  }{
+    \psi + 1
+  } -
+  \frac{1}{w_1\cdot(1-\tau)}\cdot
+  \frac{
+     \psi \cdot e
+  }{
+    \psi + 1
+  }
+\end{aligned}
+$$
+
+And labor demand:
+
+$$
+\begin{aligned}
+     n_1^{d, \ast}\left(w_1\right) = 
+     \left(
+      \frac{w_1}{p\cdot A \cdot \alpha_1} \cdot 
+      \left(\frac{w_1}{w_2}\cdot\frac{\alpha_2}{\alpha_1}\right)^{-\alpha_2}
+    \right)^{\frac{1}{\alpha_1 + \alpha_2 -1}}
+\end{aligned}
+$$
+
+What happens if we impose a tax that workers pay, for per hour worked, rather than $w_1$, they get $w_1\cdot(1-\tau)$, with $\tau>0$. Note that the labor demand curve does not change, but the labor supply curve would shift outward. We assume the tax revenue does not come back to the household or firms in this setting.
+
+### The effect of worker tax on equilibrium
+
+Even though the labor demand curve does not change, the equilibrium labor quantity supplied and demanded will shift. Since labor demand is invariant and the labor supply is strictly decreasing in $\tau$, $\frac{d n_1^{s,\ast}(w_1, \tau)}{d \tau} < 0$, the equilibrium wage $w_1^{\ast}\left(\tau\right)$ increases and labor quantity $n_1^{ \ast}\left(\tau\right)$ decreases.
+
+$$
+\begin{aligned}
+     \frac{\partial w_1^{\ast}\left(\tau\right)}{\partial \tau} >0\\
+     \frac{\partial n_1^{\ast}\left(\tau\right)}{\partial \tau} <0\\
+\end{aligned}
+$$
+
+Given these, the firms are worse off because they face higher $w_1$ wage cost, and would optimally hire less workers. Workers are going to work less time, seemingly at higher wage, but they don't get all the new wages, since some of the wages will be taxed. So workers will be worse off as well. (Workers could be better off potentially if all taxes are given back to households as lump sum transfers for example).
+
+### The effect of worker tax on welfare
+
+Visualizing the results in labor demand and supply graphs where we have $w_1$ along the x-axis and $n_1$ along the y-axis, we can compute three areas: 
+
+- The welfare for the firm/demand-side in dollar units, $\omega_{\text{firm}}$, is the area between the downward sloping labor demand curve, the vertical equilibrium price line, and the x-axis, which is:
+
+$$
+\begin{aligned}
+\omega_{\text{firm-labor-demand}}\left(\tau\right) = \int_{w_1=w_1^{\ast}\left(\tau\right)}^{\infty}
+n_1^{d,\ast}\left(w_1\right)
+dw_1
+\end{aligned}
+$$
+
+- Tax revenue: We can compute the total tax area, $\omega_{\text{tax}}$, as the area between the vertical equilibrium price line, the horizontal equilibrium quantity line, and another vertical line representing where price is after taking out the tax.
+
+$$
+\begin{aligned}
+\omega_{\text{tax}}\left(\tau\right) = \left(w_1^{\ast}\left(\tau\right) -  w_1^{\ast}\left(\tau\right)\cdot \left(1-\tau\right) \right) \cdot n_1^{\ast}\left(\tau\right)
+\end{aligned}
+$$
+
+- Household/supply welfare: The welfare for the firm/demand-side in dollar units, $\omega_{\text{firm}}$, is the area between the the vertical post-tax equilibrium price line, the upward sloping labor supply line, and the x-axis. Since labor supply is positive past the reservation wage, $w_1^{\text{reservation}}\left(\tau\right)$, we are integrating between the reservation wage (Which is a function of $\tau$) and the equilibrium wage after tax:
+
+$$
+\begin{aligned}
+\omega_{\text{household-labor-supply}}\left(\tau\right) = 
+\int_{w_1=w_1^{\text{reservation}}\left(\tau\right)}^{\left(1-\tau\right)\cdot w_1^{\ast}\left(\tau\right)}
+n_1^{s,\ast}\left(w_1, \tau\right)
+dw_1
+\end{aligned}
+$$
+
+- Overall welfare is the sum of the three areas above:
+
+$$
+\omega_{\text{overall}}\left(\tau\right)  = 
+\omega_{\text{firm-labor-demand}}\left(\tau\right)  + 
+\omega_{\text{tax}}\left(\tau\right) + 
+\omega_{\text{household-labor-supply}}\left(\tau\right)
+$$
+
+As $\tau$ increases, $\omega_{\text{overall}}\left(\tau\right)$ decreases. We call define the term deadweight loss as: $DWL(\tau>0) = \omega_{\text{overall}}\left(\tau\right) - \omega_{\text{overall}}\left(\tau=0\right)$.
+
+Previously, you might have drawn these with the price along the y-axis, but we can express things equivalently with price along the x-axis. Additionally, in intermediate economics, you might have always assumed firm is supplying and household are demanding. But firms and households play concurrently roles of suppliers and demanders, just in different markets.

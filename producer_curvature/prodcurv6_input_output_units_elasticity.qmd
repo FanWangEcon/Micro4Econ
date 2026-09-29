@@ -1,0 +1,188 @@
+## Units of input and output, derivatives, and elasticities
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Units of derivative and elasticity, scalar input
+
+We have a production function $f: R_+ \rightarrow R_+$ that maps scalar input $x$ to scalar output $y$. Do the units of $x$ and $y$ matter? Suppose input $x$ is labor time input into rice production, and output $y$ is the amount of rice produce. We can measure $x$ in hours, days, or weeks. We can measure $y$ in pounds, kilograms, or tons. The underlying production relationship should be invariant to the units of measurement.
+
+So what parameters are invariant to the units of measurement? The derivative of $f(x)$ with respect to $x$ is the marginal product of input $x$:
+
+$$
+\begin{aligned}
+f'(x) = \lim_{h\rightarrow 0}\frac{f(x + h) - f(x)}{h}
+\end{aligned}
+$$
+
+This is the change in output $y$ per unit change in input $x$. The units of $f'(x)$ are the units of $y$ divided by the units of $x$. So for derivative, units matter. So when one reports on a derivative, it is critical to report on the units of measurement for both the input and the output. Otherwise while the direction of the "slope" (e.g., positive or negative) is still meaningful, the magnitude of the "slope" can not be interpreted.
+
+What about elasticity of output with respect to input? This is defined as:
+
+$$
+\begin{aligned}
+\epsilon(x)  = \frac{f'(x) \cdot x}{f(x)}
+\end{aligned}
+$$
+
+This is the percentage change in output $y$ per percentage change in input $x$. The ratio percentage changes are unitless. So in computing elasticity, the units of $x$ and $y$ do not matter. Elasticity can be reported without knowing the scales of measurements for $x$ and $y$.
+
+Note that both derivative and elasticity are local measures, defined at a particular point $x$. Certain elasticities and derivatives might be constant for some production functions, but in general, they can vary with $x$.
+
+### Units of derivative and elasticity, multiple inputs
+
+Consider a production function $f: R_+^n \rightarrow R_+$ that maps $n$ inputs $x_1, \dots, x_n$ to scalar output $y$. For simplicity, we will focus on the case of $n=2$ inputs.
+
+The partial derivative of $f(x_1, x_2)$ with respect to $x_1$ is the marginal product of input $x_1$:
+
+$$
+\begin{aligned}
+\frac{\partial f(x_1, x_2)}{\partial x_1}=f_1(x_1, x_2) = \lim_{h\rightarrow 0}\frac{f(x_1 + h, x_2) - f(x_1, x_2)}{h}
+\end{aligned}
+$$
+
+THe partial derivative of $f(x_1, x_2)$ with respect to $x_2$ is the marginal product of input $x_2$:
+
+$$
+\begin{aligned}
+\frac{\partial f(x_1, x_2)}{\partial x_2} = f_2(x_1, x_2) = \lim_{h\rightarrow 0}\frac{f(x_1, x_2 + h) - f(x_1, x_2)}{h}
+\end{aligned}
+$$
+
+Just as in the one input case, these partial derivatives are in units of output $y$ divided by units of input $x_1$ or $x_2$. So the two partial derivatives are not comparable. As we change the units of measurement for $x_1$ or $x_2$, the magnitude of the corresponding partial derivative will change as well. So the situation is even worse than in the one input case, where there were only two units of measurement to worry about. Here, with two inputs, there are three units of measurement to worry about. Saying that $f_1 > f_2$ or vice versa is not meaningful without knowing the units of measurement for $x_1$, $x_2$, and $y$.
+
+Again, elasticity is a useful concept to help eliminate the units of measurement. The elasticity of output $y$ with respect to input $x_1$ is defined as:
+
+$$
+\begin{aligned}
+\epsilon^y_{x_1}(x_1, x_2)= \frac{f_1(x_1, x_2) \cdot x_1}{f(x_1, x_2)}
+\end{aligned}
+$$
+
+The elasticity of output $y$ with respect to input $x_2$ is defined as:
+
+$$
+\begin{aligned}
+\epsilon^y_{x_2}(x_1, x_2) = \frac{f_2(x_1, x_2) \cdot x_2}{f(x_1, x_2)}
+\end{aligned}
+$$
+
+These elasticities are unit-free, and can be compared without knowing the units of measurement for $x_1$, $x_2$, and $y$. Again, these are local measures, defined at a particular point $(x_1, x_2)$.
+
+### Ratio of derivatives, rates of substitution, and elasticity
+
+What happens when we divide two partial derivatives? What is the unit of the partial of the production function with respect to the first input divided by the partial of the production function with respect to the second input?
+
+$$
+\begin{aligned}
+\text{Marginal rate of (technical) substitution} =
+\text{MRTS} =
+\frac{f_1(x_1, x_2)}{f_2(x_1, x_2)} = \frac{
+        \frac{\partial f(x_1, x_2)}{\partial x_1}
+        }{
+        \frac{\partial f(x_1, x_2)}{\partial x_2}
+        }
+\end{aligned}
+$$
+
+We are dividing by how much a shift in $x_1$ changes output $y$ by how much a shift in $x_2$ changes output $y$. The units of output $y$ cancel out, and we are left with the units of input $x_2$ divided by the units of input $x_1$. So if this ratio is 1, it means that a unit change in $x_1$ has the same effect on output $y$ as a unit change in $x_2$. Again, this is subject to the units of measurement for $x_1$ and $x_2$, this ratio of derivatives changes when we change the units of measurement for $x_1$ or $x_2$. We no longer out the unit of the output to worry about, but still have to worry about the units of the two inputs.
+
+This ratio, which is generally called the marginal rate of (technical) substitution, is a fundamental concept in production theory. It captures the trade-off between two inputs in producing output. So this is an important relationship, but if it varies depending on the units of inputs, it's not very meaningful. Assuming that both partials are always positive, we will always get a positive ratio. Perhaps the ratio is big or small, close to zero, close to one, larger than one, but because it's all unit dependent, these ratios not very meaningful without the units of measurement for $x_1$ and $x_2$.
+
+### Ratio of derivatives and elasticity of substitution
+
+So it would be useful to have a concept of percentage change here as well, to deal with ratios of partial derivatives, to help make this marginal rate of substitution unit-free. This is where the elasticity of substitution between inputs comes in. The elasticity of substitution between input $x_1$ and $x_2$ is defined as:
+
+$$
+\begin{aligned}
+\sigma_{12} = \frac{\partial \ln\left(x_2/x_1\right)}{\partial \ln \left(MRTS_{12}\right)} =
+\frac{\partial \ln\left(x_2/x_1\right)}{\partial \ln \left(f_1(x_1, x_2)/f_2(x_1, x_2)\right)}
+\end{aligned}
+$$
+
+The above way of writing elasticity is a short hand for writing:
+
+$$
+\begin{aligned}
+\sigma_{12} =
+\frac{
+    \frac{\partial \left(x_2/x_1\right)}{x_2/x_1}
+}{
+    \frac{\partial \left(f_1(x_1, x_2)/f_2(x_1, x_2)\right)}{f_1(x_1, x_2)/f_2(x_1, x_2)}
+}
+\end{aligned}
+$$
+
+This is the percentage change in the ratio of inputs $x_2$ to $x_1$ per percentage change in the marginal rate of substitution between $x_1$ and $x_2$. This is a unit-free measure, and it captures how easily input $x_1$ can be substituted for input $x_2$ in production.
+
+As stated, the levels/units of inputs can be arbitrarily rescaled, without changing the production relationships. Let $u$ be the change in the ratio of inputs $x_2$ to $x_1$, then we have:
+
+$$
+\begin{aligned}
+\sigma_{12} &=
+\lim_{u\rightarrow 0}
+\frac{
+    \left(u \right) \cdot \frac{x_1}{x_2}
+}{
+  \left(
+    \frac{f_1\left(1, \frac{x_2}{x_1} + u\right)}{f_2\left(1, \frac{x_2}{x_1} + u\right)} - 
+    \frac{f_1\left(1, \frac{x_2}{x_1}\right)}{f_2\left(1, \frac{x_2}{x_1}\right)}
+  \right) \cdot
+  \frac{f_2\left(1, \frac{x_2}{x_1}\right)}{f_1\left(1, \frac{x_2}{x_1}\right)}
+}\\
+&=
+\left(
+  \lim_{u\rightarrow 0}
+  \frac{
+      \frac{f_1\left(1, \frac{x_2}{x_1} + u\right)}{f_2\left(1, \frac{x_2}{x_1} + u\right)} - 
+      \frac{f_1\left(1, \frac{x_2}{x_1}\right)}{f_2\left(1, \frac{x_2}{x_1}\right)}
+  }{
+      \left(u \right) 
+  }
+\right)^{-1}
+\frac{
+     \frac{x_1}{x_2}
+}{
+  \frac{f_2\left(1, \frac{x_2}{x_1}\right)}{f_1\left(1, \frac{x_2}{x_1}\right)}
+}\\
+\end{aligned}
+$$
+
+Defining $r = x_2/x_1$, we have:
+
+$$
+\begin{aligned}
+\sigma_{12} &=
+\left(
+  \lim_{u\rightarrow 0}
+  \frac{
+      \text{MRTS}_{12}\left(r + u\right) - \text{MRTS}_{12}\left(r\right)
+  }{
+      \left(u \right) 
+  }
+\right)^{-1}
+\frac{
+     \text{MRTS}_{12}(r)
+}{
+  r
+}\\
+&= \left(
+  \frac{d \text{MRTS}_{12}(r)}{dr}
+\right)^{-1}
+\frac{
+     \text{MRTS}_{12}(r)
+}{
+  r
+}
+\end{aligned}
+$$
+
+This elasticity of substitution is a fundamental concept in production theory. It captures how easily one input can be substituted for another input in production, and it is unit-free, making it a meaningful measure. The elasticity of substitution between inputs $x_1$ and $x_2$ capture the following: given a percentage increase in the ratio of inputs $x_2$ to $x_1$, how much does the relative partial marginal product of $x_1$ to $x_2$ change, in percentage terms?
+
+- If an increase in the ratio of inputs does not change much their relative productivity, then the elasticity of substitution can be very high. That means the productivity of the inputs are not dependent on the other each other, implying that they are substitutable---they can both produce outputs, without each other.
+- Note the MRTS is the partial of input $x_1$ divided by the partial of input $x_2$. But we are changing the ratio of $x_2$ to $x_1$. The orders are reversed because in a world with non-increasing returns to scale, this formulation leads to a positive value for the elasticity of substitution.

@@ -1,0 +1,159 @@
+## Measuring marginal rate of substitution and obtaining production function parameters
+
+```{python}
+import numpy as np
+import sympy as sym
+import scipy.stats as stats
+import pandas as pd
+import pprint
+```
+
+### Cobb-Douglas production function and marginal rate of technical substitution
+
+We elicit input and output relationship information, we can directly ask you about input and output levels. We can also elicit and retrieve information without knowing outputs changes, but by asking about shifts along the isoquant. Suppose I ask a respondent, given whatever the levels of outputs are, how much more of input $x_1$ does the respondent need if input $x_2$ decreases by 1 unit, so that the output level does not change.
+
+In another word, the respondent is solving for $\Delta x_1$ in the equation below:
+
+$$
+\begin{aligned}
+f(x_1 + \Delta x_1, x_2 - 1) = f(x_1, x_2)
+\end{aligned}
+$$
+
+The left-hand-side $f(x_1 + \Delta x_1, x_2 - 1)$ can also be expressed using total derivatives. The total derivative of $f$ is:
+
+$$
+\begin{aligned}
+df = f_1(x) \cdot dx_1 + f_2(x) \cdot dx_2
+\end{aligned}
+$$
+
+In this setting, suppose we know the $\Delta x_1$ that solves the equality above, then we have the approximation below using partial derivatives:
+
+$$
+\begin{aligned}
+f(x_1 + \Delta x_1, x_2 - 1) - f(x_1, x_2) = 0 \approx f_1(x) \cdot \Delta x_1 - f_2(x) \cdot 1
+\end{aligned}
+$$
+
+The approximation is exact if $f$ is linear. Rearranging the equation above, we have:
+
+$$
+\begin{aligned}
+\text{Marginal rate of (technical) substitution} = \frac{f_1(x)}{f_2(x)} \approx \frac{1}{\Delta x_1}
+\end{aligned}
+$$
+
+Hence, if a survey respondent provides information on $\Delta x_1$, we can approximate the ratio of marginal products using the equation above. We have the marginal rate of technical substitution (MRTS) between $x_1$ and $x_2$. We (the surveyor) obtained this without information on how inputs impact outputs levels ourselves, although the respondents know this relationship and answered based on their subjective belief or objective knowledge about the production function. 
+
+Now, if in addition to asking about this the quantity preserving joint shift in inputs, I also have information on the levels of inputs for $x_1$ and $x_2$, then that gives us more information to use to recover the production function, again, even though we do not know the output levels.
+
+Suppose we are willing to assume that the production function is Cobb-Douglas:
+
+$$
+\begin{aligned}
+f(x_1, x_2) = A \cdot x_1^{\alpha} \cdot x_2^{\beta}
+\end{aligned}
+$$
+
+Then, the marginal products are:
+
+$$
+\begin{aligned}
+f_1(x) = \frac{\partial f(x)}{\partial x_1} = A \cdot \alpha \cdot x_1^{\alpha - 1} \cdot x_2^{\beta}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+f_2(x) = \frac{\partial f(x)}{\partial x_2}
+  = A \cdot \beta \cdot x_1^{\alpha} \cdot x_2^{\beta - 1}
+\end{aligned}
+$$
+
+So, the marginal rate of technical substitution is:
+
+$$
+\begin{aligned}
+MRTS_{12}(x) = 
+\frac{f_1(x)}{f_2(x)} = 
+\frac{\alpha}{\beta} \cdot \frac{x_2}{x_1}
+\end{aligned}
+$$
+
+If we have information on $x_1$, $x_2$, and $\Delta x_1$ that preserves output levels, then we can approximate the ratio of marginal products using $\frac{1}{\Delta x_1}$, and set it equal to the expression above. Specifically, we have:
+
+$$
+\begin{aligned}
+\frac{1}{\Delta x_1} &\approx \frac{\alpha}{\beta} \cdot \frac{x_2}{x_1}\\
+\frac{\alpha}{\beta} &\approx \frac{x_1}{x_2} \cdot \frac{1}{\Delta x_1}
+\end{aligned}
+$$
+
+So now we know the ratio of $\frac{\alpha}{\beta}$. If you are willing to further impose the restriction that $\alpha + \beta = 1$, then we can solve for $\alpha$ and $\beta$ separately. Note that we have used jointly information on MRTS and input levels, both of which are unit-dependent, to retrieve underlying parameters of the production function that are not unit-dependent. 
+
+### CES production function and marginal rate of technical substitution 
+
+If we are willing to assume that the production function is CES:
+
+$$
+\begin{aligned}
+f(x_1, x_2) = A \cdot \left(
+  \delta \cdot x_1^{\rho} + (1 - \delta) \cdot x_2^{\rho}
+\right)^{\frac{\gamma}{\rho}}
+\end{aligned}
+$$
+
+Then, the marginal products are:
+
+$$
+\begin{aligned}
+f_1(x) = \frac{\partial f(x)}{\partial x_1}
+  = A \cdot \gamma \cdot \delta \cdot x_1^{\rho - 1} \cdot
+  \left(
+    \delta \cdot x_1^{\rho} + (1 - \delta) \cdot x_2^{\rho}
+  \right)^{\frac{\gamma}{\rho} - 1}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+f_2(x) = \frac{\partial f(x)}{\partial x_2}
+  = A \cdot \gamma \cdot (1 - \delta) \cdot x_2^{\rho - 1} \cdot
+  \left(
+    \delta \cdot x_1^{\rho} + (1 - \delta) \cdot x_2^{\rho}
+  \right)^{\frac{\gamma}{\rho} - 1}
+\end{aligned}
+$$
+
+So, the marginal rate of technical substitution is:
+
+$$
+\begin{aligned}
+MRTS_{12}(x) = \frac{f_1(x)}{f
+_2(x)} = \frac{\delta}{1 - \delta} \cdot \frac{x_2^{1 - \rho}}{x_1^{1 - \rho}}
+\end{aligned}
+$$
+
+If we have information on $x_1$, $x_2$, and $\Delta x_1$ that preserves output levels, then we can approximate the ratio of marginal products using $\frac{1}{\Delta x_1}$, and set it equal to the expression above. Specifically, we have:
+
+$$
+\begin{aligned}
+\frac{1}{\Delta x_1} &\approx \frac{\delta}{1 - \delta} \cdot \frac{x_2^{1 - \rho}}{x_1^{1 - \rho}}\\
+\end{aligned}
+$$
+
+Taking log on both sides, we have:
+
+$$
+\begin{aligned}
+\log \left( \frac{\delta}{1 - \delta} \right)
+&\approx (\rho - 1) \cdot \log\left(\frac{x_2}{x_1}\right) + \log\left(\frac{1}{\Delta x_1}\right)
+\end{aligned}
+$$
+
+So now, we are close to obtaining even the $\rho$ parameter. We have 1 equation with 2 unknowns, $\delta$ and $\rho$. If we have another observation at $\widehat{x}_1$, $\widehat{x}_2$, and $\Delta \widehat{x}_1$ that preserves output levels, then we have 2 equations with 2 unknowns, and we can solve for $\delta$ and $\rho$. So if the survey asked respondents about shifts in input levels that preseve outputs at two hypothetical sets of inputs/output combinations, then we can solve for $\delta$ and $\rho$.
+
+*Section corrections thanks to*:
+
+- Francis Boateng, 2025-10-15 15:16:48

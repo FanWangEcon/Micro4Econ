@@ -1,0 +1,9 @@
+# Credit Market Frictions
+
+Capital constraints with limited commitment, costly state verification, and adverse selection.
+
+{{< include pcredit1_firm_capital_constraint_limited_commitment.qmd >}}
+
+{{< include pcredit2_firm_costly_state_verification.qmd >}}
+
+{{< include pcredit3_firm_adverse_selection.qmd >}}
