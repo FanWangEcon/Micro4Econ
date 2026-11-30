@@ -22,7 +22,7 @@ rsync -a \
 
 cd "$DEST"
 quarto render
-python scripts/generate_site.py
+MICRO4ECON_SOURCE_ROOT="$SRC" python scripts/generate_site.py
 python scripts/check_book.py
 
 rm -rf "$SRC/_book/book"
