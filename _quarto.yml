@@ -96,7 +96,7 @@ format:
         \clearpairofpagestyles
         \automark{section}
         \ihead{\headmark}
-        \ohead{\pagemark}
+        \ohead*{\pagemark}
         \pagestyle{scrheadings}
         \usetikzlibrary{positioning}
         \DeclareMathOperator*{\argmax}{arg\,max}

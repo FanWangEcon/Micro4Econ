@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import generate_site
+import check_book
 
 
 class BookHeadings(HTMLParser):
@@ -30,6 +31,18 @@ class BookHeadings(HTMLParser):
 
 
 class SiteIndexTests(unittest.TestCase):
+    def test_pdf_index_page_matches_section_not_table_of_contents(self):
+        self.assertTrue(check_book.labor_demand_page_matches(
+            "     2\n\n1 Starting Examples\n\n1.1 Labor demand examples\n", "2"
+        ))
+        self.assertTrue(check_book.labor_demand_page_matches(
+            "1 Starting Examples          2\n\n1.1 Labor demand examples\n", "2"
+        ))
+        self.assertFalse(check_book.labor_demand_page_matches(
+            "Table of contents\n1.1 Labor demand examples . . . 2\n\f"
+            "1 Starting Examples\n1.1 Labor demand examples\n", "2"
+        ))
+
     def test_book_order_headings_and_unpublished_notes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

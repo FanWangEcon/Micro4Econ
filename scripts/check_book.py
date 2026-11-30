@@ -34,6 +34,14 @@ class Page(HTMLParser):
             self.assets.append(attrs["href"])
 
 
+def labor_demand_page_matches(text, page_number):
+    return any(
+        re.search(r"(?im)^\s*1\.1\s+labor demand examples\s*$", page)
+        and re.search(rf"(?m)^[ \t]*(?:.*\S[ \t]{{2,}})?{page_number}[ \t]*$", page)
+        for page in text.split("\f")
+    )
+
+
 def check():
     errors = []
     manifest_path = BOOK / "manifest.json"
@@ -149,11 +157,7 @@ def check():
             labor = re.search(r"Labor demand\s*,?\s*(\d+)", index_text)
             if labor:
                 page_number = labor.group(1)
-                if not any(
-                    "labor demand examples" in page.lower()
-                    and re.search(rf"(?m)^\s*{page_number}\s*$", page)
-                    for page in text.split("\f")
-                ):
+                if not labor_demand_page_matches(text, page_number):
                     errors.append("PDF index page for Labor demand does not match the section.")
 
     if errors:
