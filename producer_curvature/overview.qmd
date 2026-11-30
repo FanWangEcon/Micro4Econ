@@ -12,4 +12,4 @@ Local derivatives, marginal rates of substitution, input-output levels, and conc
 
 {{< include prodcurv5_quasiconcave_examples.qmd >}}
 
-{{< include prodcurv6_input_output_units_elasticity.qmd >}}
+<!-- {{< include prodcurv6_input_output_units_elasticity.qmd >}} -->

@@ -1,0 +1,433 @@
+## The First Welfare Theorem
+
+### The First Welfare Theorem with production
+
+Here, we use $j$ for consumers and $i$ for firms, consistent with the preceding section. Let a strictly positive price vector be $\mathbf{p}^* = \left(p^*_1, p^*_2, \ldots, p^*_N\right) \gg \mathbf{0}$ be Walrasian equilibrium prices for an economy defined by individual-specific utility, endowment, share across firms, and firm-specific production possibility set:
+
+$$
+\begin{aligned}
+\left(
+    u^j, 
+    \mathbf{e}^j,
+    \theta_{ji},
+    Y^i
+    \right)_{j \in \mathcal{J}, i \in \mathcal{I}} 
+    \thinspace.
+\end{aligned}
+$$
+
+Assume ownership shares are nonnegative and exhaust each firm's ownership:
+$\theta_{ji}\geq 0$ and $\sum_{j=1}^J\theta_{ji}=1$ for every firm $i$.
+
+Then the pair 
+
+$$
+\left(\mathbf{x}\left(
+        \mathbf{p}^*
+    \right), 
+    \mathbf{y}\left(
+        \mathbf{p}^*
+    \right)
+\right)
+$$
+
+represents the Walrasian equilibrium allocations where
+
+$$
+\mathbf{x}\left(
+\mathbf{p}^*\right)
+$$
+
+denotes the collection of utility-maximizing consumption bundles $\mathbf{x}^j$ chosen by consumers at prices $\mathbf{p}^*$ and their respective incomes. Similarly, $\mathbf{y}(\mathbf{p}^*)$ denotes the collection of profit-maximizing production plans. At $\mathbf{p}^{\ast}$, every good market clears:
+
+$$
+\begin{aligned}
+    \sum_{j=1}^J x^j_k\left(
+        \mathbf{p}^*
+    \right) = \sum_{j=1}^J e^j_k + \sum_{i=1}^I y^i_k\left(
+        \mathbf{p}^*
+    \right), \quad \forall k = 1, 2, \ldots, N
+\end{aligned}
+$$
+
+### First welfare theorem 
+
+The First Welfare Theorem is a core result in general equilibrium theory. It states that: The competitive market, in which self-interested individuals and firms are coordinated through prices, generates decentralized equilibrium allocations that cannot be improved upon by a centralized social planner without making at least one individual worse off. In other words, the decentralized allocation is Pareto efficient. This does not mean the market allocation is socially desirable, only that no further mutually beneficial trades are possible.
+
+In the battle of ideas for the 20th century, Walrasian equilibrium is a formalization of the ideas of the competitive free market, and the First Welfare Theorem establishes a welfare benchmark against which non-market-based allocations can be compared against. 
+
+The First Welfare Theorem states:
+
+> Theorem: If $u^j$ is strictly increasing on $\mathbb{R}^N_+$ for all $j \in \mathcal{J}$, then every Walrasian equilibrium allocation is Pareto efficient.
+
+### Preliminary: strictly higher utility implies strictly higher cost
+
+Suppose that given allocations $\mathbf{x}$ and alternative allocations $\widehat{\mathbf{x}}$, the bundle $\widehat{\mathbf{x}}$ is strictly preferred over $\mathbf{x}$ if:
+
+$$
+\begin{aligned}
+    u^j\left(
+        \widehat{\mathbf{x}}^j
+    \right) > u^j\left(
+        \mathbf{x}^j
+    \right)
+\end{aligned}
+$$
+
+Given prices $\mathbf{p}$, does $\widehat{\mathbf{x}}^j$ cost more than $\mathbf{x}^j$?
+
+> Proposition FWT-1:
+> $$
+> \begin{aligned}
+> \begin{gathered}
+> \text{If } \mathbf{x}^j \text{ solves:} \\
+> \max_{\mathbf{x} \in \mathbb{R}^N_+} u^j\left(
+>     \mathbf{x}
+> \right) \quad \text{s.t.} \quad \mathbf{p} \cdot \mathbf{x} \leq \Omega^j
+> \\
+> \text{then, }
+>     u^j\left(
+>         \widehat{\mathbf{x}}^j
+>     \right) > u^j\left(
+>         \mathbf{x}^j
+>     \right)
+>     \quad \Rightarrow \quad
+>     \mathbf{p} \cdot \widehat{\mathbf{x}}^j > \mathbf{p} \cdot \mathbf{x}^j
+> \end{gathered}
+> \end{aligned}
+> $$
+
+Proof: We prove by contradiction. Suppose there exists a preferred bundle $\widehat{\mathbf{x}}^j$ that costs less than or equal to the cost of $\mathbf{x}^j$: $\mathbf{p} \cdot \widehat{\mathbf{x}}^j \leq \mathbf{p} \cdot \mathbf{x}^j$. Then given an alternative bundle $\widehat{\mathbf{x}}^j$ that is affordable and preferred, the individual would choose that bundle instead of $\mathbf{x}^j$, contradicting the assumption that $\mathbf{x}^j$ solves the utility maximization problem. 
+
+Note that in this proof, we do not need that utility is strictly increasing. When utility is strictly increasing, the individual will always spend their entire budget, so their budget is exhausted, $\mathbf{p} \cdot \mathbf{x}^j = \Omega^j$. But the proof above does not require that the budget is exhausted.
+
+### Preliminary: weakly higher utility implies weakly higher cost
+
+Now we modify the proposition and change the strict preference to weak preference. Under weak preference, does $\widehat{\mathbf{x}}^j$ cost at least as much as $\mathbf{x}^j$? For this to be true, we now need the assumption that utility is strictly increasing.
+
+> Proposition FWT-2:
+> $$
+> \begin{aligned}
+> \begin{gathered}
+> \text{If } \mathbf{x}^j \text{ solves:} \\
+> \max_{\mathbf{x} \in \mathbb{R}^N_+} u^j\left(
+>     \mathbf{x}
+> \right) \quad \text{s.t.} \quad \mathbf{p} \cdot \mathbf{x} \leq \Omega^j
+> \\
+> \text{and } \mathbf{p}\gg\mathbf{0} \text{ and utility is strictly increasing }\\
+> \text{then, }
+>     u^j\left(
+>         \widehat{\mathbf{x}}^j
+>     \right) \ge u^j\left(
+>         \mathbf{x}^j
+>     \right)
+>     \quad \Rightarrow \quad
+>     \mathbf{p} \cdot \widehat{\mathbf{x}}^j \ge \mathbf{p} \cdot \mathbf{x}^j
+> \end{gathered}
+> \end{aligned}
+> $$
+
+Proof: We prove by contradiction. Suppose there exists a weakly preferred bundle $\widehat{\mathbf{x}}^j$ that costs less than the cost of $\mathbf{x}^j$: $\mathbf{p} \cdot \widehat{\mathbf{x}}^j < \mathbf{p} \cdot \mathbf{x}^j$. This is possible if utility is not strictly increasing. Suppose $u^j(\mathbf{x}) = 0$, then all bundles yield the same utility, but some bundles cost less than others.
+
+But if utility is strictly increasing and $\mathbf{p}\gg\mathbf{0}$, then the budget is fully spent, so $\mathbf{p} \cdot \mathbf{x}^j = \Omega^j$, hence $\mathbf{p} \cdot \widehat{\mathbf{x}}^j < \Omega^j$. Then there exists an $\epsilon$ deviation for one of the goods in $\widehat{\mathbf{x}}^j$ such that the individual is strictly better off, and the new bundle is still affordable:
+
+$$
+\begin{aligned}
+\begin{gathered}
+    \widetilde{\mathbf{x}}^j = \widehat{\mathbf{x}}^j + \epsilon \mathbf{e}_k, \quad \text{for some } k \text{ and } \epsilon > 0\\
+    \text{ such that } 
+    \mathbf{p} \cdot \widehat{\mathbf{x}}^j <
+    \mathbf{p} \cdot \widetilde{\mathbf{x}}^j \leq
+    \mathbf{p} \cdot \mathbf{x}^j =
+    \Omega^j\\
+    \text{where } \mathbf{e}_k \text{ is the unit vector in dimension } k.\\
+    \text{Then, by strictly increasing utility, }
+    u^j\left(
+        \widetilde{\mathbf{x}}^j
+    \right) > u^j\left(
+        \widehat{\mathbf{x}}^j
+    \right) \ge
+    u^j\left(
+        \mathbf{x}^j
+    \right)
+\end{gathered}
+\end{aligned}
+$$
+
+But 
+
+$$
+u^j\left(
+        \widetilde{\mathbf{x}}^j
+    \right) > 
+    u^j\left(
+        \mathbf{x}^j
+\right)
+$$
+
+contradicts the assumption that $\mathbf{x}^j$ solves the utility maximization problem, because $\widetilde{\mathbf{x}}^j$ is affordable and strictly preferred over $\mathbf{x}^j$.
+
+### Proof of the First Welfare Theorem, without production
+
+Suppose production is absent, and demands are met by endowments. Building on Propositions FWT-1 and FWT-2, we have the First Welfare Theorem, which states that if $u^j$ is strictly increasing on $\mathbb{R}^N_+$ for all $j \in \mathcal{J}$, then every Walrasian equilibrium allocation is Pareto efficient.
+
+Proof: We prove by contradiction. **Step 1**, we state the contradictory statement. Suppose that the Walrasian equilibrium allocation 
+
+$$
+\left(\mathbf{x}\left(
+        \mathbf{p}^*
+    \right)
+\right)
+$$
+
+is not Pareto efficient. Then there exists a feasible alternative allocation$\left(\widehat{\mathbf{x}}\right)$ that Pareto dominates the Walrasian equilibrium allocation, that is:
+
+$$
+\begin{aligned}
+    u^j\left(
+        \widehat{\mathbf{x}}^j
+    \right) \geq u^j\left(
+        \mathbf{x}^j\left(
+            \mathbf{p}^*
+        \right)
+    \right), \quad \forall j \in \mathcal{J}
+\end{aligned}
+$$
+
+And for at least one $\widehat{j} \in \mathcal{J}$, the preference is strict:
+
+$$
+\begin{aligned}
+    u^{\widehat{j}}\left(
+        \widehat{\mathbf{x}}^{\widehat{j}}
+    \right) > u^{\widehat{j}}\left(
+        \mathbf{x}^{\widehat{j}}\left(
+            \mathbf{p}^*
+        \right)
+    \right)
+\end{aligned}
+$$
+
+**Step 2**, by the assumption that utility is strictly increasing and Proposition FWT-2, we have that for all $j \in \mathcal{J}$:
+
+$$
+\begin{aligned}
+    \mathbf{p}^* \cdot \widehat{\mathbf{x}}^j \geq \mathbf{p}^* \cdot \mathbf{x}^j\left(
+        \mathbf{p}^*
+    \right)
+\end{aligned}
+$$
+
+By Proposition FWT-1, for at least one $\widehat{j} \in \mathcal{J}$, we have:
+
+$$
+\begin{aligned}
+    \mathbf{p}^* \cdot \widehat{\mathbf{x}}^{\widehat{j}} > \mathbf{p}^* \cdot \mathbf{x}^{\widehat{j}}\left(
+        \mathbf{p}^*
+    \right)
+\end{aligned}
+$$
+
+**Step 3**, summing across all individuals in the absence of production, we have:
+
+$$
+\begin{aligned}
+    \sum_{j=1}^J \mathbf{p}^* \cdot \widehat{\mathbf{x}}^j > \sum_{j=1}^J \mathbf{p}^* \cdot \mathbf{x}^j\left(
+        \mathbf{p}^*
+    \right) 
+\end{aligned}
+$$
+
+Moving terms, we have:
+
+$$
+\begin{aligned}
+    \mathbf{p}^* \cdot \left(
+        \sum_{j=1}^J
+        \left(
+          \widehat{\mathbf{x}}^j - 
+         \mathbf{x}^j\left(
+              \mathbf{p}^*
+          \right)
+        \right)
+    \right) > 0
+\end{aligned}
+$$
+
+For the product of the price vector (Note that prices are strictly positive, $\mathbf{p} \gg 0$) and the sum to be strictly positive, there must exist at least one good $\widehat{k}$ such that:
+
+$$
+\begin{aligned}
+    \sum_{j=1}^J
+    \left(
+      \widehat{x}^j_{\widehat{k}} - 
+     x^j_{\widehat{k}}\left(
+          \mathbf{p}^*
+      \right)
+    \right) > 0
+\end{aligned}
+$$
+
+**Step 4**, but by feasibility (market clearing) in the absence of production, we have that for all goods $k$:
+
+$$
+\begin{aligned}
+    \sum_{j=1}^J
+    \left(
+      e^j_k - 
+     x^j_k\left(
+          \mathbf{p}^*
+      \right)
+    \right) = 0
+\end{aligned}
+$$
+
+For good $\widehat{k}$, we have:
+
+$$
+\begin{aligned}
+\begin{gathered}
+    \sum_{j=1}^J
+    \left(
+      \widehat{x}^j_{\widehat{k}} - 
+     x^j_{\widehat{k}}\left(
+          \mathbf{p}^*
+      \right)
+    \right) > 
+    \sum_{j=1}^J
+    \left(
+      e^j_{\widehat{k}} - 
+     x^j_{\widehat{k}}\left(
+          \mathbf{p}^*
+      \right)
+    \right) = 0\\
+    \Rightarrow \quad
+    \sum_{j=1}^J
+    \left(
+      \widehat{x}^j_{\widehat{k}} - 
+      e^j_{\widehat{k}}
+    \right) > 0\\
+\end{gathered}    
+\end{aligned}
+$$
+
+And this is a contradiction. Because for one of the goods, the alternative Pareto-improving allocation is not feasible. 
+
+### Proof of the First Welfare Theorem, with production
+
+The proof of the First Welfare Theorem with production is similar to the proof without production, with an additional step to account for production plans.
+
+We modify our step 1 statement to account for production. **Step 1 (with production)**, we state the contradictory statement. Suppose that the Walrasian equilibrium allocation 
+
+$$
+\left(\mathbf{x}\left(
+        \mathbf{p}^*
+    \right), 
+    \mathbf{y}\left(
+        \mathbf{p}^*
+    \right)
+\right)
+$$
+
+is not Pareto efficient. Then there exists an alternative feasible allocation$\left(\widehat{\mathbf{x}}, \widehat{\mathbf{y}}\right)$such that utility is weakly higher for all individuals. And for at least one$\widehat{j} \in \mathcal{J}$, the preference is strict.
+
+As in the proof without production, Proposition FWT-2 implies weakly higher expenditure for every consumer, and Proposition FWT-1 implies strictly higher expenditure for at least one. Therefore total expenditure under the Pareto-improving allocation is strictly greater than equilibrium expenditure. To account for production, note that firm profits are $\pi^i(\mathbf{p}^*)=\mathbf{p}^*\cdot\mathbf{y}^{i*}$ and each firm's ownership shares sum to one, $\sum_{j=1}^J\theta_{ji}=1$. Hence:
+
+$$
+\sum_{j=1}^J\mathbf{p}^*\cdot\mathbf{x}^{j*}
+=
+\sum_{j=1}^J\Omega^j(\mathbf{p}^*)
+=
+\mathbf{p}^*\cdot
+\left(
+\sum_{j=1}^J\mathbf{e}^j+
+\sum_{i=1}^I\mathbf{y}^{i*}
+\right).
+$$
+
+We now use feasibility to convert the expenditure inequality into a contradiction with firm profit maximization.
+
+**Step 4 (with production)**, from step 3, we have:
+
+$$
+\begin{aligned}
+    \mathbf{p}^* \cdot \left(
+        \sum_{j=1}^J
+        \left(
+          \widehat{\mathbf{x}}^j - 
+         \mathbf{x}^j\left(
+              \mathbf{p}^*
+          \right)
+        \right)
+    \right) > 0
+\end{aligned}
+$$
+
+For each good $k$, equilibrium markets clear, while the feasible alternative may leave resources unused:
+
+$$
+\begin{aligned}
+\begin{gathered}
+    \sum_{i=1}^I y^i_k\left(
+        \mathbf{p}^*
+    \right) + 
+    \sum_{j=1}^J
+    \left(
+      e^j_k
+    \right) -
+    \sum_{j=1}^J
+     x^j_k\left(
+          \mathbf{p}^*
+      \right)
+    = 0\\
+    \sum_{i=1}^I \widehat{y}^i_k + 
+    \sum_{j=1}^J
+    \left(
+      e^j_k
+    \right) -
+    \sum_{j=1}^J
+     \widehat{x}^j_k
+    \ge 0
+\end{gathered}
+\end{aligned}
+$$
+
+Since prices are positive, feasibility bounds the value of alternative consumption above by the value of endowments and alternative production. Using equilibrium market clearing and cancelling common endowments, the previous strict expenditure inequality implies:
+
+$$
+\begin{aligned}
+\begin{gathered}
+    \mathbf{p}^* \cdot \left(
+        \sum_{i=1}^I
+        \left(
+          \widehat{\mathbf{y}}^i - 
+         \mathbf{y}^i\left(
+              \mathbf{p}^*
+          \right)
+        \right)
+    \right) > 0
+\end{gathered}
+\end{aligned}
+$$
+
+Multiplying the production plan by the price vector and summing across all goods (note this is the way to denote profit given production plan notations), we have the result that the sum of the difference in profits across all firms is strictly positive, which means that at least one firm makes strictly higher profits at the alternative production plan:
+
+$$
+\begin{aligned}
+\begin{gathered}
+    \sum_{i=1}^I
+    \left(
+      \mathbf{p}^* \cdot \widehat{\mathbf{y}}^i - 
+      \mathbf{p}^* \cdot \mathbf{y}^i\left(
+        \mathbf{p}^*
+      \right)
+    \right) > 0
+    \quad \Rightarrow \quad
+    \mathbf{p}^* \cdot \widehat{\mathbf{y}}^{\widehat{i}} > \mathbf{p}^* \cdot \mathbf{y}^{\widehat{i}}\left(
+        \mathbf{p}^*
+    \right)
+\end{gathered}
+\end{aligned}
+$$
+
+But this contradicts the profit maximization of firm $\widehat{i}$ at prices $\mathbf{p}^*$.

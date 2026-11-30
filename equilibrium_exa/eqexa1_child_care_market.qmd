@@ -1,66 +1,136 @@
 ## The Market for childcare
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### How many markets to study jointly?
 
-In conducting equilibrium analysis, a critical decision is how many markets to study jointly. Suppose we are studying the market for childcare in Harris County, Texas. We might be interested in the market for teachers for childcare centers, the market for spots in childcare centers, as well as the general labor market for parents/caregivers in the county.
+A childcare-market model must specify which prices are determined within the model and which are taken as given. A local-market model may treat parents' wages outside childcare as fixed while solving jointly for childcare prices and teacher wages. The two studies discussed here make different modeling choices that reflect their questions and data.
 
-Given that Harris county is large, potentially, the childcare market and its policies do not impact the wages in other segments of the Houston labor market, except for the wages in the market for childcare teachers. Thus, we might take the wages from the rest of the labor market as given, and only study the wages of childcare workers. This is related to the concept of a small open economy in international trade, where a small country takes the world prices as given.
+@berlinski2024 study a local market with heterogeneous households and childcare providers. Their structural model jointly determines household care and work choices, provider entry and quality, and provider prices. The article's working-paper version is [IZA Discussion Paper 12904](https://www.econstor.eu/bitstream/10419/215300/1/dp12904.pdf). @borowsky2022 study the equilibrium effects of public investment in early childhood education (ECE) using household choices across care sectors and a sector-level labor market. Their NBER working paper focuses on how subsidies affect care use, maternal employment, teacher wages, and prices.
 
-To study equilibrium, we need to model demand and supply. So we will:
-
-1. Model the demand for childcare spots by caregivers; model the supply of childcare spots by childcare centers.
-2. Model the demand for childcare teachers by childcare centers; model the supply of childcare teachers by potential childcare workers.
-
-Assuming perfect competition, we find market clearing prices for childcare spots and childcare teachers, taking non-childcare wages as given.
+The distinction matters: @berlinski2024 model child development and strategic provider entry, while @borowsky2022 model multiple ECE sectors and the wage and price adjustments needed to supply additional care.
 
 ### The demand for childcare spots
 
-To model the demand for childcare spots, we need to determine the number of alternative care options available to caregivers. These could be:
+@berlinski2024 model the household as choosing both a discrete care/work arrangement and continuous allocations of parental time. A household may choose care at home or one of the available outside providers. For a care arrangement $t$, its utility is
 
-1. Care at home
-2. Care at childcare center
+$$
+U_t
+=
+c^{\alpha_c}q^{\alpha_q}
+l_f^{\alpha_f}l_m^{\alpha_m}
+\exp(\epsilon_t),
+\qquad
+\alpha_c+\alpha_q+\alpha_f+\alpha_m=1,
+$$
 
-Given only two options, care at home and care at childcare center, we need to model the tradeoffs caregivers make when choosing between these two options.
+where $c$ is consumption, $q$ is child development, $l_f$ and $l_m$ are the father's and mother's leisure, and $\epsilon_t$ is the household's idiosyncratic taste for arrangement $t$. The household's budget constraint is
 
-1. Care at home: caregiver forgoes labor income but pays no childcare cost.
-2. Care at childcare center: caregiver pays childcare cost but can work and earn labor income, policy might subsidize part of the childcare cost contingent on household income.
+$$
+c=h_fw_f+h_mw_m-p_k t_d+I,
+$$
+
+where $h_f,h_m$ are parental work hours, $w_f,w_m$ are wage offers, $p_k$ is provider $k$'s hourly price, $t_d$ is the child's time in outside care, and $I$ is non-labor income. Each parent has 16 waking hours:
+
+$$
+h_f+t_f+l_f=16,
+\qquad
+h_m+t_m+l_m=16,
+\qquad
+t_f+t_m+t_d=16.
+$$
+
+Here $t_f,t_m$ are the hours of care provided by each parent. Child development combines prior development and current care inputs:
+
+$$
+q=
+\left(
+\gamma_0 q_0^r+
+\gamma_f t_f^r+
+\gamma_m t_m^r+
+\gamma_k t_d^r
+\right)^{1/r},
+$$
+
+where $q_0$ is prior child development and $\gamma_k$ captures the quality of provider $k$'s care. The parameter $r$ governs substitution across inputs, with elasticity $1/(1-r)$; limiting cases include linear and Cobb–Douglas technologies.
+
+For their empirical application, the authors restrict the father to work full-time, $h_f=8$, and the mother to $h_m\in\{0,8\}$. Outside care is either zero or eight hours, $t_d\in\{0,8\}$, and is required when the mother works full-time. The household chooses among home care and the available providers, while choosing parental care time continuously subject to the time and supervision constraints. Thus, for each discrete work/care/provider option, it optimizes continuous time allocation; it then compares the optimized utility across the discrete alternatives. Parents who use outside care can still provide some care themselves during their non-work time.
+
+Writing a discrete work/care/provider option as $\omega=(h_m,t_d,k)$, the household first solves
+
+$$
+\bar V_j(\omega)
+=
+\max_{t_f,t_m}
+\left\{
+\alpha_c(j)\ln c+
+\alpha_q(j)\ln q+
+\alpha_f(j)\ln l_f+
+\alpha_m(j)\ln l_m
+\right\}
+\quad
+\text{subject to the time constraints and the chosen }\omega.
+$$
+
+The household then chooses $\omega_j^*=\arg\max_{\omega\in\Omega_j}\{\bar V_j(\omega)+\epsilon_\omega\}$. Thus, the discrete decision is made after optimizing continuous parental-care time for each alternative. With type-I extreme-value idiosyncratic tastes, the resulting choice probabilities have the logit form
+
+$$
+P_{j\omega}
+=
+\frac{\exp\!\left(\bar V_j(\omega)/\mu_\epsilon\right)}
+{\sum_{\omega'\in\Omega_j}\exp\!\left(\bar V_j(\omega')/\mu_\epsilon\right)},
+$$
+
+where $\mu_\epsilon$ is the scale of the taste shocks. Aggregating these probabilities over household types gives demand for each provider. This joint choice structure captures that work, parental care, provider use, and child development are interdependent; a stand-alone comparison of the wage and care price would miss those margins.
 
 ### The supply of childcare spots and demand for childcare teachers
 
-For childcare centers, we need to model the production function for childcare spots. We could assume that childcare centers produce childcare spots using labor inputs, which can be college educated workers and non-college educated workers.
+@borowsky2022 group providers into ECE sectors $s$, such as different types of centers and home-based care. A sector produces care hours $y_s$ using lower- and higher-education labor, $l_s$ and $h_s$, and other inputs $x_s$. Their fixed-proportions technology is
 
-The profit for the childcare center is the price of a childcare spot times the quantity of spots minus the cost of labor inputs. The childcare center chooses labor inputs to maximize profit, taking wages and price of childcare spot as given.
+$$
+y_s=\min\{a_{ls}l_s,\ a_{hs}h_s,\ a_{xs}x_s\},
+$$
 
-We can divide the childcare centers problems into the problem of supplying childcare spots and the problem of demanding childcare teachers.
+where the $a$'s are sector-specific productivities. Conditional input requirements are
 
-The problem of demand for childcare teachers is a cost minimization problem, where the childcare center minimizes the cost of labor inputs subject to producing a given quantity of childcare spots. The solution to this problem gives us the demand for childcare teachers as a function of wages and quantity of childcare spots, as well as the cost function, which gives us the minimum cost of producing a given quantity of childcare spots as a function of wages.
+$$
+l_s=\frac{y_s}{a_{ls}},
+\qquad
+h_s=\frac{y_s}{a_{hs}},
+\qquad
+x_s=\frac{y_s}{a_{xs}}.
+$$
 
-The problem to supply childcare spots is a profit maximization problem, where the childcare center maximizes profit by choosing the quantity of childcare spots to supply, taking the price of childcare spots and the cost function as given. The solution to this problem gives us the supply of childcare spots as a function of the price of childcare spots and wages.
+Consequently, sector-level demand for each input is proportional to care output, and the ratio of the two education groups is fixed within a sector. The aggregate mix of teacher types can nevertheless change when demand shifts between sectors with different input requirements. In this model, the limiting inputs are childcare workers; the remaining inputs are assumed to be elastically supplied.
+
+This is a different supply-side structure from @berlinski2024 The latter model discrete provider entry, quality choice, and strategic price-setting, whereas @borowsky2022 aggregate providers by sector and use Leontief input requirements to translate demanded care hours into teacher demand.
 
 ### The supply of childcare teachers
 
-The supply of childcare teachers can be modeled as a labor supply problem, where potential childcare workers choose to work as childcare teachers or not based on the wages offered in the childcare market compared to their outside options. The outside option could be to work at an exogenous wage in the general labor market. Wages in the general labor market and the childcare market for college educated and non-college educated workers can be different.
+@borowsky2022 specify aggregate supplies of teachers without and with a bachelor's degree as constant-elasticity functions of their respective wages:
 
-A part of the tradeoff for someone considering working as a childcare teacher is between the wage offered in the childcare market and the wage they could earn in the general labor market. But if this was the only tradeoff, depending on which wage is higher, everyone would work in one market or the other. Thus, we need to consider aspects of tradeoff that are individual-specific, that are unobserved by the econometrician, but known to the individual making these decisions.  
+$$
+L=L_0\left(\frac{w_l}{w_l^0}\right)^{\eta_l},
+\qquad
+H=H_0\left(\frac{w_h}{w_h^0}\right)^{\eta_h},
+$$
 
-### Equilibrium and market clearing 
+where $L,H$ are aggregate hours supplied, $w_l,w_h$ are wages, and $L_0,H_0,w_l^0,w_h^0$ are baseline quantities and wages. The elasticities $\eta_l,\eta_h$ govern how labor supply responds to wages; zero elasticity gives a fixed supply at the baseline quantity. Their calibration uses elasticities from the literature, with baseline values $\eta_l=4$ and $\eta_h=2$. Given sectoral labor requirements, aggregate market clearing determines the wages required to attract those hours.
 
-In this setting, we can solve for the market clearing wages for teachers and prices for childcare spots by equating supply and demand in both markets simultaneously.
+### Equilibrium and market clearing
 
-We can potentially simplify the problem by imposing restrictions on production function and preferences. For example, if we assume that the production function for childcare spots is Leontief, then the demand for childcare teachers does not depend on the price of childcare spots. Given the number of spots to produce, the demand for childcare teachers is fixed. This simplifies the equilibrium problem, as we can solve for the market clearing wage for childcare teachers given quantity of childcare spots needed.
+In @berlinski2024, households choose work, parental-care time, and whether and where to use outside care, taking provider prices and qualities as given. Potential providers first decide whether to enter and which of two quality levels to offer, in a sequential entry game. Active providers then set prices simultaneously in a Bertrand game, anticipating household demand. An equilibrium has mutually consistent household choices and provider choice sets, prices that are best responses for active providers, and nonnegative operating profits; no household or provider wishes to change its decision. Provider entry makes care supply endogenous to demand.
 
-In studying both the labor supply and childcare demand decisions, given their decision choice nature, we can model the value from each alternative as indirect utility, and model the choice over alternatives as comparing the values across alternatives. The alternative-specific value equations can be a function of the pecuniary costs and benefits of each alternative, as well as individual-specific unobserved random components. This gives rise to a multinomial discrete choice model where the solutions provide the probability of individuals choosing each alternative.
+In @borowsky2022, household $i$ chooses among discrete combinations of maternal work and ECE service use. The latent utility for option $j$ and household type $k$ is
 
-### Policy analysis
+$$
+V_{ijk}=\alpha_{jk}+\beta_k\ln I_{ijk}+\epsilon_{ijk},
+$$
 
-Suppose we have a policy that provides a finite number of free childcare spots to parents, based on some income criteria. We can analyze the impact of this policy by modeling it as spots that are randomly assigned to eligible parents. This changes the budget constraint for parents who receive a free spot, as they can now send their child to childcare without paying the cost, while still being able to work and earn labor income. We can then solve for the new equilibrium wages and prices in the childcare market, taking into account the change in demand for childcare spots due to the policy. We can compare the new equilibrium to the original equilibrium to assess the impact of the policy on wages, prices, and quantities in the childcare market.
+where $I_{ijk}$ is net household income after taxes and after-subsidy care expenses, and $\epsilon_{ijk}$ is an idiosyncratic option shock. With extreme-value shocks, aggregating household choice probabilities gives care demand by sector. Sectoral production then implies demand for each teacher type; the aggregate labor-supply equations determine the wages that clear those labor markets. For paid care sectors, prices adjust with labor costs while preserving each sector's baseline residual revenue per care hour; unpaid-care sectors have zero prices but still use care labor. Equilibrium therefore requires care demand to equal care supply by sector, demand for each teacher type to equal its aggregate supply, and paid-sector prices to cover labor costs plus that residual revenue. Unlike @berlinski2024, providers are price-takers in this sector-level framework; entry and strategic provider pricing are not the modeled adjustment margins.
 
-Rather than studying one unified market, we could also model geography explicitly, with information on the geographical distribution of centers, and the geographic distribution of potential childcare workers and caregivers. Caregiver and teachers could be choosing not just between care types but also locations of care. This would lead to a spatial equilibrium model of childcare market. In this setting, we could study the equilibrium effects of policies that provide subsidies for spots in childcare centers in certain locations.
+### Policy analysis and comparison
+
+@berlinski2024 evaluate universal and targeted childcare vouchers, cash transfers, minimum-quality regulation, public provision, and a combination of quality regulation with a work-requirement voucher. Their principal outcome includes child development, which is produced from parental and provider care time. The combination of quality regulation and a voucher for families in which both parents work yields the largest average child-development gain in their simulations. The voucher supports access to the now higher-quality care, while the policy-induced expansion of supply limits the price increase. Public provision raises childcare use substantially but does not maximize child-development gains; it also can reduce maternal employment because low-cost, high-quality care changes parents' work and care choices.
+
+@borowsky2022 compare a narrower expansion of the existing childcare subsidy system with a broad subsidy expansion, with and without teacher wage floors. Under the broad subsidy, full-time maternal employment rises by 9.7 percentage points. For households using full-time care, expenditure falls by 76% in the lowest income quintile and by 55% in the middle quintile. Increased care demand raises teacher wages and market prices: the broad policy raises prices by 6.3% for high-price centers, 19.2% for low-price centers, and 14.2% for paid home-based care. Adding wage floors has little additional effect in their calibration because the broad subsidy already raises wages close to the floor. These estimates reflect equilibrium labor-supply and sector-cost responses, but the model does not evaluate child-development outcomes or strategic entry by individual providers.
+
+The two studies therefore answer complementary questions rather than producing directly comparable policy rankings. @berlinski2024 can evaluate quality, child development, and provider entry in a local market; @borowsky2022 quantify the care, employment, wage, and price effects of large-scale ECE subsidies across provider sectors. Their policy results depend on these different mechanisms and outcome measures.

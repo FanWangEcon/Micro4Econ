@@ -1,12 +1,8 @@
 ## The CES production function family
 
-```{python}
-import numpy as np
-```
-
 ### The CES production function
 
-Let $x$, $y$, and $z$ be three inputs. Let $A$ be aggregate productivity, $\rho$ be the elasticity of substitution parameter across the inputs, and $\alpha_x$, $\alpha_y$, and $\alpha_z=1-\alpha_x-\alpha_y$ and $\alpha_i >0$ be the relative productivity parameter. The production function is:
+Let $x$, $y$, and $z$ be three inputs. Let $A$ be aggregate productivity, $\rho$ be the elasticity of substitution parameter (not the elasticity of substitution, but the parameter that governs the elasticity of substitution across the inputs), and $\alpha_x$, $\alpha_y$, and $\alpha_z=1-\alpha_x-\alpha_y$ and $\alpha_i >0$ be the relative productivity parameter. The production function is:
 
 $$
 \begin{gathered}
@@ -39,7 +35,7 @@ Note that perfect substitutability does not mean that changes in $x$ and $y$ hav
 
 ### CES and Cobb-Douglas production function
 
-When $\rho = 0$, we can not evaluate the $G$ function because of $\frac{1}{\rho}$ is undefined. But we have have [L'Hôpital's rule](https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule) to the rescue to analyze the production function when $\rho$ approaches $0$ from the right. We want to know:
+When $\rho = 0$, the displayed CES formula is undefined because $1/\rho$ is undefined. For positive inputs, [L'Hôpital's rule](https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule) gives the limit as $\rho$ approaches zero. Approaching from the right:
 
 $$
 \begin{aligned}
@@ -127,14 +123,14 @@ G(x, y, z) = A
 \end{gathered}
 $$
 
-The $\beta$ values do not matter except when $\rho \rightarrow -\infty$.
+The positive $\beta$ values scale the inputs for every $\rho$; in the Leontief limit they determine the input proportions.
 
 Derive by dividing all inputs by one input and manipulate terms, we will arrive at:
 
 $$
 \begin{gathered}
 \lim_{\rho \rightarrow -\infty} G(x, y, z) = 
-\min\left(
+A \cdot \min\left(
   \beta_x \cdot x, 
   \beta_y \cdot y,
   \beta_z \cdot z

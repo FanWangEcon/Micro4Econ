@@ -1,266 +1,119 @@
-## Quasilinear utility, utility maximization, and expenditure minimization
+## Quasilinear utility: KKT, utility maximization, and expenditure minimization
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
+The solutions below use the Karush-Kuhn-Tucker (KKT) conditions to handle
+the non-negativity constraint on the linear good. Assume $p_2>0$ and
+$y>0$.
 
-### Quasilinear utility maximization
+### Utility maximization
 
-We previously discussed that quasilinear linear utility with two goods/inputs has the property that the elasticity of the marginal rate of substitution is constant with respect to the non-linear input.
-
-Suppose we have $x_1$ and $x_2$ and quasilinear utility so that utility is linear in $x_1$ and nonlinear in $x_2$. This is the utility function induced by the assumption that the elasticity of the MRS is constant with respect to $x_2$.
-
-Furthermore, normalize $P_1$ to 1. The utility maximization problem is:
+Consider
 
 $$
-\begin{align}
-  \begin{split}
-    v\left(
-      p_2, y
-    \right) &=
-    \max_{x_1, x_2} 
-    x_1 + \ln\left(
-      x_2
-    \right) \\
-    \text{s.t. }
-    p_2 x_2 + x_1 &\leq y
-  \end{split}
-\end{align}
+\begin{aligned}
+v(p_2,y)
+&=\max_{x_1\ge0,\;x_2>0} x_1+\ln(x_2)\\
+\text{s.t.}\quad &x_1+p_2x_2\le y.
+\end{aligned}
 $$
 
-Note that state the value function is equal to the "max" of the utility function given its arguments and constraints.  The marginal utilities are:
+The objective is increasing in both goods, so the budget constraint binds.
+Let $\lambda\ge0$ be its multiplier and $\mu\ge0$ the multiplier on
+$x_1\ge0$. The Lagrangian and KKT conditions are
 
 $$
-\begin{align}
-  \begin{split}
-    MU_1 &=
-    \frac{\partial u\left(
-      x_1, x_2
-    \right)}{\partial x_1} =
-    1 \\
-    MU_2 &=
-    \frac{\partial u\left(
-      x_1, x_2
-    \right)}{\partial x_2} =
-    \frac{1}{x_2}
-  \end{split}
-\end{align}
+\begin{aligned}
+\mathcal L
+&=x_1+\ln(x_2)+\lambda(y-x_1-p_2x_2)+\mu x_1,\\
+1-\lambda+\mu&=0,
+&\quad \frac{1}{x_2}-\lambda p_2&=0,\\
+\lambda(y-x_1-p_2x_2)&=0,
+&\quad \mu x_1&=0,\\
+x_1&\ge0,\quad x_2>0,\quad \lambda\ge0,\quad \mu\ge0.
+\end{aligned}
 $$
 
-The interior optimality condition is that the MRS equals the price ratio:
+If $x_1>0$, complementary slackness gives $\mu=0$, so
+$\lambda=1$, $x_2=1/p_2$, and $x_1=y-1$. This interior case requires
+$y>1$. If $x_1=0$, the binding budget gives $x_2=y/p_2$ and stationarity
+gives $\lambda=1/y$, $\mu=1/y-1$; the KKT multiplier condition $\mu\ge0$
+holds when $0<y\le1$. Therefore,
 
 $$
-\begin{align}
-  \begin{split}
-    \text{MRS}_{1,2} &=
-    \frac{MU_1}{MU_2} =
-    x_2 =
-    \frac{p_1}{p_2} =
-    \frac{1}{p_2} \\
-    \Rightarrow x_2^{\text{m}}\left(
-      p_2, y
-    \right) &=
-    \frac{1}{p_2}
-  \end{split}
-\end{align}
+\begin{aligned}
+x_1^{\mathrm m}(p_2,y)&=\max\{y-1,0\},\\
+x_2^{\mathrm m}(p_2,y)&=
+\begin{cases}
+y/p_2, & 0<y<1,\\
+1/p_2, & y\ge1.
+\end{cases}
+\end{aligned}
 $$
 
-Without using the resource constraint, we have arrived at the optimal interior Marshallian demand for the non-linear good. Using also the resource constraint, we have the interior Marshallian demand for the linear good. Jointly, the marshall optimal choices are, if we allow for negative demands:
+The indirect utility is
 
 $$
-\begin{align}
-  \begin{split}
-    x_1^{\text{m}}\left(
-      p_2, y
-    \right) &=
-    y - \frac{1}{p_2}\cdot p_2 = y - 1 \\
-    x_2^{\text{m}}\left(
-      p_2, y
-    \right) &=
-    \frac{1}{p_2}
-  \end{split}
-\end{align}
+v(p_2,y)=
+\begin{cases}
+\ln(y/p_2), & 0<y<1,\\
+y-1-\ln(p_2), & y\ge1.
+\end{cases}
 $$
 
-The solution says that total resources $y$ does not matter for consumption of good 2. Only price matters. When the price of good 2 goes down, the consumer buys more of good 2, and the rest of income is spent on good 1. See the indifference curve visualizations provided for quasilinear utility from our pollution and consumption example, can you see this solution from the visualization (with a reversal of units)?
+The demands and indirect utility are continuous at $y=1$, but their slopes
+change there. The underlying utility is smooth on its domain $x_2>0$.
 
-The solution above, however, does not take into consideration corner solutions when income is low. If we assume that $x_1, x_2 \geq 0$, then the marshall optimal choices are:
+### Expenditure minimization
 
-$$
-\begin{align}
-  \begin{split}
-    x_1^{\text{m}}\left(
-      p_2, y
-    \right) &=
-    \max\left\{
-      y - 1, 0
-    \right\} \\
-    x_2^{\text{m}}\left(
-      p_2, y
-    \right) &=
-    \begin{cases}
-      \frac{1}{p_2}, & \text{if } y \geq 1 \\
-      \frac{y}{p_2}, & \text{if } y < 1
-    \end{cases}
-  \end{split}
-\end{align}
-$$
-
-We have this solution because the marginal utility with respect of $x_1$ is constant, while the marginal utility with respect to $x_2$ is at first infinitely large (when $x_2$ is close to zero) and then decreasing in $x_2$. Thus, when income is low, the consumer spends all income on $x_2$ until reaching the corner when $y = 1$. 
-
-Given the solutions, the indirect utility function is:
+For a target utility $u$, consider
 
 $$
-\begin{align}
-  \begin{split}
-    v\left(
-      p_2, y
-    \right) &=
-    \begin{cases}
-      y - 1 - \ln\left(p_2\right), & \text{if } y \geq 1 \\
-      \ln\left(
-        \frac{y}{p_2}
-      \right), & \text{if } y < 1
-    \end{cases}
-  \end{split}
-\end{align}
+\begin{aligned}
+e(p_2,u)
+&=\min_{x_1\ge0,\;x_2>0} x_1+p_2x_2\\
+\text{s.t.}\quad &x_1+\ln(x_2)\ge u.
+\end{aligned}
 $$
 
-When $p_2 = 1$, the indirect utility function simplifies to:
+Let $\lambda\ge0$ be the multiplier on the utility constraint
+$x_1+\ln(x_2)\ge u$, and $\mu\ge0$ the multiplier on $x_1\ge0$. The KKT
+conditions are
 
 $$
-\begin{align}
-  \begin{split}
-    v\left(
-      1, y
-    \right) &=
-    \begin{cases}
-      y - 1, & \text{if } y \geq 1 \\
-      \ln\left(
-        y
-      \right), & \text{if } y < 1
-    \end{cases}
-  \end{split}
-\end{align}
+\begin{aligned}
+\mathcal L
+&=x_1+p_2x_2+\lambda(u-x_1-\ln(x_2))-\mu x_1,\\
+1-\lambda-\mu&=0,
+&\quad p_2-\frac{\lambda}{x_2}&=0,\\
+\lambda(u-x_1-\ln(x_2))&=0,
+&\quad \mu x_1&=0,\\
+x_1&\ge0,\quad x_2>0,\quad \lambda\ge0,\quad \mu\ge0.
+\end{aligned}
 $$
 
-Note that while the underlying utility function is continuous and differentiable everywhere, the indirect utility function is continuous everywhere but not differentiable at the corner point where $y = 1$, and the Marshallian demands are also non-differentiable at the corner.
-
-### Quasilinear expenditure minimization 
-
-Now consider the expenditure minimization problem for quasilinear utility:
-
-$$
-\begin{align}
-  \begin{split}
-    e\left(
-      p_2, u
-    \right) &=
-    \min_{x_1, x_2} 
-    p_2 x_2 + x_1 \\
-    \text{s.t. }
-    x_1 + \ln\left(
-      x_2
-    \right) &\geq u
-  \end{split}
-\end{align}
-$$
-
-The marginal utilities are the same as before. The interior optimality condition is that the MRS equals the price ratio:
+When $x_1>0$, $\mu=0$, so $\lambda=1$, $x_2=1/p_2$, and
+$x_1=u+\ln(p_2)$. This interior case requires $u>-\ln(p_2)$. At the corner $x_1=0$,
+the binding utility requirement gives $x_2=e^u$, while stationarity gives
+$\lambda=p_2e^u$ and $\mu=1-p_2e^u$. The KKT condition $\mu\ge0$ holds
+when $u\le-\ln(p_2)$. Thus,
 
 $$
-\begin{align}
-  \begin{split}
-    \text{MRS}_{1,2} &=
-    \frac{MU_1}{MU_2} =
-    x_2 =
-    \frac{p_1}{p_2} =
-    \frac{1}{p_2} \\
-    \Rightarrow x_2^{\text{h}}\left(
-      p_2, u
-    \right) &=
-    \frac{1}{p_2}
-  \end{split}
-\end{align}
+\begin{aligned}
+x_1^{\mathrm h}(p_2,u)&=\max\{u+\ln(p_2),0\},\\
+x_2^{\mathrm h}(p_2,u)&=
+\begin{cases}
+e^u, & u<-\ln(p_2),\\
+1/p_2, & u\ge-\ln(p_2),
+\end{cases}\\
+e(p_2,u)&=
+\begin{cases}
+p_2e^u, & u<-\ln(p_2),\\
+1+u+\ln(p_2), & u\ge-\ln(p_2).
+\end{cases}
+\end{aligned}
 $$
 
-Without using the resource constraint, we have arrived at the optimal interior Hicksian demand for the non-linear good. Using also the resource constraint, we have the interior Hicksian demand for the linear good. Jointly, the hicksian optimal choices are, if we allow for negative demands:
-
-$$
-\begin{align}
-  \begin{split}
-    x_1^{\text{h}}\left(
-      p_2, u
-    \right) &=
-    u - \ln\left(\frac{1}{p_2}\right) = u + \ln\left(p_2\right) \\
-    x_2^{\text{h}}\left(
-      p_2, u
-    \right) &=
-    \frac{1}{p_2}
-  \end{split}
-\end{align}
-$$
-
-The result shows that the Hicksian demand for good 2 is the same as the Marshallian demand for good 2. This is a general property of quasilinear utility functions: the Hicksian and Marshallian demands for the non-linear good are identical. The linear good is the one that adjusts to changes in income or utility level.
-
-Similar to before, we need to consider corner solutions when the utility level is low. If we assume that $x_1, x_2 \geq 0$, then the Hicksian optimal choices are:
-
-$$
-\begin{align}
-  \begin{split}
-    x_1^{\text{h}}\left(
-      p_2, u
-    \right) &=
-    \max\left\{
-      u + \ln\left(p_2\right), 0
-    \right\} \\
-    x_2^{\text{h}}\left(
-      p_2, u
-    \right) &=
-    \begin{cases}
-      \frac{1}{p_2}, & \text{if } u \geq -\ln\left(p_2\right) \\
-      e^{u}, & \text{if } u < -\ln\left(p_2\right)
-    \end{cases}
-  \end{split}
-\end{align}
-$$
-
-This solution arises because when the utility level is low, the consumer spends all resources on good 2 until reaching the corner where $u = -\ln\left(p_2\right)$.
-
-Given the solutions, the expenditure function is:
-
-$$
-\begin{align}
-  \begin{split}
-    e\left(
-      p_2, u
-    \right) &=
-    \begin{cases}
-      \left(p_2\cdot \frac{1}{p_2}\right) + \left(u + \ln\left(p_2\right)\right) = 1 + u + \ln\left(p_2\right), & \text{if } u \geq -\ln\left(p_2\right) \\
-      p_2 e^{u}, & \text{if } u < -\ln\left(p_2\right)
-    \end{cases}
-  \end{split}
-\end{align}
-$$
-
-When $p_2 = 1$, the expenditure function simplifies to:
-
-$$
-\begin{align}
-  \begin{split}
-    e\left(
-      1, u
-    \right) &=
-    \begin{cases}
-      1 + u, & \text{if } u \geq 0 \\
-      e^{u}, & \text{if } u < 0
-    \end{cases}
-  \end{split}
-\end{align}
-$$
-
-Can you link together the Hicksian and Marshallian demands under quasilinear utility? Can you link together the expenditure function and the value function under quasilinear utility?
+The Hicksian quantity of the nonlinear good equals the Marshallian quantity
+when the utility target is set to the achieved utility:
+$x_2^{\mathrm h}(p_2,v(p_2,y))=x_2^{\mathrm m}(p_2,y)$. Likewise,
+$e(p_2,v(p_2,y))=y$. The same boundary at which the linear good first
+becomes positive appears in both problems.

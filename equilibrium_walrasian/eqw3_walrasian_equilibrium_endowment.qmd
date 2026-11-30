@@ -17,19 +17,19 @@ We proceed now to solve for the market clearing prices of an economy. In this ec
 The utility maximization problem is: 
 
 $$
-\begin{align}
+\begin{aligned}
 \max_{x_{1}^j,x_{2}^j} \quad & ln(x_{1}^j)+ln(x_{2}^j) \\
 \text{s.t.} \quad & p_{1}x_{1}^j + p_{2}x_{2}^j \leq p_{1}e_{1}^j + p_{2}e_{2}^j
-\end{align}
+\end{aligned}
 $$
 
-The solution to this problem is:
+With positive prices and strictly positive endowment income for each person, the solution is:
 
 $$
-\begin{align}
+\begin{aligned}
 x_{1}^{j*} &= \frac{p_{1}e_{1}^j + p_{2}e_{2}^j}{2p_{1}} \\
 x_{2}^{j*} &= \frac{p_{1}e_{1}^j + p_{2}e_{2}^j}{2p_{2}}
-\end{align}
+\end{aligned}
 $$
 
 The individual sells her endowments at market prices and uses the proceeds to buy the optimal bundle.
@@ -39,31 +39,31 @@ The individual sells her endowments at market prices and uses the proceeds to bu
 The market clearing conditions are:
 
 $$
-\begin{align}
+\begin{aligned}
 \sum_{j=1}^{2} x_{1}^{j*} &= \sum_{j=1}^{2} e_{1}^j \\
 \sum_{j=1}^{2} x_{2}^{j*} &= \sum_{j=1}^{2} e_{2}^j
-\end{align}
+\end{aligned}
 $$
 
 Given our optimal Marshallian demands, we can substitute and solve for prices.
 
 $$
-\begin{align}
+\begin{aligned}
 \sum_{j=1}^{2} \frac{p_{1}e_{1}^j + p_{2}e_{2}^j}{2p_{1}} &= \sum_{j=1}^{2} e_{1}^j \\
 \sum_{j=1}^{2} \frac{p_{1}e_{1}^j + p_{2}e_{2}^j}{2p_{2}} &= \sum_{j=1}^{2} e_{2}^j
-\end{align}
+\end{aligned}
 $$
 
 Even though there are two prices, only relative prices matter. Using the equation for good 1, we expand and rearrange, and solve for the relative price of good 2 in terms of good 1:
 
 $$
-\begin{align}
+\begin{aligned}
 \sum_{j=1}^{2} \frac{p_{1}e_{1}^j + p_{2}e_{2}^j}{2p_{1}} &= \sum_{j=1}^{2} e_{1}^j \\
 \sum_{j=1}^{2} \left( \frac{e_{1}^j}{2} + \frac{p_{2}e_{2}^j}{2p_{1}} \right) &= \sum_{j=1}^{2} e_{1}^j \\
 \sum_{j=1}^{2} \frac{p_{2}e_{2}^j}{2p_{1}} &= \sum_{j=1}^{2} e_{1}^j - \sum_{j=1}^{2} \frac{e_{1}^j}{2} \\
 \sum_{j=1}^{2} \frac{p_{2}e_{2}^j}{2p_{1}} &= \sum_{j=1}^{2} \frac{e_{1}^j}{2} \\
 \frac{p_{2}}{p_{1}} &= \frac{\sum_{j=1}^{2} e_{1}^j}{\sum_{j=1}^{2} e_{2}^j}
-\end{align}
+\end{aligned}
 $$
 
 Note that the price of $p_1$ does not matter, only the relative price $\frac{p_2}{p_1}$ matters. We can normalize $p_1 = 1$, but we can also set it to any other positive number.
@@ -75,18 +75,18 @@ In solving the equilibrium, we only used one of the two market clearing conditio
 Let's define excess demand for each good as:
 
 $$
-\begin{align}
+\begin{aligned}
 Z_{1}(p) &= \sum_{j=1}^{2} x_{1}^{j*} - \sum_{j=1}^{2} e_{1}^j \\
 Z_{2}(p) &= \sum_{j=1}^{2} x_{2}^{j*} - \sum_{j=1}^{2} e_{2}^j
-\end{align}
+\end{aligned}
 $$
 
 Walras' law states that the product of prices and excess demands across all markets must equal zero. In our setting this means:
 
 $$
-\begin{align}
+\begin{aligned}
 p_{1}Z_{1}(p) + p_{2}Z_{2}(p) = 0
-\end{align}
+\end{aligned}
 $$
 
 When we solve for the market clearing relative prices using only one of the market clearing conditions, we have found $\frac{p_2}{p_1}$ such that $Z_{1}(p) = 0$. By Walras' law, this implies that $Z_{2}(p) = 0$ as well, meaning that both markets clear at these prices.
@@ -98,48 +98,48 @@ Conveniently, in a setting with $N$ goods, we only need to solve for $N-1$ marke
 At our equilibrium prices, the marginal rate of substitution (MRS) for each agent equals the ratio of prices. The MRS is given by:
 
 $$
-\begin{align}
+\begin{aligned}
 MRS^j = \frac{\partial u^j / \partial x_{1}^j}{\partial u^j / \partial x_{2}^j} = \frac{x_{2}^j}{x_{1}^j}
-\end{align}
+\end{aligned}
 $$
 
 When there are two individuals and $J=2$, we can write the MRS for the $j=1$st individual as $\frac{x^1_2}{x^1_1}$ and for the $j=2$nd individual as $\frac{e_2 - x^1_2}{e_1 - x^1_1}$. Along the contract curve , the MRSs are equalized across individuals, hence:
 
 $$
-\begin{align}
+\begin{aligned}
 \frac{x^1_2}{x^1_1} = \frac{e_2 - x^1_2}{e_1 - x^1_1}
-\end{align}
+\end{aligned}
 $$
 
 We cross-multiply and rearrange to get an expression for $x^1_2$ in terms of $x^1_1$:
 
 $$
-\begin{align}
+\begin{aligned}
 x^1_2 = \frac{e_2}{e_1} \cdot x^1_1
-\end{align}
+\end{aligned}
 $$
 
-This function represents the contract curve, which is a straight line with slope $\frac{e_2}{e_1}$ in the Edgeworth box, that begins at the bottom left origin and ends at the top right origin.
+This function represents the interior contract curve, a straight line with slope $\frac{e_2}{e_1}$ in the Edgeworth box. It approaches the two opposite origins, but these endpoints are excluded because log utility is undefined at zero consumption.
 
-Bartering equilibria occur at the segment of the contract curve where both agents are better off than their initial endowments. There is a continuum of bartering equilibria along this segment of the contract curve. Specifically: 
+Assume each agent's endowment contains a strictly positive quantity of each good, so utility at the initial endowment is defined. Bartering equilibria occur on the segment of the contract curve where neither agent is worse off than at the initial endowment. This segment is a continuum when the endowment is inefficient; if the endowment is already efficient, it reduces to that allocation. Specifically:
 
 The set of bartering equilibrium allocations is given by:
 
 $$
-\begin{align}
+\begin{aligned}
 \left\{ (x_{1}^1,x_{2}^1) \mid x_{2}^1 = \frac{e_2}{e_1} \cdot x_{1}^1
 \quad \text{and} \quad u^j(x_{1}^j,x_{2}^j) \ge u^j(e_{1}^j,e_{2}^j) \quad \text{for } j=1,2 \right\}
-\end{align}
+\end{aligned}
 $$
 
 In this setting with log utility functions, the bartering equilibria can be explicitly characterized as:
 
 $$
-\begin{align}
+\begin{aligned}
 \left\{ (x_{1}^1,x_{2}^1) \mid x_{2}^1 = \frac{e_2}{e_1} \cdot x_{1}^1
 \quad \text{and} 
 \quad  x_{1}^1 x_{2}^1 \ge e_{1}^1 e_{2}^1 \quad \text{and} \quad (e_1 - x_{1}^1)(e_2 - x_{2}^1) \ge e_{1}^2 e_{2}^2 \right\}
-\end{align}
+\end{aligned}
 $$
 
 Note that we exponentiated both sides of the utility inequalities to get the conditions on the products of goods consumed by each agent.

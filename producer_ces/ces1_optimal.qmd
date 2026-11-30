@@ -1,9 +1,5 @@
 ## Constant Elasticity of Substitution production function
 
-```{python}
-import numpy as np
-```
-
 ### The CES
 
 Let $x$, $y$, and $z$ be three inputs. Let $A$ be aggregate productivity, $\rho$ be the elasticity of substitution parameter across the inputs, and $\alpha_x$, $\alpha_y$, and $\alpha_z=1-\alpha_x-\alpha_y$ and $\alpha_i >0$ be the relative productivity parameter. The production function is:
@@ -25,11 +21,13 @@ Taking derivatives, we have:
 
 $$
 \begin{aligned}
-\frac{\partial G}{\partial x} &= G(x,y,z)^{1-\rho}\cdot \left(\alpha_x\rho x^{\rho-1}\right)\\
-\frac{\partial G}{\partial y} &= G(x,y,z)^{1-\rho}\cdot \left(\alpha_y\rho y^{\rho-1}\right)\\
-\frac{\partial G}{\partial z} &= G(x,y,z)^{1-\rho}\cdot \left(\alpha_z\rho z^{\rho-1}\right)\\
+\frac{\partial G}{\partial x} &= A^{\rho}\cdot G(x,y,z)^{1-\rho}\cdot \left(\alpha_x x^{\rho-1}\right)\\
+\frac{\partial G}{\partial y} &= A^{\rho}\cdot G(x,y,z)^{1-\rho}\cdot \left(\alpha_y y^{\rho-1}\right)\\
+\frac{\partial G}{\partial z} &= A^{\rho}\cdot G(x,y,z)^{1-\rho}\cdot \left(\alpha_z z^{\rho-1}\right)\\
 \end{aligned}
 $$
+
+The factor $\rho$ from differentiating $x^{\rho}$ cancels the $1/\rho$ from the outer power, and $A^{\rho}$ restores the productivity term inside $G^{1-\rho}$.
 
 For second derivatives, we have:
 
@@ -37,28 +35,27 @@ $$
 \begin{aligned}
 \frac{\partial^2 G}{\partial x^2} &= 
 \frac{
-\partial G(x,y,z)^{1-\rho}\cdot \left(\alpha_x\rho x^{\rho-1}\right)
+\partial \left(A^{\rho}\cdot G(x,y,z)^{1-\rho}\cdot \left(\alpha_x x^{\rho-1}\right)\right)
 }{\partial x}\\
-&=\left(1-\rho\right) \cdot G(x,y,z)^{-\rho} \cdot
-\left(G(x,y,z)^{1-\rho}\cdot \left(\alpha_x\rho x^{\rho-1}\right)^2\right) + 
-G(x,y,z)^{1-\rho} \cdot \left(\alpha_x\rho x^{\rho-1}\right) \cdot 
-\left(\left(\rho-1\right) x^{\rho-2}\right)\\
-&=\left(\left(1-\rho\right) \rho^2\right) \cdot
+&=\left(1-\rho\right) \cdot A^{2\rho} \cdot
 \left(\alpha_x\right)^2 \cdot
-\left(x^2\right)^{\rho-1} \cdot
+x^{2\rho-2} \cdot
 G(x,y,z)^{1-2\cdot\rho} + 
-\left(\left(\rho-1\right) \rho\right) \cdot
+\left(\rho-1\right) \cdot A^{\rho} \cdot
 \left(\alpha_x\right) \cdot
-\left(x\right)^{2\cdot\rho-3} \cdot
+x^{\rho-2} \cdot
 G(x,y,z)^{1-\rho}
 \end{aligned}
 $$
 
-Ratio, to show negative?:
+For $\rho<1$ with $\rho\ne0$, positive inputs and positive weights, the first term is positive and the second is negative. Their ratio is negative and smaller than one in absolute value, so the second derivative is negative:
 
 $$
 \begin{aligned}
-&= \rho \cdot \alpha_x \cdot x \cdot G(x,y,z)^{-\rho}
+\frac{\text{positive term}}{\text{negative term}}
+= -A^{\rho} \cdot \alpha_x \cdot x^{\rho} \cdot G(x,y,z)^{-\rho}
+= -\frac{\alpha_x x^{\rho}}{\alpha_x x^{\rho}+\alpha_y y^{\rho}+\alpha_z z^{\rho}}
+\in (-1,0)
 \end{aligned}
 $$
 
@@ -68,17 +65,14 @@ $$
 \begin{aligned}
 \frac{\partial^2 G}{\partial x \partial y} &= 
 \frac{
-\partial G(x,y,z)^{1-\rho}\cdot \left(\alpha_x\rho x^{\rho-1}\right)
+\partial \left(A^{\rho}\cdot G(x,y,z)^{1-\rho}\cdot \left(\alpha_x x^{\rho-1}\right)\right)
 }{\partial y}\\
 &= 
-\left(1-\rho\right) \cdot G(x,y,z)^{-\rho} \cdot
-\left(G(x,y,z)^{1-\rho}\cdot \left(\alpha_y\rho y^{\rho-1}\right)\right) \cdot \left(\alpha_x\rho x^{\rho-1}\right)\\
-&= 
-\left(\left(1-\rho\right) \rho^2\right) \cdot
+\left(1-\rho\right) \cdot A^{2\rho} \cdot
 \left(\alpha_y \alpha_x\right) \cdot
 \left(y x\right)^{\rho-1} \cdot
 G(x,y,z)^{1-2\cdot\rho}\\
-&>0, \text{ with } \rho \in \left(-\infty, 1\right]
+&>0, \text{ with } \rho \in \left(-\infty, 1\right)
 \end{aligned}
 $$
 
@@ -95,9 +89,9 @@ $$
 
 - Given this production function, the elasticity of marginal rate of substitution (MRS) with respect to the input ratio is invariant to the levels of inputs.
 
-### Relative marginal products of inputs
+### Output maximization with a budget
 
-Fifth, we combine the first and the second, as well as the first and the third equations together.
+Assume $A>0$, positive input prices and weights, $W>0$, and $\rho<1$ with $\rho\ne0$. For the Cobb-Douglas case, use the limit as $\rho\to0$. Consider maximizing $G(X,Y,Z)$ subject to $p_xX+p_yY+p_zZ\le W$. The optimum is interior and the budget binds. Equating marginal products per unit of expenditure gives:
 
 $$
 \begin{aligned}
@@ -111,7 +105,7 @@ W &= p_x X + p_y Y + p_z Z \\
 \end{aligned}
 $$
 
-Sixth, we simplify the optimality conditions above to cancel out duplicative terms.
+We simplify the optimality conditions by cancelling common terms.
 
 $$
 \begin{aligned}
@@ -125,7 +119,7 @@ W &= p_x X + p_y Y + p_z Z \\
 \end{aligned}
 $$
 
-Seventh, we write optimal $Y$ and $Z$ choices as functions of $X$.
+We write optimal $Y$ and $Z$ choices as functions of $X$.
 
 $$
 \begin{aligned}
@@ -139,7 +133,7 @@ W &= p_x X + p_y Y + p_z Z \\
 \end{aligned}
 $$
 
-Eighth, we eliminate $Y$ and $Z$ from the quantity constraint, and simplify the resulting equation as a function of $X$.
+We eliminate $Y$ and $Z$ from the budget constraint and simplify the resulting equation as a function of $X$.
 
 $$
 \begin{aligned}
@@ -164,7 +158,7 @@ W &= X\cdot\left(
 \end{aligned}
 $$
 
-Ninth, we have completed deriving the optimal input choice equation that minimizes the cost of production while achieving the target level of production. $X^{\ast}\left(Q, p_x, p_y, p_z\right)$ denotes the cost minimizing optimal $X$ input choice given prices and the output quantity target $Q$.
+Thus, $X^{\ast}\left(W, p_x, p_y, p_z\right)$ denotes the budget-constrained optimal $X$ input choice.
 
 $$
 \begin{aligned}
@@ -180,12 +174,12 @@ X^{\ast}\left(W, p_x, p_y, p_z\right)
 \end{aligned}
 $$
 
-### Utility maximization choices (CRS) with $N$ inputs
+### Output maximization choices with $N$ inputs
 
-Now, we generalize the solutions we derived above to the $N$ inputs CES expenditure minimization problem.
+Now generalize the budget-constrained output maximization problem to $N$ inputs.
 
 Let $\left\{X_i\right\}_{i=1}^N$ be $N$ inputs, and $\left\{p_i\right\}_{i=1}^{N}$ are prices on these $N$
-inputs. Let $Q$ be the output requirement, $A$ be aggregate productivity, $\rho$ be the elasticity of substitution across the inputs, and $\left\{\alpha_i\right\}_{i=1}^N$ are the relative productivity of the three inputs, with $\sum_i^N \alpha_i = 1$.
+inputs. Let $A$ be aggregate productivity, $\rho$ govern the elasticity of substitution, and $\left\{\alpha_i\right\}_{i=1}^N$ be positive relative productivity weights with $\sum_i^N \alpha_i = 1$.
 
 $$
 \begin{aligned}
@@ -202,15 +196,11 @@ X_j^{\ast}\left(W, \left\{p_i\right\}_{i=1}^N\right)
 \end{aligned}
 $$
 
-Given model parameters, prices and quantity requirements, the optimal choice equation above can be easily implemented.
+Given model parameters, prices and the budget, the optimal choice equation above can be implemented directly.
 
 ### Marginal value of additional resources
 
-Each of the input for the production function has a separate input price $p_i$. Given the optimal expenditure minimizing input choices $\left\{X_i^{\ast}\right\}_{i=1}^B\left(Q\right)$, when the output requirement $Q$ increases, how does the overall cost of production increase?
-
-This is a question about the marginal cost, which is constant since the production function has constant returns to scale.
-
-First, we write down the objective of the minimizing problem (production cost), given optimal choices.
+How much additional output can be produced when the budget $W$ increases? Evaluate production at the budget-constrained optimal inputs:
 
 $$
 \begin{aligned}
@@ -221,8 +211,8 @@ V^{\ast}\left(
 \alpha_j \cdot 
 \left(X_j^{\ast}\left(W, \left\{p_i\right\}_{i=1}^N\right)
 \right)^{\rho}
-\right)^{\frac{1}{\rho}}\\
-=& \left(
+\right)^{\frac{1}{\rho}} A\\
+=& A \left(
 \sum_{j=1}^{N}
 \alpha_j \cdot W^{\rho} \cdot
 \left(
@@ -234,7 +224,7 @@ V^{\ast}\left(
       \right)^{\frac{1}{1-\rho}}
 \right)^{-\rho}
 \right)^{\frac{1}{\rho}}\\
-=& W \cdot
+=& A W \cdot
 \left(\sum_{j=1}^{N}
 \alpha_j \cdot
 \left(
@@ -249,12 +239,12 @@ V^{\ast}\left(
 \end{aligned}
 $$
 
-Second, take derivative of the minimal cost function with respect to $Q$. The resulting derivative is not a function of $Q$.
+The derivative with respect to $W$ is constant because production has constant returns to scale:
 
 $$
 \begin{aligned}
 \text{MVofW} = \frac{\partial \text{V}^{\ast}(W)}{\partial W} =&
-\left(\sum_{j=1}^{N}
+A\left(\sum_{j=1}^{N}
 \alpha_j \cdot
 \left(
   \sum_{i=1}^{N}
@@ -268,48 +258,40 @@ $$
 \end{aligned}
 $$
 
-Third, note that the resulting equation is a productivity-scaled "weighted sum" of the cost-minimizing level of $X_j$ required per unit of $Q$, $\frac{X_j^{\ast}\left(Q, \left\{p_i\right\}_{i=1}^N\right)}{Q}$, where the weights are cost for each $j$, $p_j$ and where productivity-scaled means to divide by $A$.
+For a given positive output target $Q$, the corresponding minimum cost is $Q/\text{MVofW}$, and marginal cost is $1/\text{MVofW}$.
 
 ### Marginal value of additional resources if only use one input
 
-Suppose now that only one of the $N$ consumption items will be consumed, all others will be zero, in the case, the utility function becomes, for $\rho \ge 0$:
+Suppose now that only one of the $N$ inputs is used, and the others are zero. Output is then, for $\rho > 0$:
 
 $$
 \begin{aligned}
-  \alpha_i^{\frac{1}{\rho}}\cdot X_i = 
-  \alpha_i^{\frac{1}{\rho}}\cdot \left(\frac{W}{p_i}\right)
+  A\alpha_i^{\frac{1}{\rho}}\cdot X_i = 
+  A\alpha_i^{\frac{1}{\rho}}\cdot \left(\frac{W}{p_i}\right)
 \end{aligned}
 $$
 
-When $\rho >0$, the marginal utility of additional resources is $\frac{\alpha_i^{\frac{1}{\rho}}}{p_i}$. If however, we are dealing with $\rho < 0$, then we might choose some units of each input, otherwise output will be undefined, because can not divide by $0$.
+When $\rho >0$, the marginal value of additional resources under this one-input restriction is $\frac{A\alpha_i^{\frac{1}{\rho}}}{p_i}$. For $\rho<0$, the displayed formula requires positive inputs; its continuous extension gives zero output when an input is zero.
 
-This means that if we observe that a subset of choices are positive, and others are zero, the elasticity of substitution across inputs must be greater than or equal to 1. When the elasticity of substitution across inputs is less than 1, all inputs must be positive for outputs to be defined. In another word, optimal choices can be extensive + intensive when $1 \ge \rho \ge 0$.
+With positive weights and prices, the unrestricted optimum for $\rho<1$ uses every input. Although zero inputs are feasible when $\rho>0$, observing an excluded input requires some additional mechanism, such as a fixed cost, or a different technology or parameter case.
 
 ### Matrix Representation of Solutions
 
-Now we represent the solutions to the problem in matrix form.
+Now consider the dual problem: minimize input expenditure for a given output target $Q>0$. We represent its solutions in matrix form.
 
-First, note that we need to divide each price by every other price. Which means we are taking the kronecker product ([outer product](https://en.wikipedia.org/wiki/Outer_product)) of two vectors.
+First, we divide each price by every other price using an [outer product](https://en.wikipedia.org/wiki/Outer_product) of two vectors.
 
 $$
 \begin{aligned}
-\begin{bmatrix}
-p_1\\
-p_2
-\end{bmatrix}
-\otimes
-\begin{bmatrix}
-\frac{1}{p_1}\\
-\frac{1}{p_2}
-\end{bmatrix} & =
 \begin{bmatrix}
 p_1\\
 p_2
 \end{bmatrix}
 \cdot
 \begin{bmatrix}
-\frac{1}{p_1} &\frac{1}{p_2}
-\end{bmatrix} =
+\frac{1}{p_1}\\
+\frac{1}{p_2}
+\end{bmatrix}^{T} & =
 \begin{bmatrix}
 \frac{p_1}{p_1} & \frac{p_1}{p_2} \\
 \frac{p_2}{p_1} & \frac{p_2}{p_2} \\
@@ -317,7 +299,7 @@ p_2
 \end{aligned}
 $$
 
-Second, combining all operations, the matrix representation of the optimal choice formula is as shown below. Note that $\circ$ denotes element-wise operations ([Hadamard product](https://en.wikipedia.org/wiki/Hadamard_product_(matrices))), $^{\circ(-1)}$ denotes element-wise inverse operations ([Hadamard Inverse](https://doi.org/10.1016/S0024-3795(98)10162-3)), and $\cdot$ denotes matrix multiplication. Note that $Q$ and $A$ are scalar values as prior, but $P$ and $\alpha$ are $N$ by $1$ vectors.
+Second, combining all operations, the matrix representation of the optimal choice formula is as shown below. Note that $\circ$ denotes element-wise operations ([Hadamard product](https://en.wikipedia.org/wiki/Hadamard_product_(matrices))), $^{\circ(-1)}$ denotes element-wise inverse operations, and $\cdot$ denotes matrix multiplication. Powers of matrices and vectors below are also element-wise. $Q$ and $A$ are scalars, while $P$ and $\alpha$ are $N$ by $1$ vectors.
 
 $$
 \begin{aligned}
@@ -359,11 +341,11 @@ $$
 \text{MCofQ} =
 \underbrace{
 \frac{1}{A}
-\left(
 \overbrace{
 P^{T}
 }^{1 \text{ by } N}
-\cdot  
+\cdot
+\left(
   \left(
   \underbrace{
     \overbrace{
@@ -387,7 +369,7 @@ P^{T}
   \overbrace{
   \alpha
   }^{N \text{ by } 1}
-\right)^{\frac{-1}{\rho}}}_{1 \text{ by } 1}
+\right)^{\circ\left(\frac{-1}{\rho}\right)}}_{1 \text{ by } 1}
 \end{aligned}
 $$
 

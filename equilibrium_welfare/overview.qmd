@@ -1,13 +1,7 @@
-# Equilibrium and Welfare
+# Bartering
 
-Mutually beneficial trade, the Edgeworth box, Walrasian equilibrium, and the first welfare theorem.
+Mutually beneficial trade, Pareto efficiency, the Edgeworth box, and bartering equilibria.
 
 {{< include eqw1_wtp_mrs_bartering_contract_curve.qmd >}}
 
 {{< include eqw2_edgeworth_cube.qmd >}}
-
-{{< include eqw3_walrasian_equilibrium_endowment.qmd >}}
-
-{{< include eqw4_walrasian_equilibrium_production.qmd >}}
-
-{{< include eqw5_first_welfare_theorem.qmd >}}

@@ -7,25 +7,25 @@ There are $T$ periods. At the start of each period, we know:
 - $a_t$: amount of savings/borrowing at the start of a period.
 - $\Lambda_t$: entrepreneurial-productivity type.
 
-Suppose the individual has already chosen to be an entrepreneur, the individual makes these choices:
+Suppose the individual has chosen to be an entrepreneur. The individual makes these choices:
 
-- $k_t$: capital rented, static choice, a choice when operating a firm
-- $l_t$: labor units hired, static choice, a choice when operating a firm
+- $k_t$: the amount of capital rented, a static choice made when operating a firm
+- $l_t$: the number of labor units hired, a static choice made when operating a firm
 - $a_{t+1}$: future savings.
 
 The production function is $f(\Lambda, k_t, l_t)$, and suppose that:
 
-- $\frac{df}{d\Lambda} > 0$: higher talent, higher output.
+- $\frac{\partial f}{\partial \Lambda} > 0$: higher entrepreneurial productivity increases output.
 
-### The one period problem and entrepreneurial selection
+### The one-period problem and entrepreneurial selection
 
-Rather than worrying about dynamics, we focus on the static intra-period firm's maximization problem. Since this is a static problem, we do not need time subscripts. The profit maximization problem is:
+Rather than model the dynamics, we focus on the firm's static, intra-period maximization problem. We take the choice to become an entrepreneur as given, so this section does not derive an entrepreneur-versus-worker selection rule. Since this is a static problem, we do not need time subscripts; the intertemporal choice of $a_{t+1}$ is set aside. The profit-maximization problem is:
 
 $$
 \begin{gathered}
   \max_{
     \begin{array}{c}
-      k \le \overline{k}\left(\Lambda, a\right) \\
+      0 \le k \le \overline{k}\left(\Lambda, a\right) \\
       l \in \mathbb{R}_+
     \end{array}
   }
@@ -36,48 +36,48 @@ $$
 \end{gathered}
 $$
 
-We have in the problem above, normalized output price to one and also assumed that the depreciation of capital is zero. 
+In the problem above, we have normalized the output price to one and assumed that capital does not depreciate.
 
-The problem above contains a new element, the endogenous borrowing constraint $k \le \overline{k}(\Lambda, a)$, which is determined by the individual's entrepreneurial type $\Lambda$ and the individual's savings $a$. The individual can only borrow up to $\overline{k}(\Lambda, a)$ from the bank. 
+The problem above contains a new element, the endogenous borrowing constraint $k \le \overline{k}(\Lambda, a)$, which is determined by the individual's entrepreneurial type $\Lambda$ and savings $a$, taking prices and contract terms as given. The individual can only borrow up to $\overline{k}(\Lambda, a)$ from the bank.
 
-The presence of this constraint is very important. Without the constraint, we have a full separation between the **entrepreneur** and the **financier**. Someone with high $\Lambda$ would always be able to get the optimal amount of capital $k$ given prices, regardless of the $a$, savings/wealth level of the individual. And those with lots of $a$ can earn high returns through saving their money at the bank and the bank lending out to high ability entrepreneurs.
+The presence of this constraint is very important. In a frictionless financial-market benchmark, the **entrepreneur** and the **financier** are separated. Someone with high $\Lambda$ can obtain the profit-maximizing amount of capital $k$ at given prices, regardless of their savings or wealth $a$. Those with savings can earn returns by depositing their money at the bank, which lends to high-productivity entrepreneurs.
 
-In reality, however, we know that banks do not lend to everyone, and many with talents might be constrained in their ability to operate due to their lack of $a$/wealth. So the **entrepreneur** often has to be also already rich in $a$ for the bank to lend to them. Why does this reality exist? What economic incentive structure, information problems/frictions exist that lead to this reality?
+In reality, however, banks do not lend to everyone, and talented individuals may be constrained by a lack of savings or wealth. An **entrepreneur** may also need to have savings for a bank to lend to them. What economic incentives or information frictions can explain this?
 
 ### L-only profit maximization, conditional on $k$
 
 Before we proceed to incentive compatibility, let's first solve the profit maximization problem conditional on $k$. The individual chooses labor $l$ to maximize profits given $k$. The profit maximization problem conditional on $k$ is:
 
 $$
-\begin{align}
+\begin{aligned}
   \pi^{\ast}(\Lambda, k) = 
-  \max_{l} 
+  \max_{l \in \mathbb{R}_+}
   f(\Lambda, k, l) - l \cdot w - k \cdot r
-\end{align}
+\end{aligned}
 $$
 
 Suppose we have a Cobb-Douglas production function, and assume that the function has decreasing returns to scale, so that $\alpha + \beta < 1$ and $\alpha, \beta \in (0,1)$:
 
 $$
-\begin{align}
+\begin{aligned}
   f(\Lambda, k, l) = \Lambda \cdot k^{\alpha} \cdot l^{\beta}
-\end{align}
+\end{aligned}
 $$
 
 The optimal choice for $l(k)$ is:
 
 $$
-\begin{align}
+\begin{aligned}
   l^{\ast}(k) = \left(
     \frac{\beta \cdot \Lambda}{w} 
   \right)^{\frac{1}{1-\beta}} \cdot k^{\frac{\alpha}{1-\beta}}
-\end{align}
+\end{aligned}
 $$
 
 Plugging $l(k)$ back into the profit function and simplifying, we have:
 
 $$
-\begin{align}
+\begin{aligned}
   \pi^{\ast}(\Lambda, k) 
   &= \underbrace{
     \Lambda^{\frac{1}{1-\beta}} \cdot \left(\frac{\beta}{w}\right)^{\frac{\beta}{1-\beta}}
@@ -88,147 +88,81 @@ $$
   \cdot k^{\frac{\alpha}{1-\beta}}
   - k \cdot r\\
   &= \Gamma(\Lambda, w) \cdot k^{\frac{\alpha}{1-\beta}} - k \cdot r
-\end{align}
+\end{aligned}
 $$
 
 ### Limited commitment and incentive compatibility constraint
 
-Now suppose that the bank is concerned about someone running away what what was borrowed. What happens with the $k$ borrowing process is:
+Now suppose that the bank is concerned that a borrower might run away with the borrowed capital. The borrowing process works as follows:
 
 1. You borrow $k$ (e.g., a tractor).
-2. You use the $k$ for the period to produce and there are wears and tears, so at the end of the period, the $k$ is worth $(1-\delta) k$, but for simplicity, we assume $\delta=0$.
+2. You use $k$ for production during the period. Because of wear and tear, at the end of the period $k$ is worth $(1-\delta)k$; for simplicity, we assume $\delta=0$.
 3. You have to return $k$ along with $k\cdot r$ interest to the bank.
-4. Given depreciation, your total costs of borrowing $k$ is $k \cdot (r + \delta)$, again, we assume $\delta=0$ for simplicity.
+4. With depreciation, the user cost of borrowing $k$ is $k(r+\delta)$, which is subtracted from revenue to calculate profit. Here, with $\delta=0$, the borrower returns the undepreciated $k$ units of capital and pays $rk$ in interest.
 
-Suppose you borrowed in Houston, and you also live in Alaska. So you could run away to Alaska and not return the tractor. The bank would not be able to repossess the tractor. So the bank would only lend you if it is sure that you would not run away. 
+Suppose you borrow in Houston but live in Alaska. You could run away without returning the tractor, and the bank might be unable to repossess it. The bank would therefore lend only if it believed that you would repay.
 
-So there is now an incentive compatibility constraint that the individual has to satisfy, the value of reneging and running away must be the same or less than the value of staying and repaying. The bank's only decision is how much to lend $k$, so the bank, searches for an individual-specific threshold $\overline{k}(a, \Lambda)$ such that the individual with $(a, \Lambda)$ would not run away if $k \le \overline{k}(a, \Lambda)$ and would run away if $k > \overline{k}(a, \Lambda)$.
+Thus, the individual must satisfy an incentive-compatibility constraint: the value of reneging and running away must be no greater than the value of staying and repaying. When lending $k$, the bank considers whether the individual will run away. It seeks an individual-specific threshold $\overline{k}(a, \Lambda)$ such that an individual with $(a, \Lambda)$ weakly prefers staying if $k \le \overline{k}(a, \Lambda)$ and strictly prefers running away if $k > \overline{k}(a, \Lambda)$.
 
-Given $k$, if stay and repay:
+For this exercise, assume $a \ge 0$ is savings held at the bank, $r \ge 0$, $\theta \in [0,1]$, and $r+\theta>0$. The run-away payoff below is stylized: the borrower can appropriate a fraction $\theta$ of operating surplus before interest and of the undepreciated capital, but forfeits the savings held at the bank.
 
-- Earns the profits from optimizing over labor choices conditional on $k$, the $\pi^{\ast}\left(\Lambda, \epsilon, k\right)$ we found, this includes paying $k \cdot (r + \delta)$ to the bank.
-- Keeps $a \cdot (r+1)$ stored at the bank.
+Given $k$, if the individual stays and repays:
 
-Given $k$, if run away:
+- Earns the profit from optimizing over labor choices conditional on $k$, $\pi^{\ast}(\Lambda, k)$, which includes paying interest $rk$ to the bank. In this example, $\delta=0$.
+- Keeps savings of $a(1+r)$ at the bank.
 
-- Earns $\theta$ fraction of the profits from optimizing over labor choices conditional on $k$, the $\pi^{\ast}\left(\Lambda, \epsilon, k\right)$ we found.
-- Lose the $a \cdot (r+1)$ stored at the bank.
-- Keep $\theta$ fraction of non-depreciated $k$ borrowed from the bank.
+Given $k$, if the individual runs away:
 
-$\theta$ captures the extent to which you can successfully run away. 
+- Appropriates a fraction $\theta$ of operating surplus before interest, $\pi^{\ast}(\Lambda, k)+rk$, and of the undepreciated capital $k$. The total is $\theta\left[\pi^{\ast}(\Lambda, k)+k(1+r)\right]$.
+- Forfeits the savings held at the bank, $a(1+r)$.
+
+$\theta$ is the fraction of the relevant operating surplus and capital value that the borrower can appropriate by running away.
 
 Given these, the incentive compatibility constraint is:
 
 $$
-\begin{align}
-  \pi^{\ast}(\Lambda, k)  + a \cdot (r+1)
+\begin{aligned}
+  \pi^{\ast}(\Lambda, k)  + a \cdot (1+r)
   \ge 
   \theta \cdot \left(
-    \pi^{\ast}(\Lambda, k) + k
+    \pi^{\ast}(\Lambda, k) +
+    k \cdot (1 + r)
   \right)
-\end{align}
+\end{aligned}
 $$
 
-When someone comes to the bank, the bank knows the individual's $a$ savings level, suppose the bank also knows $\Lambda$ entrepreneurial type, then the bank can solve for the maximum $k$ that satisfies the incentive compatibility constraint above, which would be the maximum amount the bank is willing to lend, $\overline{k}(a, \Lambda)$.
-
-*Section corrections thanks to*:
-
-- Chad Stevenson, 2025-12-03 13:53:07
+When someone comes to the bank, suppose the bank knows the individual's savings $a$ and entrepreneurial type $\Lambda$. It can then solve for the maximum $k$ that satisfies the incentive-compatibility constraint. This is the maximum amount the bank can lend while preserving incentive compatibility, holding any other lending conditions fixed; denote it by $\overline{k}(a, \Lambda)$.
 
 ### Solving for the endogenous borrowing constraint
 
-Plug in the profit function and rearranging, the incentive compatibility constraint can be rewritten as:
+Substituting the profit function into the incentive-compatibility constraint and rearranging gives:
 
 $$
-\begin{align}
-  (1 - \theta) \cdot \Gamma(\Lambda, w) \cdot k^{\frac{\alpha}{1-\beta}} + a \cdot (r+1)
-  \ge 
-  k \cdot [r (1 - \theta) + \theta]
-\end{align}
+\begin{aligned}
+  \Gamma(\Lambda,w) k^{\frac{\alpha}{1-\beta}} - rk + a(1+r)
+  &\ge
+  \theta \left(
+    \Gamma(\Lambda,w) k^{\frac{\alpha}{1-\beta}} - rk + k(1+r)
+  \right)\\
+  (1 - \theta) \cdot \Gamma(\Lambda, w) \cdot k^{\frac{\alpha}{1-\beta}} + a \cdot (1+r)
+  &\ge
+  k \left[(1-\theta)r+\theta(1+r)\right]\\
+  &=
+  k(r+\theta)
+\end{aligned}
 $$
 
-Intersection from a straight line and a concave curve:
+This constraint compares a straight line with a concave curve:
 
 - Consider $k$ as the variable along the x-axis
-- The right hand side is linear in $k$, which means that the equation on the right hand side is a straight line through the origin with a positive slope. This is plotted in blue in the figure below.
-- On the left hand side, we start at $a \cdot (r+1)$ when $k=0$, and then the left hand side increases in $k$ at a decreasing rate, since $\frac{\alpha}{1-\beta} < 1$, we have a concave function. This is plotted in red in the figure below.
-- There exists a unique intersection point between the two curves, which we denote as $\overline{k}^{\ast}(a, \Lambda)$. The individual would not run away if $k \le \overline{k}^{\ast}(a, \Lambda)$ and would run away if $k > \overline{k}^{\ast}(a, \Lambda)$.
+- The right-hand side is linear in $k$, so it is a straight line through the origin with positive slope $r+\theta$. This is plotted in blue in the figure below.
+- For $\theta<1$, the left-hand side starts at $a(1+r)$ when $k=0$ and increases at a decreasing rate. Since $\frac{\alpha}{1-\beta}<1$, it is concave and is plotted in red. When $\theta=1$, it is constant.
+- If $a>0$, there is a unique positive intersection, denoted $\overline{k}^{\ast}(a,\Lambda)$. Staying is weakly preferred for $k\le\overline{k}^{\ast}(a,\Lambda)$, with indifference at the boundary; running away is strictly preferred for $k>\overline{k}^{\ast}(a,\Lambda)$. If $a=0$ and $\theta<1$, the curves also meet at the origin; the positive intersection is the upper borrowing limit. If $a=0$ and $\theta=1$, the constraint permits only $k=0$.
 
-We choose a number of numerical values for parameters below and visualize the two curves and their intersection. The individual here is able to finance much more than what they are able to just with their own individual savings, but they are not able to borrow up to any amount they want.
+The plot below illustrates the incentive-compatible borrowing limit, not the firm's optimal capital choice. The firm may choose less capital than this limit.
 
 ![intersection plot](_img/entrepreneurial_choice_limited_commitment.png)
 
-```python
-# AI prompt for visualization:
-# Create visualization:
-# Let theta = 0.8
-# Let r= 0.05 and w = 1
-# Let \alpha = 0.3 and \beta = 0.4
-# Let \Lambda = 1
-# the x-axis shows levels k
-# we draw two lines.
-# the first line is blue, it plots the equation on the right-hand side above, draw the line starting at the origin and using the slope r*(1-theta) + theta
-# the second line is red, it plots the equation on the left-hand side above, draw the curve starting at a*(r+1) when k=0 and then increasing in k with decreasing slope. 
-# Label the two lines and add a legend.
-# Find the intersection point and label it as \overline{k}^*
-
-import numpy as np
-import matplotlib.pyplot as plt
-
-# Parameters
-theta = 0.5
-r = 0.05
-w = 0.10
-alpha = 0.3
-beta = 0.4
-Lambda = 1
-a = 0.25  # set a=0 for illustration, can change as needed
-
-# Gamma(Lambda, w)
-Gamma = (Lambda**(1/(1-beta))) * (beta/w)**(beta/(1-beta)) * (1-beta)
-
-# Exponents
-k_exp = alpha/(1-beta)
-
-# k grid
-k = np.linspace(0, 5, 500)
-
-# Left-hand side (red curve)
-lhs = (1-theta)*Gamma*k**k_exp + a*(r+1)
-
-# Right-hand side (blue line)
-rhs_slope = r*(1-theta) + theta
-rhs = rhs_slope * k
-
-# Find intersection
-from scipy.optimize import fsolve
-
-def diff(k_val):
-  return (1-theta)*Gamma*k_val**k_exp + a*(r+1) - rhs_slope*k_val
-
-k_star = fsolve(diff, x0=1)[0]
-lhs_star = (1-theta)*Gamma*k_star**k_exp + a*(r+1)
-
-plt.figure(figsize=(8,5))
-plt.plot(k, rhs, label='Right-hand side: $k \\cdot [r(1-\\theta)+\\theta]$', color='blue')
-plt.plot(k, lhs, label='Left-hand side: $(1-\\theta)\\Gamma(\\Lambda, w)k^{\\frac{\\alpha}{1-\\beta}} + a(r+1)$', color='red')
-plt.scatter([k_star], [lhs_star], color='black', zorder=5)
-plt.annotate(r'$\overline{k}^*$', xy=(k_star, lhs_star), xytext=(k_star+0.2, lhs_star),
-       arrowprops=dict(arrowstyle='->', color='black'), fontsize=12)
-
-plt.xlabel('$k$')
-plt.ylabel('Value')
-plt.title('Borrowing Constraint: Intersection of LHS and RHS')
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
-plt.show()
-```
-
 ### Buera, Kaboski, and Shin (2011)
 
-See Buera, Francisco J., Joseph P. Kaboski, and Yongseok Shin. 2011. "Finance and Development: A Tale of Two Sectors." American Economic Review 101 (5): 1964-2002. 
-
-> We develop a quantitative framework to explain the relationship between aggregate/sector-level total factor productivity (TFP) and financial development across countries. Financial frictions distort the allocation of capital and entrepreneurial talent across production units, adversely affecting measured productivity. In our model, sectors with larger scales of operation (e.g., manufacturing) have more financing needs, and are hence disproportionately vulnerable to financial frictions. Our quantitative analysis shows that financial frictions account for a substantial part of the observed cross-country differences in output per worker, aggregate TFP, sector-level relative productivity, and capital-to-output ratios. (JEL E23, E44, O41, O47)
-
-https://www.aeaweb.org/articles?id=10.1257/aer.101.5.1964.
+@buera2011 study how financial frictions distort the allocation of capital and entrepreneurial talent across sectors, with consequences for productivity and development.

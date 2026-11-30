@@ -1,13 +1,5 @@
 ## Walrasian equilibrium with production
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### Goods and individuals
 
 Suppose we have eight goods, let's index these with $k$ from 1 through $N$, where $N=8$. A bundle of goods is $\mathbf{x} = \left(x_1, x_2, \ldots, x_N\right)$. These goods can be physical goods, and can also be time, which is an input for production (work time) and also input for utility (leisure time).
@@ -79,7 +71,7 @@ $$
 \end{aligned}
 $$
 
-Where $y_1$ is labor input (negative) and $y_2$ is output (positive), and $A^i>0$ and $0<\alpha^i<1$ are firm-specific parameters of the production function. $Y^i$ is the set of all feasible production plans for firm $i$, it is the production possibility set for firm $i$.
+Here $y_1$ is net labor input (nonpositive), and $y_2$ is net output. The inequality also permits disposal, so $y_2$ can be negative. The parameters $A^i>0$ and $0<\alpha^i<1$ are firm-specific. $Y^i$ is the set of feasible production plans for firm $i$.
 
 We can furthermore, define the aggregate production possibility of the whole economy, which is the sum of individual firms' production possibility sets:
 
@@ -106,7 +98,7 @@ Given our new production plan notations, the firm's profit maximization problem,
 $$
 \begin{aligned}
 \begin{gathered}
-\max_{y_1 < 0} \quad 
+\max_{y_1 \le 0} \quad 
 p_2 \cdot y_2 - p_1 \cdot \left(- y_1\right) \\
 \text{where} \quad
 y_2 = A_i \left(- y_1\right)^{\alpha_i}
@@ -144,19 +136,19 @@ $x^j_k\left(\mathbf{p}\right)$ is individual $j$'s demand for good $k$ given pri
 
 We now build on our labor input and output example. In an economy with only two goods, time (good 1) and consumption (good 2), we have two excess demands equations. The inputs to the utility function are leisure time (good 1) and consumption good (good 2), and the input to the production function are labor time (good 1) and the output is consumption good (good 2).
 
-Suppose the endowment of the consumption good is zero, $e^1_2 = 0$, and the endowment of labor time is 24 hours, $e^1_1 = 24$. Given prices $\mathbf{p}$, if the firm demands 9 hours of labor time, $y^1_1(\mathbf{p}) = -9$, and the individual demands 16 hours of leisure time, then we have excess demand for the time good:
+Suppose the endowment of the consumption good is zero, $e^1_2 = 0$, and the endowment of labor time is 24 hours, $e^1_1 = 24$. For an accounting illustration, consider proposed quantities that need not be optimal at a common price vector: the firm uses 9 hours of labor, $y^1_1=-9$, and the individual consumes 16 hours of leisure. The resulting excess demand for time is:
 
 $$
 \begin{aligned}
-  Z_1(\mathbf{p}) &= 16 - 24 - (-9) = +1
+  Z_1 &= 16 - 24 - (-9) = +1
 \end{aligned}
 $$
 
-Suppose $A^1 = 1$ and $\alpha^1 = 0.5$, then the firm's output is $y^1_2 = 1 \cdot (9)^{0.5} = 3$. At $\mathbf{p}$, if the individual demands 2 units of consumption good, then we have excess supply of the consumption good:
+Suppose $A^1 = 1$ and $\alpha^1 = 0.5$, so the firm's output is $y^1_2 = 1 \cdot (9)^{0.5} = 3$. If the individual consumes 2 units of the consumption good, the proposed quantities give excess supply of that good:
 
 $$
 \begin{aligned}
-  Z_2(\mathbf{p}) &= 2 - 0 - 3 = -1
+  Z_2 &= 2 - 0 - 3 = -1
 \end{aligned}
 $$
 
@@ -167,17 +159,17 @@ Given (a) the vectors of endowment $\left\{e^j\right\}_{j \in \mathcal{J}}$, (b)
 1. Firm optimality. For each firm $i \in \mathcal{I}$, the production plan $\mathbf{y}^{i*}$ maximizes their profit given the prices: 
 
 $$
-\begin{align}
+\begin{aligned}
 \begin{gathered}
 \mathbf{y}^{i*} = \arg\max_{\mathbf{y} \in Y^i} \thinspace \mathbf{p}^* \cdot \mathbf{y}.
 \end{gathered}
-\end{align}
+\end{aligned}
 $$
  
 2. Individual/household optimality. For each individual $j \in \mathcal{J}$, the allocation $\mathbf{x}^{j*}$ maximizes their utility given their budget constraint, which is a function of the profit $\left\{ \pi^{i} \left(\mathbf{p}^{\ast}\right) \right\}_{i=1}^I$:
 
 $$
-\begin{align}
+\begin{aligned}
 \begin{gathered}
 \mathbf{x}^{j*} = 
 \argmax_{\mathbf{x}} \thinspace u^j\left(\mathbf{x}\right)\\ 
@@ -186,7 +178,7 @@ $$
 \left\{ \pi^{i} \left(\mathbf{p}^{\ast}\right) \right\}_{i=1}^I
 \right)
 \end{gathered}
-\end{align}
+\end{aligned}
 $$
 
 3. Market clearing. For each good $k = 1, 2, \ldots, N$, excess demand is zero:

@@ -1,20 +1,12 @@
 ## Tax and labor supply and demand
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### Tax on workers and labor supply and demand curves
 
-GIven labor supply: 
+Given labor supply, and suppose we are dealing with the problem where we constrain labor supply choices to be non-negative: 
 $$
 \begin{aligned}
   n_1^{s, \ast}(w_1, \tau) &= 
-  \frac{
+  \max\left\{0,\frac{
     T 
   }{
     \psi + 1
@@ -24,7 +16,7 @@ $$
      \psi \cdot e
   }{
     \psi + 1
-  }
+  }\right\}
 \end{aligned}
 $$
 
@@ -40,11 +32,11 @@ $$
 \end{aligned}
 $$
 
-What happens if we impose a tax that workers pay, for per hour worked, rather than $w_1$, they get $w_1\cdot(1-\tau)$, with $\tau>0$. Note that the labor demand curve does not change, but the labor supply curve would shift outward. We assume the tax revenue does not come back to the household or firms in this setting.
+What happens if we impose a tax that workers pay, so that for each hour worked they receive $w_1(1-\tau)$ instead of $w_1$, with $0<\tau<1$? Labor demand does not change, while labor supply is weakly lower at each gross wage. We assume the tax revenue does not come back to the household or firms in this setting.
 
 ### The effect of worker tax on equilibrium
 
-Even though the labor demand curve does not change, the equilibrium labor quantity supplied and demanded will shift. Since labor demand is invariant and the labor supply is strictly decreasing in $\tau$, $\frac{d n_1^{s,\ast}(w_1, \tau)}{d \tau} < 0$, the equilibrium wage $w_1^{\ast}\left(\tau\right)$ increases and labor quantity $n_1^{ \ast}\left(\tau\right)$ decreases.
+Even though labor demand does not change, equilibrium can shift. If $e>0$ and the equilibrium is interior, with differentiable downward-sloping demand and upward-sloping supply, the gross wage rises and the quantity falls:
 
 $$
 \begin{aligned}
@@ -57,7 +49,7 @@ Given these, the firms are worse off because they face higher $w_1$ wage cost, a
 
 ### The effect of worker tax on welfare
 
-Visualizing the results in labor demand and supply graphs where we have $w_1$ along the x-axis and $n_1$ along the y-axis, we can compute three areas: 
+Visualizing the results with $w_1$ on the horizontal axis and $n_1$ on the vertical axis, we can compute three illustrative surplus areas. Because this labor-supply model has income effects, the integral of Marshallian labor supply is not generally an exact money-metric welfare measure; exact welfare comparisons require compensating or equivalent variation. We count tax revenue as a separate social resource even though it is not returned to these households or firms.
 
 - The welfare for the firm/demand-side in dollar units, $\omega_{\text{firm}}$, is the area between the downward sloping labor demand curve, the vertical equilibrium price line, and the x-axis, which is:
 
@@ -77,13 +69,13 @@ $$
 \end{aligned}
 $$
 
-- Household/supply welfare: The welfare for the firm/demand-side in dollar units, $\omega_{\text{firm}}$, is the area between the the vertical post-tax equilibrium price line, the upward sloping labor supply line, and the x-axis. Since labor supply is positive past the reservation wage, $w_1^{\text{reservation}}\left(\tau\right)$, we are integrating between the reservation wage (Which is a function of $\tau$) and the equilibrium wage after tax:
+- Household/supply welfare: The welfare for the household/supply-side in dollar units, $\omega_{\text{household-labor-supply}}$, is the area between the vertical post-tax equilibrium price line, the upward sloping labor supply line, and the x-axis. Labor supply is positive past the reservation wage. On this axis the wage is the wage the worker receives, so the reservation wage is $\psi\cdot e/T$ and does not depend on $\tau$. The supply of that wage is the no-tax supply curve:
 
 $$
 \begin{aligned}
 \omega_{\text{household-labor-supply}}\left(\tau\right) = 
-\int_{w_1=w_1^{\text{reservation}}\left(\tau\right)}^{\left(1-\tau\right)\cdot w_1^{\ast}\left(\tau\right)}
-n_1^{s,\ast}\left(w_1, \tau\right)
+\int_{w_1=\frac{\psi\cdot e}{T}}^{\left(1-\tau\right)\cdot w_1^{\ast}\left(\tau\right)}
+n_1^{s,\ast}\left(w_1, \tau=0\right)
 dw_1
 \end{aligned}
 $$
@@ -97,6 +89,10 @@ $$
 \omega_{\text{household-labor-supply}}\left(\tau\right)
 $$
 
-As $\tau$ increases, $\omega_{\text{overall}}\left(\tau\right)$ decreases. We call define the term deadweight loss as: $DWL(\tau>0) = \omega_{\text{overall}}\left(\tau\right) - \omega_{\text{overall}}\left(\tau=0\right)$.
+The decrease in this sum is the diagram's surplus-area measure of deadweight loss: $DWL(\tau>0) = \omega_{\text{overall}}\left(\tau=0\right) - \omega_{\text{overall}}\left(\tau\right)$. With income effects, it need not equal an exact money-metric welfare loss.
 
 Previously, you might have drawn these with the price along the y-axis, but we can express things equivalently with price along the x-axis. Additionally, in intermediate economics, you might have always assumed firm is supplying and household are demanding. But firms and households play concurrently roles of suppliers and demanders, just in different markets.
+
+The figure uses $T=1$, $\psi=1$, $e=0.25$, $p=A=w_2=1$, $\alpha_1=0.35$, and $\alpha_2=0.25$, and compares $\tau=0$ with $\tau=0.25$. Household surplus is the area under the no-tax supply curve from the reservation wage $w^{\mathrm{res}}=\psi e/T$ to the net wage. Tax revenue is the rectangle of height $n^{\ast}(\tau)$ between the net wage and the gross wage. Firm surplus is the area under labor demand from the gross wage to the right. The printed firm value is that integral out to infinity; the shaded firm area is the part of the integral inside the wage window on the axes. Deadweight loss is the curved triangle above $n^{\ast}(\tau)$ between the net and gross wages, with the upper edge along no-tax supply up to $w^{\ast}(0)$ and along demand after that. Overall welfare falls from $0.161$ to $0.158$, so $DWL(0.25)=0.003$.
+
+![Labor tax welfare areas](_img/labor_tax_welfare.png)

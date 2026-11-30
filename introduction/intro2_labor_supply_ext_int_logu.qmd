@@ -1,13 +1,5 @@
 ## Static labor supply examples
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### Tradeoff between consumption and leisure
 
 Individuals and firms make decisions. Through economic models, we want to capture the core tradeoffs for the decision of interest that we are studying. What do we gain by choosing something this way or another way, and what do we lose? What are the individual and market characteristics that impact our choices?
@@ -24,7 +16,7 @@ $$
 \end{aligned}
 $$
 
-The first order condition is:
+Differentiating with respect to $n$, we have:
 
 $$
 \begin{aligned}
@@ -34,7 +26,7 @@ $$
 \end{aligned}
 $$
 
-At optimal choices:
+At an interior optimum, the first-order condition is:
 
 $$
 \begin{aligned}
@@ -45,7 +37,7 @@ $$
 
 $\frac{\partial u}{\partial c}$ is the marginal utility of consumption, $\frac{\partial u}{\partial l}$ is the marginal utility of leisure. $\frac{dh}{dn}$ is the marginal increase in consumption from working one more hour, $\frac{dg}{dn}$ is the marginal decrease in leisure from working one more hour.
 
-The optimality condition here describes the tradeoff between consumption and leisure. On the one hand, working one more hour increases consumption by $\frac{dh}{dn}$, which increases utility by $\frac{\partial u}{\partial c} \cdot \frac{dh}{dn}$. On the other hand, working one more hour decreases leisure by $\frac{dg}{dn}$, which decreases utility by $\frac{\partial u}{\partial l} \cdot -\frac{dg}{dn}$. At the optimum, the marginal increase in utility from working one more hour is equal to the marginal decrease in utility from working one more hour.
+The optimality condition here describes the tradeoff between consumption and leisure. On the one hand, working one more hour increases consumption by $\frac{dh}{dn}$, which increases utility by $\frac{\partial u}{\partial c} \cdot \frac{dh}{dn}$. On the other hand, working one more hour decreases leisure by $-\frac{dg}{dn}$, which decreases utility by $\frac{\partial u}{\partial l} \cdot -\frac{dg}{dn}$. At an interior optimum, these marginal gains and losses are equal. A boundary optimum instead satisfies the appropriate one-sided condition; for $g(n)=T-n$, feasibility also requires $n\le T$.
 
 ### Tradeoff between consumption and leisure, discrete
 
@@ -83,7 +75,7 @@ $$
 
 ### Log utility and linear budget
 
-Given log utility, we have:
+Given log utility, assume $w>0$, $T>0$, and $\psi>0$, and write:
 
 $$
 \begin{aligned}
@@ -167,7 +159,7 @@ $$
 
 Note that:
 
-- $n^{\ast}(w)$ is increasing in $w$.
+- $n^{\ast}(w)$ is increasing in $w$ when $e>0$ and constant when $e=0$.
 - $\lim_{w \rightarrow \infty} n^{\ast}(w) = \frac{T}{\psi+1}$, which is the maximum hours the individual would work. 
 - As long as $e>0$, $\lim_{w \rightarrow 0} n^{\ast}(w) = -\infty$, the individual would hire an ever larger number of worker-hours as wage decreases. 
 - The labor supply curve is at the same time a supply and demand curve, depending on $w$, and it is non-linear,
@@ -203,7 +195,7 @@ We are deriving here the threshold value of wages where the individual switches 
 
 ### Discrete optimal labor supply decision
 
-Now suppose $n \in \left\{0, \frac{T}{2} \right\}$.
+Now suppose $n \in \left\{0, \frac{T}{2} \right\}$ and $e>0$, so utility is finite at both alternatives.
 
 We now solve the discrete problem:
 

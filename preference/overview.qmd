@@ -1,9 +1,7 @@
 # Preferences
 
-Binary preference relations, willingness to pay, and the step from preferences to utility.
+Binary preference relations and the step from preferences to utility.
 
 {{< include pref1_binary_preference_relations.qmd >}}
-
-{{< include pref2_willingness2pay_elasticity_utility.qmd >}}
 
 {{< include pref3_preference_to_utility.qmd >}}

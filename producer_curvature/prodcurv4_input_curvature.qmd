@@ -1,16 +1,8 @@
 ## Quasiconcavity, concavity, and homogeneity
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### Quasiconcavity as an implication of concavity
 
-A production functions is strictly concave, if for all $\widehat{x} \in \mathcal{R}_+^N$ and $\overline{x} \in \mathcal{R}_+^N$, and $\alpha \in [0,1]$:
+A production function is strictly concave if, for all distinct $\widehat{x},\overline{x}\in\mathbb R_+^N$ and $\alpha\in(0,1)$:
 
 $$
 f\left( 
@@ -23,20 +15,20 @@ $$
 
 Strict concavity implies strict quasi-concavity. First, if $f(\widehat{x}) \ge f(\overline{x})$, then $f(\overline{x}) =\min(f(\widehat{x}), f(\overline{x}))$. 
 
-Second, given $\alpha \in [0,1]$ and $f(\widehat{x}) \ge f(\overline{x})$, we have:
+Second, given $\alpha \in (0,1)$ and $f(\widehat{x}) \ge f(\overline{x})$, we have:
 
 $$
-\begin{align}
+\begin{aligned}
 \alpha \cdot f(\widehat{x}) &\ge \alpha \cdot f(\overline{x})\\
 \alpha \cdot f(\widehat{x}) - \alpha \cdot f(\overline{x}) &\ge 0\\
 \alpha \cdot f(\widehat{x}) + (1-\alpha) \cdot f(\overline{x}) &\ge f(\overline{x}) =\min(f(\widehat{x}), f(\overline{x}))\\
-\end{align}
+\end{aligned}
 $$
 
 Therefore, we have (strict) quasiconcavity as an implication of the assumption of (strict) concavity:
 
 $$
-\begin{align}
+\begin{aligned}
 f\left( 
   \alpha \cdot \widehat{x}  +
   \left(1 - \alpha \right)  \cdot \overline{x}
@@ -44,7 +36,7 @@ f\left(
 \alpha \cdot f(\widehat{x}) +
 \left(1 - \alpha\right) \cdot f(\overline{x})\\
 &\ge\min \left( f(\widehat{x}), f(\overline{x}) \right)
-\end{align}
+\end{aligned}
 $$
 
 ### From quasiconcavity to concavity with homogeneity of degree 1
@@ -53,55 +45,55 @@ What additional assumption on production function is needed for a quasiconcave p
 
 Homogeneity tells us that given for $r>0$ and $s>0$: $f(r\cdot x) = r^s \cdot f(x)$. In this section, we consider the case when $s=1$, when the function is homogeneous of degree 1.
 
-We now show that a production function that is homogeneous of degree 1 and quasiconcave is also concave. We also need some auxillary innocuous assumptions: No free stuff, $f(0) = 0$; more input gets more output, $\frac{\partial f(x)}{\partial x_i} > 0$ for all $i \in \left\{1, \dots N\right\}$; and no jumps: $\lim_{x \rightarrow c}f(c) = f(x)$ for all $x\in \mathcal{R}_+^{N}$. We assume strict quasiconcavity below.
+We now show that a continuous, strictly increasing production function that is homogeneous of degree 1 and quasiconcave is also concave. Homogeneity implies $f(0)=0$. These assumptions ensure positive output at positive input bundles and allow the result to extend to the boundary. Strict quasiconcavity is not needed.
 
 First, suppose $\widehat{x} \gg 0$ and $\overline{x} \gg 0$ ($\widehat{x} \in \mathcal{R}_+^N$ and $\overline{x} \in \mathcal{R}_+^N$), given no free stuff and more input gets more output:
 
 $$
-\begin{align}
+\begin{aligned}
 f(\widehat{x}) &= \widehat{y} >0 \\
 f(\overline{x}) &= \overline{y} >0 \\
-\end{align}
+\end{aligned}
 $$
 
 Second, given homogeneity of degree 1:
 
 $$
-\begin{align}
+\begin{aligned}
 f\left(\frac{\widehat{x}}{\widehat{y}}\right) &= 1 \\
 f\left(\frac{\overline{x}}{\overline{y}}\right) &= 1 \\
-\end{align}
+\end{aligned}
 $$
 
-Third, from (strict) quasiconcavity, for $\beta \in [0,1]$, we have:
+Third, from quasiconcavity, for $\beta \in [0,1]$, we have:
 
 $$
-\begin{align}
+\begin{aligned}
 f\left(
   \frac{\beta}{\widehat{y}}\cdot\widehat{x} + \frac{1-\beta}{\overline{y}}\cdot\overline{x}
-  \right) &> 1 \\
-\end{align}
+  \right) &\ge 1. \\
+\end{aligned}
 $$
 
-Fourth, now invoking the definition of (strict) concavity along with property for homogeneity of degree 1, for $\lambda \in [0,1]$ and letting $\Omega = \lambda \cdot f(\widehat{x}) + \left(1 - \lambda\right) \cdot f(\overline{x})$, we have:
+Fourth, to establish concavity, let $\lambda \in [0,1]$ and $\Omega = \lambda f(\widehat{x}) + (1-\lambda)f(\overline{x})$. By homogeneity, the desired concavity inequality is equivalent to:
 
 $$
-\begin{align}
+\begin{aligned}
 f\left( 
   \lambda \cdot \widehat{x}  +
   \left(1 - \lambda \right)  \cdot \overline{x}
-\right) &> \Omega \\
+\right) &\ge \Omega \\
 f\left( 
   \frac{\lambda}{\Omega} \cdot \widehat{x} +
   \frac{\left(1 - \lambda \right)}{\Omega} \cdot \overline{x}
-\right) &> 1
-\end{align}
+\right) &\ge 1
+\end{aligned}
 $$
 
 Finally, we want to find the value of $\beta$ that is needed for $\frac{\beta}{\widehat{y}} = \frac{\lambda}{\Omega}$ and $\frac{1-\beta}{\overline{y}} = \frac{1-\lambda}{\Omega}$. Given such $\beta$, the two equations that are function of weighted average of $\widehat{x}$ and $\overline{x}$ are equivalent. Note that $\lambda$ and $\beta$ are arbitrary numbers between $0$ and $1$. There is a one to one mapping between $\lambda$ and $\beta$:
 
 $$
-\begin{align}
+\begin{aligned}
 \frac{\beta}{\widehat{y}} &= \frac{\lambda}{\Omega}\\
 \frac{\beta}{\widehat{y}} &= \frac{\lambda}{
   \lambda \cdot f(\widehat{x}) + \left(1 - \lambda\right) \cdot f(\overline{x})
@@ -109,13 +101,13 @@ $$
 \beta &= \frac{\lambda\cdot \widehat{y}}{
   \lambda \cdot \widehat{y} + \left(1 - \lambda\right) \cdot \overline{y} 
 } \in [0,1]\\
-\end{align}
+\end{aligned}
 $$
 
 And we get the same formulation for $\beta$ using $\frac{1-\beta}{\overline{y}} = \frac{1-\lambda}{\Omega}$:
 
 $$
-\begin{align}
+\begin{aligned}
 \frac{1-\beta}{\overline{y}} &= \frac{1-\lambda}{\Omega}\\
 1-\beta &= \frac{\left(1-\lambda\right)\cdot \overline{y}}{
   \lambda \cdot \widehat{y} + \left(1 - \lambda\right) \cdot \overline{y} 
@@ -123,5 +115,7 @@ $$
 \beta &= \frac{\lambda \cdot \widehat{y}}{
   \lambda \cdot \widehat{y} + \left(1 - \lambda\right) \cdot \overline{y} 
   } \in [0, 1]\\
-\end{align}
+\end{aligned}
 $$
+
+The two coefficients in the normalized bundle therefore sum to one. Quasiconcavity gives the normalized inequality, and homogeneity gives $f(\lambda\widehat{x}+(1-\lambda)\overline{x})\ge\Omega$. Continuity extends the result to input bundles on the boundary.

@@ -6,8 +6,11 @@ execute:
   enabled: false
 
 book:
-  title: "Notes on Microeconomic Theory"
-  author: "Fan Wang"
+  title: "Production, Preferences, and Equilibrium: Theory and Applications"
+  output-file: "Production-Preferences-and-Equilibrium-Theory-and-Applications"
+  author:
+    - name: "Fan Wang"
+      affiliation: "Department of Economics, University of Houston"
   date: today
   repo-url: "https://github.com/FanWangEcon/Micro4Econ"
   site-url: "https://fanwangecon.github.io/Micro4Econ/"
@@ -46,7 +49,14 @@ book:
     - part: "Equilibrium"
       chapters:
         - equilibrium_welfare/overview.qmd
+        - equilibrium_walrasian/overview.qmd
         - equilibrium_exa/overview.qmd
+    - references.qmd
+    - book-index.qmd
+
+bibliography: references.bib
+filters:
+  - book-index.lua
 
 format:
   html:
@@ -58,13 +68,37 @@ format:
     code-fold: false
   pdf:
     documentclass: scrreprt
+    classoption: [index=totoc]
     pdf-engine: lualatex
     number-sections: true
     keep-tex: false
+    include-before-body:
+      text: |
+        \clearpage
+        \thispagestyle{empty}
+        \noindent{\Large\bfseries Publication Information}\par\bigskip
+        \noindent\textbf{Production, Preferences, and Equilibrium: Theory and Applications}\par\medskip
+        \noindent\textbf{Author:} Fan Wang, Department of Economics, University of Houston\par\medskip
+        \noindent\textbf{Online edition:} \url{https://fanwangecon.github.io/Micro4Econ/}\par\medskip
+        \noindent\textbf{DOI:} \href{https://doi.org/10.5281/zenodo.24668078}{10.5281/zenodo.24668078}.\par\medskip
+        \noindent\textbf{Copyright:} Copyright \textcopyright{} 2023 Fan Wang.\par\medskip
+        \noindent\textbf{License:} MIT License. The complete license, including its permission and warranty terms, is available in the \href{https://github.com/FanWangEcon/Micro4Econ/blob/main/LICENSE}{repository license file}.\par\medskip
+        \noindent\textbf{Source:} \url{https://github.com/FanWangEcon/Micro4Econ}.\par
+        \clearpage
     include-in-header:
       text: |
         \usepackage{amsmath}
         \usepackage{amssymb}
+        \usepackage{tikz}
+        \usepackage{makeidx}
+        \makeindex
+        \usepackage[headsepline]{scrlayer-scrpage}
+        \clearpairofpagestyles
+        \automark{section}
+        \ihead{\headmark}
+        \ohead{\pagemark}
+        \pagestyle{scrheadings}
+        \usetikzlibrary{positioning}
         \DeclareMathOperator*{\argmax}{arg\,max}
         \DeclareMathOperator*{\argmin}{arg\,min}
         \AtBeginDocument{\pagenumbering{Roman}}

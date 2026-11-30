@@ -2,8 +2,8 @@
 
 CARA and CRRA utility, risky investment, and the risk premium.
 
+{{< include urisk3_risk_premium_crra_cara.qmd >}}
+
 {{< include urisk1_cara_risky_investment.qmd >}}
 
 {{< include urisk2_crra_risky_investment.qmd >}}
-
-{{< include urisk3_risk_premium_crra_cara.qmd >}}

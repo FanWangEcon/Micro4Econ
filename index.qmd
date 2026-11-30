@@ -1,10 +1,33 @@
 # Preface {.unnumbered}
 
-These notes were developed for a microeconomic theory course. They move from short starting examples through producer theory, producer examples, consumer theory, choice under uncertainty, and equilibrium.
+These notes accompany the first-semester microeconomic theory course for first-year PhD students in economics at the University of Houston. Developed from lecture materials used from 2022 through 2026, they emphasize connections between microeconomic theory and empirical applications. The book moves from introductory examples through producer theory, consumer theory, choice under uncertainty, and equilibrium.
 
-**Author:** [Fan Wang](https://fanwangecon.github.io)
+**Fan Wang**<br>
+Department of Economics, University of Houston
 
 Contact and additional resources: [fanwangecon.github.io](https://fanwangecon.github.io)
+
+## Acknowledgments
+
+Artificial intelligence tools assisted in producing visualizations, checking mathematical derivations, and organizing the book, including its index and references, from the component lecture materials. The [project prompts](https://github.com/FanWangEcon/Micro4Econ/blob/main/prompt.md) document how AI was used to help develop the book.
+
+::: {.content-visible when-format="html"}
+## Publication Information {.unnumbered}
+
+**Production, Preferences, and Equilibrium: Theory and Applications**
+
+**Author:** Fan Wang, Department of Economics, University of Houston
+
+**Online edition:** [Micro4Econ](https://fanwangecon.github.io/Micro4Econ/)
+
+**DOI:** [10.5281/zenodo.24668078](https://doi.org/10.5281/zenodo.24668078).
+
+**Copyright:** Copyright (c) 2023 Fan Wang.
+
+**License:** MIT License. The complete license, including its permission and warranty terms, is available in the [repository license file](https://github.com/FanWangEcon/Micro4Econ/blob/main/LICENSE).
+
+**Source:** [Micro4Econ repository](https://github.com/FanWangEcon/Micro4Econ).
+:::
 
 **Topics Covered**
 
