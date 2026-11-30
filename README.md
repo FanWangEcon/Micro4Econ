@@ -15,6 +15,9 @@ After rendering, run `python scripts/generate_site.py` to add standalone HTML/PD
 Generated standalone outputs are published under `_book/htmlpdfq/<chapter>/`. The [standalone links page](https://fanwangecon.github.io/Micro4Econ/standalone-index.html) provides the TOC-style HTML/PDF/QMD index.
 The links page follows the book's part and chapter order and the section order in each chapter's `overview.qmd`. Its short topic descriptions come from subsection headings; notes not included in the book appear separately without book numbering.
 
+Google Analytics 4 and Quarto's express cookie consent are configured under `book` in `_quarto.yml`. The generator gates the Google tag until consent and reuses the rendered book's tracking and consent configuration for the standalone HTML pages and index. PDF files do not run analytics; download-link clicks can be measured by GA4's enhanced measurement.
+The generator customizes Quarto's bundled consent notice in English to describe this site's analytics rather than advertising.
+
 Run `python scripts/check_book.py` to check internal HTML links, standalone outputs, the bibliography, index links, and PDF index. The check requires `pdftotext` from Poppler or `mutool` from MuPDF.
 
 ## References and index
