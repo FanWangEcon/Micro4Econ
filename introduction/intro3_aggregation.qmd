@@ -1,20 +1,14 @@
 ## Aggregating over supply and demand
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### Equilibrium wage and exogenous prices
+
+Let's assume that the household can not hire others, and so $n\ge 0$. This simplifies our aggregation problem because the household is only on the supply side of labor, and not on the demand side of labor. 
 
 We have the labor supply curve, where $T$ is time availability, $\psi$ is the leisure preference parameter, and $e$ is the endowment:
 
 $$
 \begin{aligned}
-  n^{s, \ast}(w ; T, \psi, e)
+  n^{s, \ast}(w ; T, \psi, e) \ge 0
 \end{aligned}
 $$
 
@@ -26,12 +20,12 @@ $$
 \end{aligned}
 $$
 
-Assume that labor supply and demand functions are both positive over $w > 0$, and that labor supply is strictly increasing in $w$ while labor demand is strictly decreasing in $w$: 
+Assume that labor demand is non-negative over $w > 0$, that labor supply is non-negative for $w$ above the reservation wage, and that labor supply is non-decreasing in $w$ while labor demand is non-increasing in $w$: 
 
 $$
 \begin{aligned}
-  \frac{\partial n^{s, \ast}(w ; T, \psi, e)}{\partial w} > 0, \quad
-  \frac{\partial n^{d, \ast}\left(w; A\right)}{\partial w} < 0
+  \frac{\partial n^{s, \ast}(w ; T, \psi, e)}{\partial w} \ge 0, \quad
+  \frac{\partial n^{d, \ast}\left(w; A\right)}{\partial w} \le 0
 \end{aligned}
 $$
 
@@ -43,13 +37,13 @@ Let $\Omega = \left\{T, \psi, e, A\right\}$ be all parameters of the model. $w^{
 
 $$
 \begin{aligned}
-n^{d, \ast}\left(w^{\ast, \text{equi}}_1\left(\Omega\right); A\right) = 
+n^{d, \ast}\left(w^{\ast, \text{equi}}\left(\Omega\right); A\right) = 
 n^{s, \ast}(w^{\ast, \text{equi}}\left(\Omega\right);
 T, \psi, e)
 \end{aligned}
 $$
 
-Given the functional form we have, there will always be a unique equilibrium: the demand curve is strictly decreasing in $w_1$, the supply curve is strictly increasing in $w_1$, and labor demand at all $w_1$ levels is positive.
+If demand is strictly decreasing and supply is strictly increasing, there can be at most one equilibrium. Existence additionally requires that the curves cross, for example through continuity and suitable boundary conditions.
 
 ### Market clearing with J households and K firms
 
@@ -75,7 +69,7 @@ Note that we are assuming that the households and the firms have different param
 
 Rather than using the summation sign, when we have the joint distribution of household and firm characteristics, we could replace the summation signs with integrals. we might have distribution information on preferences, resources, constraints and technologies, and we integrate over these distributions.
 
-Suppose now that for firms, productivity follows some cumulative distribution function $F(A)$, and suppose on the household side, time availability is homogeneous across households, but preferences and endowment follow some distribution and are correlated, then the market clearing condition becomes:
+Suppose firms and households each have unit mass. Firm productivity follows a cumulative distribution function $F(A)$; on the household side, time availability is homogeneous, while preferences and endowments can be correlated. If these distributions have densities, the market-clearing condition becomes:
 
 $$
 \begin{aligned}
@@ -93,3 +87,26 @@ f(\psi)d\psi
 $$
 
 Given functional form assumptions on the marginal and conditional distribution functions, we can solve for the  integrals above and derive the equilibrium wage rate for $w$. In this setting, we say that we have a continuum of firms and households.
+
+The way we have specified the distribution of household type is that there is a distribution over preference types. And then conditional on preference, there are differential conditional distributions of endowment for households with differing preferences. We could also equivalently integrate over the joint distribution of preferences and endowments.
+
+### What if households could hire other households? 
+
+What if we allow households to either hire other households or be hired by other households? This would mean that on the demand side of labor, we have both firms and households. 
+
+Specifically, this means labor demand equals the sum of labor demand from firms and the sum of labor demand from households. Household labor demand integrates only when $n^{s, \ast} < 0$, using an indicator function. When that happens, $n^{s, \ast}$ is negative, so subtracting it adds the hours the household hires. Specifically, we have:
+
+$$
+\begin{aligned}
+n^{\text{demand-total}}(w) =
+\int
+n^{d, \ast}\left(w; 
+ A\right) F(dA)  -
+\int
+n^{s, \ast}(w ; T, \psi, e)
+\mathbb{1}\left\{n^{s, \ast}(w ; T, \psi, e) < 0\right\}
+F(de, d\psi)
+\end{aligned}
+$$
+
+Note above we are using the $F(dx)$ notation rather than the $f(x)dx$ notation, to allow also for discrete distributions over firm and household types.

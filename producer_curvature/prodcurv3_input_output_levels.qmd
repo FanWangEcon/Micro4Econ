@@ -1,13 +1,5 @@
 ## Properties of production function and isoquant
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### Properties of production function
 
 Production function, in the context of economic models, captures "technological" input and output relationship. Given inputs $x \in \mathcal{R}_+^N$, the function $f$ maps inputs to some output $y \in \mathcal{R}_+$. This means that $f: \mathcal{R}_+^{N} \rightarrow R_+$. One could think about the inputs that a firm purchases that generates the outputs for the firm, or think about the inputs for an individual, exercise and diet, that generate health outcomes for the individual. The relationship between inputs and outputs can be very complex, much of production function analysis generalizes and summarizes complex relationships into functional forms that we can work with mathematically.
@@ -18,7 +10,7 @@ Some common assumptions on production functions include:
 2. More input gets more output: $\frac{\partial f(x)}{\partial x_i} > 0$ for all $i \in \left\{1, \dots N\right\}$ 
 3. No jumps: $\lim_{x \rightarrow c} f(x) = f(c)$ for all $x\in \mathcal{R}_+^{N}$
 
-Additionally, we might set assumptions on the curvature of the production function. A common assumption on production functions is strictly concavity, which means, for all $\widehat{x} \in \mathcal{R}_+^N$ and $\overline{x} \in \mathcal{R}_+^N$, and $\alpha \in [0,1]$:
+Additionally, we might set assumptions on the curvature of the production function. Strict concavity means that for all distinct $\widehat{x},\overline{x}\in\mathbb R_+^N$ and $\alpha\in(0,1)$:
 
 $$
 f\left( 
@@ -34,7 +26,7 @@ Remember that:
 - Concavity means that a function evaluated at the weighted average of two points is greater than the weighted average of the function evaluated at those two points.
 - And note that the domain of function $f$ is $\mathcal{R}_+^N$, and $N$ could be greater than 1. When $N=2$, the weighted averages of two points on a surface are points on the straight line between those two points.
 
-A weaker assumption is strict quasi-concavity. Under strict quasi-concavity, for all $\widehat{x} \in \mathcal{R}_+^N$ and $\overline{x} \in \mathcal{R}_+^N$, and $\alpha \in [0,1]$:
+A weaker assumption is strict quasiconcavity. Under strict quasiconcavity, for all distinct $\widehat{x},\overline{x}\in\mathbb R_+^N$ and $\alpha\in(0,1)$:
 
 $$
 f\left( 
@@ -49,10 +41,6 @@ $$
 - Quasiconcavity is weaker than concavity, meaning it is more general (allows for more possible types of functions). If a function is concave, it is quasiconcave. A function that is not concave could still be quasiconcave.
 
 The assumptions discussed here are useful for setting a "benchmark" and do not need to apply in empirical analysis.
-
-*Section corrections thanks to*:
-
-- Eden Yang, 2025-09-29 17:39:27
 
 ### Strictly increasing and strictly quasi-concave when N=2
 
@@ -80,7 +68,7 @@ Thinking about these tradeoffs between inputs that produce the same output is cr
 In the Cobb-Douglas example, if we take the derivative of the isoquant, given that $\frac{d \left( \frac{y}{x_1^{\alpha}} \right)}{d x_1} = -\alpha y x_1^{-\alpha-1}$, we get:
 
 $$
-\begin{align*}
+\begin{aligned}
 \frac{d x_2}{d x_1} &=
 \frac{\partial g(y, x_1)}{\partial x_1} \\
 &= -\frac{\alpha}{\beta} \cdot
@@ -90,7 +78,7 @@ $$
 \frac{x_2}{x_1} \\
 &= -\frac{\partial f(x)/\partial x_1}{\partial f(x)/\partial x_2} \\
 &= -\text{MRTS}(x)
-\end{align*}
+\end{aligned}
 $$
 
 $\text{MRTS}(x)$ is the marginal rate of technical substitution, which measures the rate at which one input can be substituted for another while keeping output constant. The negative sign indicates that to maintain the same level of output, an increase in one input must be compensated by a decrease in the other input.

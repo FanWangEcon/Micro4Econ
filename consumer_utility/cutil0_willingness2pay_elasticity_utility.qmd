@@ -1,20 +1,12 @@
 ## Willingness to Pay, Constant Elasticity, and Utility Function
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### Data on willingness to pay
 
 There is some survey that elicits willingness to pay (WTP) for air pollution reduction. The survey asks:
 
 1. Suppose we are at pollution level $P_{c}$, which might be the current level of pollution the respondent is facing or some hypothetical level in a survey experiment. Suppose that utility is monotonically decreasing in pollution.
 2. Suppose we reduce pollution level to $P_{n}<P_{c}$, the deviation in pollution is $\Delta_P = P_{c}-P_{n} >0$.
-3. Support your current level of economic resources (reflected as consumption) is $C_{c}$. $C_{c}$ might be your actual level of consumption or some hypothetical level in a survey experiment. Suppose that utility is monotonically increasing in consumption.
+3. Suppose your current level of economic resources (reflected as consumption) is $C_{c}$. $C_{c}$ might be your actual level of consumption or some hypothetical level in a survey experiment. Suppose that utility is monotonically increasing in consumption.
 4. How much of your economic resource $C_c$ are you willing to give up if pollution reduces $P_c$ to $P_n$, for you to be indifferent between the world with high $(C_{c}, P_{c})$ and lower levels of both $(C_{n}, P_{n})$, where $C_n$ is the level of resources you will have after giving up $\Delta_C$.
 5. Let's define the amount you are willing to give up is $\Delta_C = C_c - C_n > 0$. If $\Delta_C$ is positive, you are willing to give up some consumption to have lower pollution. If $\Delta_C$ is zero, you are not willing to give up any consumption to have lower pollution.
 
@@ -35,7 +27,7 @@ Suppose we have utility function $U(C,P)$, where $C$ is the consumption and $P$ 
 Willingness to pay is related to $U(C,P)$ as follows, given $C_c$, $P_c$, and $\Delta_P$, solve for the $\Delta_C^{\ast}(C_c, P_c, \Delta_P)$:
 
 $$
-\begin{align*}
+\begin{aligned}
 U(C_c, P_c) &=
 U\left(
     C_c - \Delta_C^{\ast}(C_c, P_c, \Delta_P),
@@ -47,21 +39,21 @@ U\left(
     C_c - \Delta_C^{\ast}(C_c, P_c, \Delta_P),
     P_c - \Delta_P
 \right)\\
-\end{align*}
+\end{aligned}
 $$
 
-Given the Equation $U(C_c, P_c)$, considering total derivative, we know that $dU$ is equal to the partial of $U$ with respect to $C$ times $dC$, plus the partial of $U$ with respect to $P$ times $dP$:
+The total differential of utility at $(C_c,P_c)$ is:
 
 $$
-\begin{align*}
+\begin{aligned}
 dU &= \frac{\partial U}{\partial C} dC + \frac{\partial U}{\partial P} dP
-\end{align*}
+\end{aligned}
 $$
 
-These $d$ notations are differential notations to represent infinistesimally small changes in $U$, $C$, and $P$. We use the $\Delta$ notation to represent finite changes in $C$ and $P$. When $\Delta_P$ is small, we can approximate the indifference in utility ($dU=0$) with the joint changes in $C$ and $P$ that assures indifference. We have:
+The differential describes an infinitesimal change. Along an indifference curve, $dU=0$, so $U_C\,dC+U_P\,dP=0$. The survey changes both quantities by finite amounts, $dC\approx-\Delta_C^\ast$ and $dP\approx-\Delta_P$. A first-order Taylor approximation around the initial point therefore gives:
 
 $$
-\begin{align*}
+\begin{aligned}
 0 &\approx \frac{\partial U}{\partial C} \left(-\Delta_C^{\ast}(C_c, P_c, \Delta_P)\right) + \frac{\partial U}{\partial P} \left(-\Delta_P\right)\\
 \frac{
     \frac{\partial U}{\partial P} \rvert_{(C_c, P_c)}
@@ -70,120 +62,201 @@ $$
     }
 &\approx
 - \frac{\Delta_C^{\ast}(C_c, P_c, \Delta_P)}{\Delta_P}
-\end{align*}
+\end{aligned}
 $$
 
-The left hand side is the marginal rate of substitution between pollution and consumption, which is the rate at which the consumer is willing to trade off pollution for consumption. 
+Define the positive marginal willingness to pay for a pollution reduction as
+$R(C,P)=-U_P(C,P)/U_C(C,P)>0$. The equation above says
+$R(C_c,P_c)\approx\Delta_C^\ast/\Delta_P$. The signed MRS $U_P/U_C$ is
+negative and is approximately $-\Delta_C^\ast/\Delta_P$.
 
 Note:
 
-- the MRS is negative. This makes sense: the derivative of $U$ with respect to $P$ is negative, and the derivative of $U$ with respect to $C$ is positive.
-- This MRS is evaluated at the point $(C_c, P_c)$, which is the current level of consumption and pollution or the hypothetical levels proposed by the survey. Derivatives can differ at different $(C, P)$ points, and hence MRS might differ at different points, even though the underlying preference/utility function $U$ is the same
-- Additionally, the MRS formula above is equal as $\Delta_P$ approaches zero. But in practice, I can not ask a respondent what is the willingness to pay given an infinitesimally small change in $P$. So in practice, $\Delta_P$ is some finite number that might need to be large enough to elicit a meaningful response. Hence, two individuals, with the same $U(C,P)$, and the same $(C_c, P_c)$, but facing different $\Delta_P$ values, might give different $\Delta_C^{\ast}$ answers.
-- In practice, we are dealing with approximating the ratio of slopes. [Finite difference](https://en.wikipedia.org/wiki/Finite_difference) methods provide insights on how to best approximate derivatives using finite changes.
+- $R$ is positive because $U_P<0$ and $U_C>0$.
+- The approximation evaluates marginal utilities at the initial point $(C_c,P_c)$. They can vary across points even for one fixed utility function.
+- The equality becomes exact in the limit as $\Delta_P\to0$. For a finite pollution change, the WTP ratio is an average slope along the indifference curve, not necessarily the MRS at the initial point. Thus, equal preferences and initial conditions can generate different finite-change WTP responses for different proposed changes.
 
 ### Local to global relationships
 
-Suppose we are able to approximate the MRS at a particular point $(C, P)$, and we know the values of $C$ and $P$ at that point. Can we back out the utility function $U(C,P)$ from this local information?
+Suppose WTP data let us approximate $R(C,P)=-U_P/U_C$ at several points.
+A single observation does not determine how the MRS changes elsewhere, so we
+need restrictions that carry local information across consumption and
+pollution levels. Two familiar restrictions are:
 
-We can impose some assumptions on what local information is globally invariant. Let's consider two alternatives. (1) The elasticity of the additive inverse of MRS is constant with respect to the ratio $\frac{P}{C}$, and this will induce the CES utility function form. (2) The elasticity of the additive inverse of MRS is constant with respect to $P$ only, and this will induce the quasi-linear utility function form.
+1. If the elasticity of $R$ with respect to the ratio $P/C$ is constant,
+   then $\ln R$ is linear in $\ln(P/C)$, yielding a CES-type family.
+2. If the elasticity of $R$ with respect to $P$ is constant and $R$ does not
+   depend on $C$, then $\ln R$ is linear in $\ln P$, yielding a
+   quasilinear family.
 
-By the definition of elasticity, we have under the two alternatives:
+These are special cases of a more general constant-elasticity relationship.
 
-$$
-\begin{align*}
-\frac{d \ln\left(-\frac{\frac{\partial U(C,P)}{\partial P}}{\frac{\partial U(C,P)}{\partial C}}\right)}{d \ln(\frac{P}{C})} &= \nu\\
-\frac{d \ln\left(-\frac{\frac{\partial U(C,P)}{\partial P}}{\frac{\partial U(C,P)}{\partial C}}\right)}{d \ln(P)} &= \nu\\
-\end{align*}
-$$
+### Generalizing elasticities of marginal utility
 
-The assumption is that $\nu$ is the same everywhere for all levels of $C$ and $P$. Note that we have to take the inverse of MRS because MRS is negative. When we say that the derivative of something with respect to something else is constant, that means we are dealing with a line, and the $\nu$ is the slope, we have, under the first scenario:
-
-$$
-\begin{align*}
-\ln(-MRS) &= \Lambda + \nu \cdot \ln\left(\frac{P}{C}\right)\\
-\ln\left(-\frac{U_P\left(C,P\right)}{U_C\left(C,P\right)}\right) &= 
-\Lambda + \nu \cdot \ln\left(\frac{P}{C}\right)\\
-\end{align*}
-$$
-
-And under the second scenario:
+Write the marginal utilities as separate log-linear functions:
 
 $$
-\begin{align*}
-\ln(-MRS) &= \Lambda + \nu \cdot \ln\left(P\right)\\
-\ln\left(-\frac{U_P\left(C,P\right)}{U_C\left(C,P\right)}\right) &= 
-\Lambda + \nu \cdot \ln\left(P\right)\\
-\end{align*}
+\begin{aligned}
+\ln(-U_P) &= a + \beta_{PP}\ln(P) + \beta_{PC}\ln(C),\\
+\ln(U_C) &= b + \beta_{CP}\ln(P) + \beta_{CC}\ln(C).
+\end{aligned}
 $$
 
-Given the partial differential equation here:
+The coefficients are elasticities of the corresponding marginal utility:
 
 $$
-\begin{align*}
-\ln\left(-\frac{U_P\left(C,P\right)}{U_C\left(C,P\right)}\right) &= 
-\Lambda + \nu \cdot \ln\left(\frac{P}{C}\right)\\
-\end{align*}
+\begin{aligned}
+\beta_{PP} &= \frac{P U_{PP}}{U_P},
+&\quad \beta_{PC} &= \frac{C U_{PC}}{U_P},\\
+\beta_{CP} &= \frac{P U_{CP}}{U_C},
+&\quad \beta_{CC} &= \frac{C U_{CC}}{U_C}.
+\end{aligned}
 $$
 
-Under the first scenario, MRS depends on the ratio of inputs. Under the second scenario, MRS depends on pollution level only.
-
-### WTP Data to parameters
-
-For both these scenarios, we have above one equation with two unknown parameters. Consider the first scenario. How do we find the parameters for $\nu$ and $\Lambda$? We can not identify these with data from response to one willingness to pay question only. But if we have data from multiple willingness to pay questions, we can set up a system of equations and solve for the parameters. Consider $N$ willingness to pay questions, indexed by $i=1,2,\ldots,N$. Each question provides us with one equation:
+Subtracting the second equation from the first gives the log of the positive
+MRS $R=-U_P/U_C$:
 
 $$
-\begin{align*}
-\ln\left(-MRS_i\right) &= 
-\Lambda + \nu \cdot \ln\left(\frac{P_{c,i}}{C_{c,i}}\right)\\
-\end{align*}
+\ln(R)=(a-b)
++(\beta_{PP}-\beta_{CP})\ln(P)
++(\beta_{PC}-\beta_{CC})\ln(C).
 $$
 
-Then we can run a log linear regression of $\ln(-MRS_i)$ on a constant and $\ln\left(\frac{P_{c,i}}{C_{c,i}}\right)$ to estimate $\Lambda$ and $\nu$. Similarly, for the second scenario, we can run a log linear regression of $\ln(-MRS_i)$ on a constant and $\ln\left(P_{c,i}\right)$ to estimate $\Lambda$ and $\nu$.
-
-If $N=2$, we can solve the two equations with two unknowns exactly. If $N>2$, we can use ordinary least squares to estimate the parameters.
-
-### Utility function from constant elasticity assumptions
-
-Under our local to global assumptions, we derived two partial differential equations. Solving these partial differential equations for $U(C,P)$, we arrive at two different functional forms for the utility function.
-
-Under the first scenario, the solution to the partial differential equation is the CES utility function:
+Thus the MRS elasticities identify differences of the marginal-utility
+elasticities, not each coefficient separately. The two log-marginal-utility
+equations also cannot be chosen independently: equality of mixed partials,
+$U_{PC}=U_{CP}$, imposes restrictions on their coefficients. In particular,
+the mixed-derivative equality can be written
 
 $$
-\begin{align*}
-U(C,P) &=
+-\beta_{PC}\frac{-U_P}{C}
+=\beta_{CP}\frac{U_C}{P}.
+$$
+
+If the cross-partial is zero, both cross elasticities must be zero:
+$\beta_{PC}=\beta_{CP}=0$. A zero cross-partial is a separability
+restriction; it does not follow merely from constant MRS elasticities. The
+MRS itself is the more direct object to model.
+
+The coefficients in the generalized MRS equation are
+$\Lambda=a-b$, $\phi=\beta_{PP}-\beta_{CP}$, and
+$\psi=\beta_{PC}-\beta_{CC}$.
+
+### Generalized log-MRS model
+
+Let $\phi$ and $\psi$ be the elasticities of the positive MRS with respect
+to pollution and consumption. The general relationship is
+
+$$
+\boxed{\ln(R(C,P))=\Lambda+\phi\ln(P)+\psi\ln(C),\qquad R=-\frac{U_P}{U_C}>0.}
+$$
+
+Equivalently,
+
+$$
+\frac{\partial\ln R}{\partial\ln P}=\phi,\qquad
+\frac{\partial\ln R}{\partial\ln C}=\psi.
+$$
+
+This model includes the main two-good utility families used here:
+
+- If $\psi=0$, the MRS depends on $P$ alone and the preferences are
+  quasilinear.
+- If $\phi=-\psi$, the MRS depends only on $P/C$ and the preferences are
+  homothetic; this gives the CES family, including its Cobb-Douglas limit.
+- If $\phi+\psi\ne0$, the MRS depends on the scale of the bundle as well as
+  its ratio, so the preferences are generally non-homothetic.
+
+The corresponding utility representations and special cases are derived
+below.
+
+### WTP data to parameters
+
+For each survey question $i$, the finite-change approximation gives
+$R_i\approx\Delta_{C,i}/\Delta_{P,i}$. For sufficiently small changes, the
+general model therefore implies
+
+$$
+\ln\left(\frac{\Delta_{C,i}}{\Delta_{P,i}}\right)
+\approx \Lambda+\phi\ln(P_{c,i})+\psi\ln(C_{c,i}).
+$$
+
+With variation in both $P_c$ and $C_c$, this relationship can be estimated
+by a log-linear regression. The design matrix with columns
+$1,\ln(P_c),\ln(C_c)$ must have rank three to identify
+$(\Lambda,\phi,\psi)$; with more observations, regression can be used.
+Because the left-hand side is only an approximation
+for finite pollution changes, estimates should be interpreted accordingly.
+The log specification also requires positive observed WTP; zero or censored
+responses need a separate treatment.
+
+### Utility function from constant-elasticity assumptions
+
+Set $A=\exp(\Lambda)$. The MRS restriction is equivalent to the differential
+equation $U_P+A P^\phi C^\psi U_C=0$. Its indifference curves satisfy
+
+$$
+dC=A P^\phi C^\psi\,dP.
+$$
+
+Integrating yields a utility representation $U(C,P)=G(H(C,P))$, where
+$G$ is any differentiable function with $G'>0$ and
+
+$$
+H(C,P)=
 \begin{cases}
-G\left(C^{1+\nu} - \exp{(\Lambda)} \cdot P^{1+\nu}\right) & \nu \neq -1\\
-G\left(\ln\left(C\right) - \exp{(\Lambda)} \cdot \ln(P) \right) & \nu = -1
-\end{cases}\\
-\end{align*}
+\dfrac{C^{1-\psi}}{1-\psi}
+-A\dfrac{P^{1+\phi}}{1+\phi}, & \psi\ne1,\ \phi\ne-1,\\[6pt]
+\ln(C)-A\dfrac{P^{1+\phi}}{1+\phi}, & \psi=1,\ \phi\ne-1,\\[6pt]
+\dfrac{C^{1-\psi}}{1-\psi}-A\ln(P), & \psi\ne1,\ \phi=-1,\\[6pt]
+\ln(C)-A\ln(P), & \psi=1,\ \phi=-1.
+\end{cases}
 $$
 
-where $G(\cdot)$ is some differentiable function. Note that we can not identify $G$ from the willingness to pay information on relative preferences for $C$ vs $P$. Also note that in pinning down utility functions, the "scale" and "location" of utility function are not identified. We can multiply utils by 100 (scale) or add 50 utils (location) without changing the underlying relative preferences for $C$ vs $P$.
-
-Under the second scenario, the solution to the partial differential equation is the quasi-linear utility function:
+Indeed, $U_C=G'(H)C^{-\psi}$ and $U_P=-A G'(H)P^\phi$, so
+$-U_P/U_C=A P^\phi C^\psi$. The arbitrary increasing transformation $G$
+cannot be identified from WTP or MRS data. It also matters for cardinal
+cross-partials:
 
 $$
-\begin{align*}
-U(C,P) &=
-\begin{cases}
-G\left(C - \exp{(\Lambda)} \cdot \frac{P^{1+\nu}}{1 + \nu}\right) & \nu \neq -1\\
-G\left(C - \exp{(\Lambda)} \cdot \ln(P) \right) & \nu = -1
-\end{cases}\\
-\end{align*}
+U_{PC}=U_{CP}=-A P^\phi C^{-\psi}G''(H).
 $$
 
-where $G(\cdot)$ is some differentiable function.
+Thus an affine $G$ gives a zero cross-partial, whereas a nonlinear $G$ can
+give a nonzero one without changing preferences or the MRS. The zero-cross-
+partial claim is therefore about a particular utility representation, not
+an implication of the MRS elasticities.
 
-Contrasting these with our production functions prior. For production function, we assumed that inputs have positive marginal effects, and that output is positive, and output is zero at zero inputs. These assumptions are not relevant for utility. We can have increasing and decreasing utility given "inputs", and the level of utility, whether it is positive or negative, is not relevant.
+For $\psi=0$, the expression reduces to a quasilinear representation:
+
+$$
+U(C,P)=G\left(
+C-A\int_1^P s^\phi\,ds
+\right).
+$$
+
+For $\phi=-\psi$, let $k=1+\phi$. If $k\ne0$, the CES-type representation is
+
+$$
+U(C,P)=G\left(\frac{C^k-A P^k}{k}\right);
+$$
+
+if $k=0$, its limit is $G(\ln(C)-A\ln(P))$. When $\phi+\psi\ne0$, the
+generalized representation is generally not homothetic. In all cases,
+WTP identifies tradeoffs rather than the utility scale or location.
+
+The CES and quasilinear utility examples below use convenient choices of
+$G$; other increasing transformations represent the same preferences.
 
 ### CES utility visualization
 
 We plot via python contours of the indifference curves for both utility aggregators across different values of the parameters $\nu$ and $\Lambda$.
 
-![CES Utility Contours](_img/issues_20250930_gpp_wtp2u_ces.png)
+![CES Utility Contours](../preference/_img/issues_20250930_gpp_wtp2u_ces.png)
 
-```python
+```{python}
+#| echo: false
+#| eval: false
 # We have equations:
 #   - \widetilde{U}(C, P) = C^{1+\nu} - \exp{(\Lambda)} \cdot P^{1+\nu}, if nu != -1.
 #   - \widetilde{U}(C, P) = \ln\left(C\right) - \exp{(\Lambda)} \cdot \ln(P), if nu = -1.
@@ -249,9 +322,11 @@ plt.show()
 
 ### Quasilinear utility visualization
 
-![quasilinear Utility Contours](_img/issues_20250928_gpp_wtp2u_linc.png)
+![quasilinear Utility Contours](../preference/_img/issues_20250928_gpp_wtp2u_linc.png)
 
-```python
+```{python}
+#| echo: false
+#| eval: false
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.pyplot as plt

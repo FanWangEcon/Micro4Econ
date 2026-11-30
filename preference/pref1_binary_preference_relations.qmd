@@ -1,16 +1,8 @@
 ## Binary preference over consumption bundles
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### Consumption bundle
 
-Let $\mathbf{x} = \left(x_1, \dots, x_N\right) \in \mathbb{R}^{N}_+$ be a consumption bundle. $x_i$ can be number of bananas, which is something that can be purchased. $x_j$ can be some measure of healthiness, which can not be purchased but is the output of a health production process that is a function of health input choices. $\mathbf{x}^1$ and $\mathbf{x}^2$ are two bundles.  Individuals have preferences over consumption bundles within consumption set $\mathcal{X} \subset \mathbb{R}^{N}_+$, where $\mathbf{x} \in \mathcal{X}$.
+Let $\mathbf{x} = \left(x_1, \dots, x_N\right) \in \mathbb{R}^{N}_+$ be a consumption bundle. $x_i$ can be the number of bananas, which can be purchased. Another element of the bundle might be a measure of healthiness, which cannot be purchased but is the output of a health production process that depends on health input choices. $\mathbf{x}^1$ and $\mathbf{x}^2$ are two bundles. Individuals have preferences over consumption bundles within the consumption set $\mathcal{X} \subset \mathbb{R}^{N}_+$, where $\mathbf{x} \in \mathcal{X}$.
 
 Note that individuals might choose consumption bundles directly, but elements of the consumption bundle might also be determined by financial and input choices that agents make. Note also that $x_i$ might be continuous, discrete, etc.
 
@@ -21,9 +13,13 @@ Preference relations over the consumption set can be reduced to binary compariso
 - $x^{1}_1 < x^{2}_1 < x^{3}_1$
 - $x^{1}_2 < x^{3}_2 < x^{2}_2$
 
+We write $\mathbf{x}^j \precsim \mathbf{x}^i$ when $\mathbf{x}^i$ is weakly preferred to $\mathbf{x}^j$, and $\mathbf{x}^j \prec \mathbf{x}^i$ when $\mathbf{x}^i$ is strictly preferred to $\mathbf{x}^j$. Indifference means that both weak preference relations hold.
+
 ![binary_relations_a](_img/binary_preference_relations_a.png)
 
-```python
+```{python}
+#| echo: false
+#| eval: false
 # AI prompt
 # 1. We have three points in R^2 space, such that:
 # - $x^{1}_1 < x^{2}_1 < x^{3}_1$
@@ -74,78 +70,78 @@ print(f"x^1_2 < x^3_2 < x^2_2: {x1[1]} < {x3[1]} < {x2[1]} = {x1[1] < x3[1] < x2
 Suppose we conduct a survey in which we survey respondents to compare each pair of the three consumption bundles. How many possible potential answers could our survey generate? Given each pair of bundles, the respondent could answer in four mutually exclusive ways, they prefer $i$ over $j$, they prefer $j$ over $i$, they are indifferent between $i$ and $j$, or they don't know:
 
 $$
-\begin{align}
+\begin{aligned}
   \begin{gathered}
     \text{(1): } \mathbf{x}^i \text{ is strictly preferred to } \mathbf{x}^j: \mathbf{x}^j \prec \mathbf{x}^i\\
     \text{(2): } \mathbf{x}^j \text{ is strictly preferred to } \mathbf{x}^i: \mathbf{x}^i \prec \mathbf{x}^j\\
     \text{(3): } \mathbf{x}^j \text{ is indifferent to }        \mathbf{x}^i: \mathbf{x}^j \sim  \mathbf{x}^i\\
     \text{(4): } \text{Don't know }\\
   \end{gathered} 
-\end{align}
+\end{aligned}
 $$
 
 Given that there are three bundle pairings from the three consumption bundles, there are $4^3=64$ possible ways of answering this survey with 3 questions: one question for each pair of bundles and 4 multiple choice answers for each question. There might be respondents that answer in each one of the 64 possible ways.
 
-Alternatively, we could reduce the response number to three:
+Alternatively, we could reduce the number of response options to three:
 
 $$
-\begin{align}
+\begin{aligned}
   \begin{gathered}
-    \text{(1): } \text{Is } \mathbf{x}^i \text{ is at least as good as } \mathbf{x}^j: \mathbf{x}^j \precsim \mathbf{x}^i\\
-    \text{(2): } \text{Is } \mathbf{x}^j \text{ is at least as good as } \mathbf{x}^i: \mathbf{x}^i \precsim \mathbf{x}^j\\
+    \text{(1): } \text{Is } \mathbf{x}^i \text{ at least as good as } \mathbf{x}^j: \mathbf{x}^j \precsim \mathbf{x}^i\\
+    \text{(2): } \text{Is } \mathbf{x}^j \text{ at least as good as } \mathbf{x}^i: \mathbf{x}^i \precsim \mathbf{x}^j\\
     \text{(3): } \text{Don't know }\\
   \end{gathered}
-\end{align}
+\end{aligned}
 $$
 
 The above responses are not mutually exclusive. An individual who checks both (1) and (2) is indifferent between bundle $i$ and $j$, and an individual who checks either (1) or (2) only has strict preferences.
 
 ### Complete, transitive, and monotonic binary relations
 
-Now we add some order to the potentially complex world of preferences by imposing restrictions on what answers a typical/normal/rational individual would provide that would be amenable to economic analysis. Three of the standard restrictions (axioms) are the that binary relations are complete, transitive, and strictly monotonic.
+Now we add some order to the potentially complex world of preferences by imposing restrictions on what answers a typical/normal/rational individual would provide that would be amenable to economic analysis. Three of the standard restrictions (axioms) are that binary relations are complete, transitive, and monotonic.
 
 Preference relations are **complete**:
 
-- Can not choose "Don't know".
+- Cannot choose "Don't know".
 - Only $3^3=27$ possible sets of answers remain.
 - For any two bundles $\mathbf{x}^i$ and $\mathbf{x}^j$, either $\mathbf{x}^j \precsim \mathbf{x}^i$ or $\mathbf{x}^i \precsim \mathbf{x}^j$ (or both, which implies indifference).
 
 Preference relations are **transitive**:
 
-- line bundles up in a preference queue, if $\mathbf{x}^j \precsim \mathbf{x}^i$ and $\mathbf{x}^i \precsim \mathbf{x}^k$, then $\mathbf{x}^j \precsim \mathbf{x}^k$.
-- The transitivity is over strict preference, indifference, and mixed preference-indifference as well: 
+- We can line the bundles up in a preference queue: if $\mathbf{x}^j \precsim \mathbf{x}^i$ and $\mathbf{x}^i \precsim \mathbf{x}^k$, then $\mathbf{x}^j \precsim \mathbf{x}^k$.
+- Transitivity applies to strict preference, indifference, and mixed preference-indifference as well:
 - Strict preference: if $\mathbf{x}^j \prec \mathbf{x}^i$ and $\mathbf{x}^i \prec \mathbf{x}^k$, then $\mathbf{x}^j \prec \mathbf{x}^k$.
 - Indifference: if $\mathbf{x}^j \sim \mathbf{x}^i$ and $\mathbf{x}^i \sim \mathbf{x}^k$, then $\mathbf{x}^j \sim \mathbf{x}^k$.
 - Mixed preference-indifference: if $\mathbf{x}^j \prec \mathbf{x}^i$ and $\mathbf{x}^i \sim \mathbf{x}^k$, then $\mathbf{x}^j \prec \mathbf{x}^k$; or if $\mathbf{x}^j \sim \mathbf{x}^i$ and $\mathbf{x}^i \prec \mathbf{x}^k$, then $\mathbf{x}^j \prec \mathbf{x}^k$.
 
-Preference relations are **strictly monotonic**:
+Preference relations are **monotonic**:
 
-- Bundles with more are higher up in queue.
-- If $\mathbf{x}^j \le \mathbf{x}^i$ then $\mathbf{x}^j \precsim \mathbf{x}^i$, note that if one element of bundle is larger but other elements are the same, might still be indifferent across bundles if inputs are fully complementary.
-- If $\mathbf{x}^j \ll \mathbf{x}^i$ then $\mathbf{x}^j \prec \mathbf{x}^i$.
+- Bundles with more of every good are weakly preferred.
+- If $\mathbf{x}^j \le \mathbf{x}^i$ then $\mathbf{x}^j \precsim \mathbf{x}^i$. If one element of a bundle is larger while the other elements are the same, the bundles might still be indifferent if goods are fully complementary.
+
+Preference relations are **strictly monotonic** if:
+
+- If $\mathbf{x}^j \le \mathbf{x}^i$ and $\mathbf{x}^j \ne \mathbf{x}^i$, then $\mathbf{x}^j \prec \mathbf{x}^i$.
+- Strict monotonicity implies monotonicity; if the bundles are identical, they are indifferent by reflexivity.
 
 How do the three restrictions impact the numbers of potential responses?
 
 1. We begin with $4^3=64$ potential survey responses.
 2. *Completeness* reduces our possible survey responses to $3^3 = 27$.
-3. *Transitivity* reduces our responses as well. The first two questions have 3 possible answers, but the answer to the third question is determined by transitivity, leaving us with $3^2 = 9$ possible answer.
+3. *Transitivity* reduces our responses as well. There are 13 complete and transitive preference orderings over three bundles: 6 strict rankings, 6 orderings in which exactly two bundles are indifferent and the third is either better or worse, and 1 ordering in which all three bundles are indifferent.
 4. Finally, because $x^{1}_1 < x^{2}_1 < x^{3}_1$ and $x^{1}_2 < x^{3}_2 < x^{2}_2$, we have $\mathbf{x}^1 \ll \mathbf{x}^2$ and $\mathbf{x}^1 \ll \mathbf{x}^3$. Given these inequalities, *strict monotonicity* tells us that the three sets of responses that satisfy completeness, transitivity, and monotonicity are:
 
 $$
-\begin{align}
+\begin{aligned}
   \begin{gathered}
     \text{(1): } \mathbf{x}^1 \prec \mathbf{x}^2, \mathbf{x}^2 \prec \mathbf{x}^3, \mathbf{x}^1 \prec \mathbf{x}^3\\
     \text{(2): } \mathbf{x}^1 \prec \mathbf{x}^2, \mathbf{x}^2 \sim  \mathbf{x}^3, \mathbf{x}^1 \prec \mathbf{x}^3\\
     \text{(3): } \mathbf{x}^1 \prec \mathbf{x}^2, \mathbf{x}^2 \succ \mathbf{x}^3, \mathbf{x}^1 \prec \mathbf{x}^3\\
   \end{gathered}
-\end{align}
+\end{aligned}
 $$
 
-If we want to test whether individuals' preferences satisfy these axioms, we can see if all respondents' answers fall into one of the three categories above, and none of the other 61 possible answers. If we believe the axioms hold, the theory would be helping us to eliminate many potential questions/answers, and the survey designer can pose one question and ask about only relative preference between bundle $\mathbf{x}^2$ and $\mathbf{x}^3$.
-
-*Section corrections thanks to*:
-
-- Yalin Liu, 2025-10-23 11:42:13
+If we want to test whether individuals' preferences satisfy these axioms, we can see if all respondents' answers fall into one of the three categories above, and none of the other 61 possible answers. If we believe the axioms hold, the theory helps us eliminate many potential questions and answers, and the survey designer can ask only one question about the relative preference between bundles $\mathbf{x}^2$ and $\mathbf{x}^3$.
 
 ### Continuum of possible bundles
 
@@ -153,32 +149,34 @@ Rather than considering only 3 possible bundles, within the two dimensional cons
 
 With *completeness*, there is a clear ordering of all bundles in the consumption set compared to each bundle $\mathbf{x}$. With *transitivity*, the ordering is consistent across all bundles. With *strict monotonicity*, any bundle that has more of both goods is strictly preferred to any bundle with less of both goods.
 
-With a continuum of bundles, we add an Axiom of *continuity* to ensure that small changes in bundles do not lead to large jumps in preference ordering. Continuity ensures that the sets $\{\mathbf{x} : \mathbf{x} \precsim \mathbf{x}^i\}$ and $\{\mathbf{x} : \mathbf{x}^i \precsim \mathbf{x}\}$ are closed for any bundle $\mathbf{x}^i$. This avoids "sudden preference reversals". With a continuum of bundles, we can also consider weaker and strong restrictions on the curvature relating to the monotonicity axiom:
+With a continuum of bundles, we add an axiom of *continuity* to ensure that small changes in bundles do not lead to large jumps in preference ordering. Continuity ensures that the sets $\{\mathbf{x} : \mathbf{x} \precsim \mathbf{x}^i\}$ and $\{\mathbf{x} : \mathbf{x}^i \precsim \mathbf{x}\}$ are closed for any bundle $\mathbf{x}^i$. This avoids "sudden preference reversals". With a continuum of bundles, we can also consider restrictions on preferences beyond local nonsatiation. These restrictions are not a single hierarchy: strict monotonicity implies local nonsatiation, but convexity is independent of monotonicity; it neither follows from nor implies monotonicity.
 
 Level 1, **local non-satiation**:
 
-- For any bundle $\mathbf{x}$, there exists another bundle $\mathbf{y}$ that is arbitrarily close to $\mathbf{x}$ such that $\mathbf{y} \succ \mathbf{x}$.
+- For every $\epsilon > 0$, there is a bundle $\mathbf{y}$ within distance $\epsilon$ of $\mathbf{x}$ such that $\mathbf{y} \succ \mathbf{x}$.
 - Bundle $\mathbf{y}$ can have more of one good and less of another good.
-- Strict monotonicity implies local non-satiation, but local non-satiation is a weaker, more general assumption than strict monotonicity. Under local non-satiation, quadratic utility for example can be allowed, where there is a "bliss point" beyond which more of both goods is not preferred. Strict monotonicity assumes that more is always better, but for many consumption goods, that might not be the case.
+- Strict monotonicity implies local non-satiation, but local non-satiation is a weaker, more general assumption than strict monotonicity. Some quadratic utility functions that are not strictly monotonic can satisfy local non-satiation if there is always a nearby preferred bundle. However, a utility function with a bliss point, where no nearby bundle is preferred, does not satisfy local non-satiation. Strict monotonicity assumes that more is always better, but for many consumption goods, that might not be the case.
 
-Level 2, **strict monotonicity**:
+Level 2, **monotonicity and strict monotonicity**:
 
 - If $\mathbf{x}^j \le \mathbf{x}^i$ then $\mathbf{x}^j \precsim \mathbf{x}^i$.
-- If $\mathbf{x}^j \ll \mathbf{x}^i$ then $\mathbf{x}^j \prec \mathbf{x}^i$.
+- If $\mathbf{x}^j \le \mathbf{x}^i$ and $\mathbf{x}^j \ne \mathbf{x}^i$, then $\mathbf{x}^j \prec \mathbf{x}^i$ under strict monotonicity.
 
-Level 3, **convexity**:
+Additional restriction, **convexity**:
 
-- If $\mathbf{x}^i \succsim \mathbf{x}^j$, then for any $\alpha \in [0,1]$, the convex combination $\alpha \mathbf{x}^i + (1-\alpha) \mathbf{x}^j \succsim \mathbf{x}^j$.
+- If $\mathbf{x}^j \precsim \mathbf{x}^i$, then for any $\alpha \in [0,1]$, the convex combination $\alpha \mathbf{x}^i + (1-\alpha) \mathbf{x}^j$ is weakly preferred to $\mathbf{x}^j$.
 - Given binary preference over two bundles, convexity provides preference ordering over the continuum of bundles along the line segment connecting the two bundles.
-- This imposes more curvature restricts on preferences than strict monotonicity, illustrated graphically below. Suppose $\mathbf{x}^i = (2,1)$ and $\mathbf{x}^j = (1,2)$, and we know that $\mathbf{x}^i \sim \mathbf{x}^j$. Strict monotonicity tells us that a bundle of $(2.01,2.01)$ would be preferred to either $\mathbf{x}^i$ or $\mathbf{x}^j$ (Green area), so the indifference curve between $\mathbf{x}^i$ and $\mathbf{x}^j$ must only include bundles that have less than 2 of both goods (indifference can not cross into the green area). But we don't know if the indifference curve is convex or concave (with respect to the origin), so both the red dashed concave indifference curve and the solid green convex indifference curve are possible. However, if we impose convexity, only the green convex indifference curve is possible. If the dashed red concave indifference curve represented preference, by strict monotonicity, bundles along the dashed red line would be strictly preferred to bundles along the solid black line segment between $\mathbf{x}^i$ and $\mathbf{x}^j$. However, convexity requires that bundles along the solid black line segment be at least as preferred as either $\mathbf{x}^i$ or $\mathbf{x}^j$, which leads to a contradiction.
+- Convexity is a separate restriction on preference curvature. The example below illustrates how it restricts the shape of indifference curves. Suppose $\mathbf{x}^i = (2,1)$ and $\mathbf{x}^j = (1,2)$, and we know that $\mathbf{x}^i \sim \mathbf{x}^j$. Strict monotonicity tells us that, except at the two endpoint bundles, points in the shaded regions are strictly preferred to at least one of $\mathbf{x}^i$ and $\mathbf{x}^j$, and bundles in the green region are strictly preferred to both. The indifference curve through $\mathbf{x}^i$ and $\mathbf{x}^j$ cannot enter either of the regions where a bundle is strictly preferred to one of these two bundles. Without convexity, both the red dashed indifference curve and the solid green indifference curve are possible. However, if we impose convexity, the red dashed curve is not possible. It lies above the solid black line segment, so by strict monotonicity bundles along the dashed red line would be strictly preferred to the corresponding bundles along that segment. But convexity requires bundles along the solid black line segment to be at least as preferred as either $\mathbf{x}^i$ or $\mathbf{x}^j$, which leads to a contradiction.
 
 ![binary_relations_b](_img/binary_preference_relations_b.png)
 
-```python
+```{python}
+#| echo: false
+#| eval: false
 # AI prompt
 # Draw the following:
 # 1. Two points in R^2 space: x^i = (2,1) and x^j = (1,2)
-# 2. Shade in the rectangle that is to the top left of (2,2), label this area as the "preferred to x^i and x^j by strict monotonicity"
+# 2. Shade the upper contour regions of the two bundles using strict monotonicity.
 # 3. Draw a concave indifference curve between x^i and x^j, label it as "concave indifference curve", draw this line within the box defined by (1,1) and (2,2), and label this as indifference allowed by strict monotonicity but rejected by convexity.
 # 4. Draw a convex indifference curve between x^i and x^j, label it as "convex indifference curve", draw this line within the box defined by (1,1) and (2,2), label this as indifference allowed by both strict monotonicity and convexity.
 # 5. Draw a straight line between x^i and x^j, label this as $\alpha \mathbf{x}^i + (1-\alpha) \mathbf{x}^j$
@@ -215,12 +213,8 @@ ax.text(2.7, 1.3, 'Preferred to $\\mathbf{x}^i$\nby strict monotonicity',
 ax.plot([xi[0], xj[0]], [xi[1], xj[1]], 'k-', linewidth=2, alpha=0.7)
 ax.text(1.5, 1.3, '$\\alpha \\mathbf{x}^i + (1-\\alpha) \\mathbf{x}^j$', fontsize=11, ha='center', rotation=45)
 
-# Draw concave indifference curve (bowing away from origin)
+# Draw an indifference curve that is not consistent with convex preferences.
 t = np.linspace(0, 1, 100)
-# Parametric curve that's concave to origin
-x_concave = 1 + t + 0.3 * np.sin(np.pi * t)
-y_concave = 2 - t + 0.3 * np.sin(np.pi * t)
-# Ensure it passes through the points
 x_concave = 1 + t * (xi[0] - xj[0]) + 0.2 * np.sin(np.pi * t)
 y_concave = 2 + t * (xi[1] - xj[1]) + 0.2 * np.sin(np.pi * t)
 ax.plot(x_concave, y_concave, 'r--', linewidth=2, alpha=0.8)

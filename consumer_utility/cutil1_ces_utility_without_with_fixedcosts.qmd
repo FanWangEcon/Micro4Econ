@@ -1,300 +1,125 @@
-## Constant elasticity of substitution utility function without and with fixed costs
+## CES utility with and without fixed costs
 
-```{python}
-import numpy as np
-```
+The CES first-order conditions are the same as those derived for production
+in [CES production theory](../producer_curvature/overview.html#constant-elasticity-of-substitution-between-inputs).
+Here the CES aggregator describes consumption, so its marginal utilities
+determine budget shares.
 
-### Utility maximization (CRS) with three inputs
+### Utility maximization without fixed costs
 
-In this section, we will solve the utility maximization problem with multiple consumption goods given a constant elasticity of substitution utility function with constant returns to scale.
-
-Let $X$, $Y$, and $Z$ be three inputs. $p_x$, $p_y$, and $p_z$ are the prices of these inputs. Let $Q$ be the output requirement, $A$ be aggregate productivity, $\frac{1}{1-\rho}$ be the elasticity of substitution across the inputs, and $\alpha_x$, $\alpha_y$, and $\alpha_z=1-\alpha_x-\alpha_y$ be the relative productivity of the three inputs.
-
-This problem has analytical solutions.
-
-First, we write down the problem where we choose how much of goods $x$, $y$, and $z$ to purchase jointly to maximize overall utility, given resource constraint $W$. Note that in the equation below, the $\frac{1}{\rho}$ power has no impact on choices. 
-
-$$
-\begin{gathered}
-\max_{x, y, z}
-\left(
-  \alpha_x X^{\rho} +
-  \alpha_y Y^{\rho} +
-  \alpha_z Z^{\rho}
-\right)^{\frac{1}{\rho}}\\
-\text{s.t., }
-W = p_x X + p_y Y + p_z Z
-\end{gathered}
-$$
-
-Second, we write down the Lagrangian. Optimization with the Lagrangian has, in addition to the original choice variables, a Lagrange multiplier $\lambda$ that captures the marginal value of relaxing the resource constraint.
-
-$$
-\mathcal{L}\left(X, Y, Z, \lambda \right) =
-\left(
-  \alpha_x X^{\rho} +
-  \alpha_y Y^{\rho} +
-  \alpha_z Z^{\rho}
-\right)^{\frac{1}{\rho}} - 
-\lambda \left(
-p_x X + p_y Y + p_z Z - W
-\right)
-$$
-
-Third, we take derivatives. Note that $\frac{1}{\rho}-1=\frac{1-\rho}{\rho}$.
+For goods $i=1,\ldots,N$, assume positive prices $p_i$ and resources $W>0$, and let
 
 $$
 \begin{aligned}
-\frac{\partial\mathcal{L}}{\partial X} &=
-\frac{1}{\rho}u(X,Y,Z)^{1-\rho}\cdot \left(\alpha_x\rho X^{\rho-1}\right) - \lambda \cdot p_x \\
-\frac{\partial\mathcal{L}}{\partial Y} &=
-\frac{1}{\rho}u(X,Y,Z)^{1-\rho}\cdot \left(\alpha_y\rho Y^{\rho-1}\right) - \lambda \cdot p_y \\
-\frac{\partial\mathcal{L}}{\partial Z} &=
-\frac{1}{\rho}u(X,Y,Z)^{1-\rho}\cdot \left(\alpha_z\rho Z^{\rho-1}\right) - \lambda \cdot p_z \\
-\frac{\partial \mathcal{L}}{\partial \lambda} &= W - p_x X - p_y Y - p_z Z \\
+\max_{\mathbf X\ge0}\quad
+&U(\mathbf X)=\left(\sum_{i=1}^N \alpha_i X_i^\rho\right)^{1/\rho}\\
+\text{s.t.}\quad
+&\sum_{i=1}^N p_iX_i\le W,\qquad
+\alpha_i>0,\quad \sum_i\alpha_i=1,\quad 0<\rho<1.
 \end{aligned}
 $$
 
-Fourth, at optimal choices, the derivatives are equal to zero.
+We focus on $0<\rho<1$ so the CES aggregator is concave and zero
+consumption of an excluded good is well defined in the fixed-cost choices
+below. The elasticity of substitution is $\sigma=1/(1-\rho)>1$. At an
+interior optimum, equating marginal utility per dollar across goods gives
 
 $$
-\begin{aligned}
-\lambda &= \frac{1}{p_x} u(X,Y,Z)^{1-\rho}\cdot \left(\alpha_x X^{\rho-1}\right)\\
-\lambda &= \frac{1}{p_y} u(X,Y,Z)^{1-\rho}\cdot \left(\alpha_y Y^{\rho-1}\right)\\
-\lambda &= \frac{1}{p_z} u(X,Y,Z)^{1-\rho}\cdot \left(\alpha_z Z^{\rho-1}\right)\\
-W &= p_x X + p_y Y + p_z Z \\
-\end{aligned}
+\frac{\alpha_iX_i^{\rho-1}}{p_i}
+=\frac{\alpha_jX_j^{\rho-1}}{p_j},
+\qquad
+\frac{X_i}{X_j}
+=\left(\frac{p_j}{p_i}\frac{\alpha_i}{\alpha_j}\right)^\sigma.
 $$
 
-Fifth, we combine the first and the second, as well as the first and the third equations together.
+Define $\omega_i=\alpha_i^\sigma p_i^{1-\sigma}$. The resulting
+expenditure shares and Marshallian demands are
 
 $$
-\begin{aligned}
-\frac{1}{p_x} u(X,Y,Z)^{1-\rho}\cdot
-\left(\alpha_x X^{\rho-1}\right) &= \frac{1}{p_y} u(X,Y,Z)^{1-\rho}\cdot
-\left(\alpha_y Y^{\rho-1}\right)\\
-\frac{1}{p_x} u(X,Y,Z)^{1-\rho}\cdot
-\left(\alpha_x X^{\rho-1}\right) &= \frac{1}{p_z} u(X,Y,Z)^{1-\rho}\cdot
-\left(\alpha_z Z^{\rho-1}\right)\\
-W &= p_x X + p_y Y + p_z Z \\
-\end{aligned}
+\frac{p_iX_i^\ast}{W}
+=\frac{\omega_i}{\sum_j\omega_j},
+\qquad
+X_i^\ast
+=\frac{W\,\alpha_i^\sigma p_i^{-\sigma}}
+{\sum_j\alpha_j^\sigma p_j^{1-\sigma}}.
 $$
 
-Sixth, we simplify the optimality conditions above to cancel out duplicative terms.
+Thus, at fixed prices and for a fixed set of goods, CES expenditure shares
+do not depend on resources. Equivalently, the CES price index and indirect
+utility are
 
 $$
-\begin{aligned}
-\frac{p_y}{p_x} &=
-\frac{\alpha_y}{\alpha_x} \cdot
-\left(\frac{Y}{X}\right)^{\rho-1}\\
-\frac{p_z}{p_x} &=
-\frac{\alpha_z}{\alpha_x} \cdot
-\left(\frac{Z}{X}\right)^{\rho-1}\\
-W &= p_x X + p_y Y + p_z Z \\
-\end{aligned}
+P_{\mathrm{CES}}
+=\left(\sum_i\alpha_i^\sigma p_i^{1-\sigma}\right)^{1/(1-\sigma)},
+\qquad
+V(W,\mathbf p)=\frac{W}{P_{\mathrm{CES}}}.
 $$
 
-Seventh, we write optimal $Y$ and $Z$ choices as functions of $X$.
+### Fixed costs and discrete bundle choice
+
+Now let good $i$ have a fixed purchase cost $\psi_i\ge0$, paid only when
+$X_i>0$. For any nonempty subset of goods $S$, define
+$F_S=\sum_{i\in S}\psi_i$ and
 
 $$
-\begin{aligned}
-Y &=
-\left(\frac{p_x}{p_y} \cdot \frac{\alpha_y}{\alpha_x}\right)^{\frac{1}{1-\rho}}
-\cdot X\\
-Z &=
-\left(\frac{p_x}{p_z} \cdot \frac{\alpha_z}{\alpha_x}\right)^{\frac{1}{1-\rho}}
-\cdot X\\
-W &= p_x X + p_y Y + p_z Z \\
-\end{aligned}
+\max_{\mathbf X\ge0}
+\left(\sum_i\alpha_iX_i^\rho\right)^{1/\rho}
+\quad\text{s.t.}\quad
+\sum_i p_iX_i+\sum_i\psi_i\mathbb 1\{X_i>0\}\le W.
 $$
 
-Eighth, we eliminate $Y$ and $Z$ from the quantity constraint, and simplify the resulting equation as a function of $X$.
+Conditional on choosing the subset $S$ of goods to consume, define its
+CES price index as
 
 $$
-\begin{aligned}
-W &= p_x X +
-  p_y \cdot
-  \left(
-    \left(\frac{p_x}{p_y} \cdot \frac{\alpha_y}{\alpha_x}\right)^{\frac{1}{1-\rho}}
-    \cdot X
-  \right) +
-  p_z \cdot
-  \left(
-    \left(\frac{p_x}{p_z} \cdot \frac{\alpha_z}{\alpha_x}\right)^{\frac{1}{1-\rho}}
-    \cdot X
-  \right)\\
-W &= X\cdot\left(
-  p_x +
-  p_y\cdot
-    \left(\frac{p_x}{p_y} \cdot \frac{\alpha_y}{\alpha_x}\right)^{\frac{1}{1-\rho}} +
-  p_z\cdot
-    \left(\frac{p_x}{p_z} \cdot \frac{\alpha_z}{\alpha_x}\right)^{\frac{1}{1-\rho}}
-\right)
-\end{aligned}
+P_S=\left(\sum_{i\in S}\alpha_i^\sigma p_i^{1-\sigma}\right)^{1/(1-\sigma)}.
 $$
 
-Ninth, we have completed deriving the optimal consumption choice problem that maximized utility given resources $W$. $X^{\ast}\left(W, p_x, p_y, p_z\right)$ denotes the utility maximizing optimal amount of goods $X$ to purchase given prices and resources.
+If $W>F_S$, the best allocation conditional on buying exactly $S$ has value
 
 $$
-\begin{aligned}
-X^{\ast}\left(W, p_x, p_y, p_z\right)
- &= W\cdot
-\left(
-  p_x +
-  p_y\cdot
-    \left(\frac{p_x}{p_y} \cdot \frac{\alpha_y}{\alpha_x}\right)^{\frac{1}{1-\rho}} +
-  p_z\cdot
-    \left(\frac{p_x}{p_z} \cdot \frac{\alpha_z}{\alpha_x}\right)^{\frac{1}{1-\rho}}
-\right)^{-1}
-\end{aligned}
+V_S(W)=\frac{W-F_S}{P_S},
+\qquad
+\frac{p_iX_i^\ast}{W-F_S}
+=\frac{\alpha_i^\sigma p_i^{1-\sigma}}
+{\sum_{j\in S}\alpha_j^\sigma p_j^{1-\sigma}}
+\quad(i\in S).
 $$
 
-*Section corrections thanks to*:
+The consumer compares $V_S(W)$ over all feasible nonempty subsets $S$ and
+chooses the subset with the highest value. A subset with $W\le F_S$ is
+infeasible. This discrete comparison is the key change from the
+no-fixed-cost CES problem: each candidate has a different fixed outlay and
+a different variable-cost price index.
 
-- Yalin Liu, 2025-12-03 14:01:06
+For three goods $X,Y,Z$, with no fixed cost for $X$ and fixed costs
+$\psi_y,\psi_z$ for $Y,Z$, respectively, all seven nonempty subsets are
+potential candidates: $X$, $Y$, $Z$, $XY$, $XZ$, $YZ$, and $XYZ$. The
+formulas above apply to each subset, with its own fixed outlay and price
+index.
 
-### Utility maximization choices (CRS) with $N$ inputs
+### How the X expenditure share changes with resources
 
-Now, we generalize the solutions we derived above to the $N$ consumption goods CES utility maximization problem.
-
-Let $\left\{X_i\right\}_{i=1}^N$ be $N$ consumption goods, and $\left\{p_i\right\}_{i=1}^{N}$ are prices on these $N$ good. Let $W$ be budget available, $\rho$ is the elasticity of substitution across the goods, and $\left\{\alpha_i\right\}_{i=1}^N$ capture relative marginal utility of each good. We have the following optimal individual/household consumption demand equation:
-
-$$
-\begin{aligned}
-X_j^{\ast}\left(W, \left\{p_i\right\}_{i=1}^N\right)
- &= W\cdot
-\left(
-  \sum_{i=1}^{N}
-  p_i
-  \cdot
-    \left(
-      \frac{p_j}{p_i} \cdot \frac{\alpha_i}{\alpha_j}
-    \right)^{\frac{1}{1-\rho}}
-\right)^{-1}
-\end{aligned}
-$$
-
-This solution, importantly, shows a major problem with the CES utility maximization framework. While the level of $X_j^{\ast}$ is a function of $W$, the overall resources, but the relation is linear. This means as the level of $W$ changes, relative allocations across the different consumption goods stays invariant. This means, if when I have 10k in income, I spend 10 percent on food, I will continue to spend the same portion on food even if I have 100k or 1 million in income.
-
-### Marginal value of additional resources
-
-What is the utility given optimal choices? And what is the marginal value from gaining additional units of $W$? First, we write down the objective of the maximization problem, given optimal choices.
+For a selected subset $S$ containing $X$, its share of total resources spent
+on $X$ is
 
 $$
-\begin{aligned}
-V^{\ast}\left(
-  W, \left\{p_i\right\}_{i=1}^N
-\right) =& \left(
-\sum_{j=1}^{N}
-\alpha_j \cdot 
-\left(X_j^{\ast}\left(W, \left\{p_i\right\}_{i=1}^N\right)
-\right)^{\rho}
-\right)^{\frac{1}{\rho}}\\
-=& \left(
-\sum_{j=1}^{N}
-\alpha_j \cdot W^{\rho} \cdot
-\left(
-  \sum_{i=1}^{N}
-  p_i
-  \cdot
-    \left(
-        \frac{p_j}{p_i} \cdot \frac{\alpha_i}{\alpha_j}
-      \right)^{\frac{1}{1-\rho}}
-\right)^{-\rho}
-\right)^{\frac{1}{\rho}}\\
-=& W \cdot
-\left(\sum_{j=1}^{N}
-\alpha_j \cdot
-\left(
-  \sum_{i=1}^{N}
-  p_i
-  \cdot
-    \left(
-      \frac{p_j}{p_i} \cdot \frac{\alpha_i}{\alpha_j}
-    \right)^{\frac{1}{1-\rho}}
-\right)^{-\rho}
-\right)^{\frac{1}{\rho}}\\
-\end{aligned}
+\frac{p_xX^\ast}{W}
+=
+\frac{\alpha_x^\sigma p_x^{1-\sigma}}
+{\sum_{j\in S}\alpha_j^\sigma p_j^{1-\sigma}}
+\cdot\frac{W-F_S}{W}.
 $$
 
-Second, take derivative of the value function with respect to $W$, we have the following expression that is constant in $W$. 
+When $F_S=0$, this is constant in $W$, as in standard CES. With a positive
+fixed outlay, the share varies smoothly within a bundle regime because the
+fixed cost is a changing fraction of total resources; it can jump when the
+chosen bundle changes. The bundle-choice indicator is stepwise, but the
+expenditure share itself is not generally a decreasing step function.
 
-$$
-\begin{aligned}
-\text{MVofW} = \frac{\partial \text{V}^{\ast}(W)}{\partial W} =&
-\left(\sum_{j=1}^{N}
-\alpha_j \cdot
-\left(
-  \sum_{i=1}^{N}
-  p_i
-  \cdot
-    \left(
-      \frac{p_j}{p_i} \cdot \frac{\alpha_i}{\alpha_j}
-    \right)^{\frac{1}{1-\rho}}
-\right)^{-\rho}
-\right)^{\frac{1}{\rho}}\\
-\end{aligned}
-$$
+The figure uses $\rho=0.5$, equal prices, weights
+$(\alpha_x,\alpha_y,\alpha_z)=(0.5,0.3,0.2)$, and fixed costs
+$(\psi_y,\psi_z)=(2,15)$. It compares all subsets and plots the X share of
+total resources alongside the selected bundle.
 
-The formulation above could be useful if we nest this $N$ goods problem inside a larger CES-aggregation problem. Perhaps what we just solved for aggregates over food items, and there is a larger aggregator over food, hardwares, and service purchases. In this setting, $V$ could be interprted as the food aggregator, and we can find the aggregate price for getting another unit of $V$ to be used for solving the higher aggregation problem.
-
-### Fixed costs of purchase and consumption bundle alternatives
-
-In the benchmark problem above, each consumption good carries a variable cost, its price. But often, there are fixed costs associated with different consumption goods as well. For example, if one good is consumption in Paris, there could be a fixed cost of traveling to Paris first. Let $\psi_k$ be the consumption $k$-specific fixed cost, we have:
-
-$$
-\begin{gathered}
-\max_{x, y, z}
-\left(
-  \alpha_x X^{\rho} +
-  \alpha_y Y^{\rho} +
-  \alpha_z Z^{\rho}
-\right)^{\frac{1}{\rho}}\\
-\text{s.t., }
-W = p_x X + p_y Y + p_z Z 
-+ \psi_y  \mathbb{1}\left\{Y>0\right\}
-+ \psi_z  \mathbb{1}\left\{Z>0\right\}
-\end{gathered}
-$$
-
-The problem is very similar to before, except now that if one is to consume $Y$ and $Z$ in positive values, resource available becomes $\widehat{W} = W - \psi_y - \psi_z$.
-
-Given these fixed costs, the individual/household will compare among the discrete alternatives of purchasing only one, a subset, or all goods. Resources might be limited and it is not possible to afford to pay the fixed costs for getting some goods (e.g., the ticket to Paris). Given each alternative, we solve the problem as before for the subset of goods considered and with the adjustments in $\widehat{W}$ depending on which subset of consumption goods are non-zero.
-
-One of the alternatives is to purchase only one good, good $x$. In the case, the utility and value function for this alternative becomes, for $\rho \ge 0$:
-
-$$
-\begin{aligned}
-  \alpha_x^{\frac{1}{\rho}}\cdot \left(\frac{W}{p_x}\right)
-\end{aligned}
-$$
-
-Importantly, when $\rho >0$, the marginal utility of additional resources is $\frac{\alpha_i^{\frac{1}{\rho}}}{p_i}$. If we are dealing with $\rho < 0$, all consumption inputs must be positive. If we observe that a subset of choices are positive, and others are zero, the elasticity of substitution across goods must be greater than or equal to 1 $\rho \ge 0$. When the elasticity of substitution across goods is less than 1, all goods must be positive for utility to be defined.
-
-Specifically, the value value with two fixed costs is the max over comparing four value functions when only a subset of goods are purchased:
-
-$$
-\begin{align}
-V^{\ast, \text{fixed-costs}}\left(
-  W, p_x, p_y, p_z, \psi_y, \psi_z
- \right) 
-= \max \left(  
-  \begin{array}{c}
-  V^{\ast}\left(
-      W - \psi_y -\psi_z, p_x, p_y, p_z
-    \right), \\
-  V^{\ast}\left(
-      W - \psi_z, p_x, p_z
-    \right), \\
-  V^{\ast}\left(
-      W - \psi_y, p_x, p_y
-    \right), \\
-  \alpha_x^{\frac{1}{\rho}}\cdot \left(\frac{W}{p_x}\right)
-  \end{array}
-  \right) \\
-\end{align}
-$$
-
-Note that we are using the same $V^{\ast}\left(W, \left\{p_i\right\}_{i=1}^N \right)$ solution structure three times, finding the values when all three inputs, or only two of the three inputs are chosen. We compare these results to the value from only choosing the purchase input $X$. As stated, this is the solution only if $W>\psi_y + \psi_z$, when resources are less than fixed costs, the unaffordable alternatives are eliminated from the set of values within the max operator on the right. 
-
-An interesting aspect of the problem is that, as we noted, under standard CES utility maximization, the optimal share of resources used to purchase each consumption good is invariant to the overall resource level $W$. But with our fixed costs, the individual/household could be buying less shares of good $X$ as overall resources increase and the fixed costs become something the individual/household is wiling to pay for. So for some levels of income, perhaps all resources go to buying goods $X$, then the share spent on $X$ is lowered as income is split between $X$ and $Y$, and eventually, between $X$, $Y$, and $Z$. Within each increasing band of income, post-fixed costs, the share of resources spend on each consumption good would still be invariant.
+![X's share of total resources and the selected CES bundle as resources increase. The share varies within each bundle regime and drops when a new bundle is selected.](./_img/fixed_cost_ces_x_share.png){#fig-fixed-cost-ces-x-share}

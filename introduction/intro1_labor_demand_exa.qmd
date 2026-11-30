@@ -1,14 +1,6 @@
 ## Labor demand examples
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
-We outline three models of labor demand here. In the first example, there is a single type of worker: all workers are perfectly substitutable with equal relative productivity. In the second example, we assume that the elasticity of substitution across workers is constant and equal to 1 (Cobb-Douglas). In the third example, we allow for $m$ types of workers, flexible constant elasticity of substitution, fixed costs of hiring each type of worker, and non-continuous and bounded labor choice set. 
+We outline three models of labor demand here. In the first example, there is a single type of worker: all workers are perfectly substitutable with equal relative productivity. In the second example, we assume the Cobb-Douglas production function. In the third example, we allow for $m$ types of workers, flexible constant elasticity of substitution across workers, fixed costs of hiring each type of worker, and non-continuous and bounded labor choice set. 
 
 ### Profit functions
 
@@ -22,7 +14,7 @@ $$
 \end{aligned}
 $$
 
-Second, we now have $n_1$, and $n_2$, two types of differentiated workers, perhaps local workers in Houston 3rd Ward and ($n_1$) and outsourced workers $n_2$, with wages $w_1$ and $w_2$ for per unit of labor input. 
+Second, we now have $n_1$ and $n_2$, two types of differentiated workers, perhaps local workers in Houston 3rd Ward ($n_1$) and outsourced workers ($n_2$), with wages $w_1$ and $w_2$ for per unit of labor input. 
 
 $$
 \begin{aligned}
@@ -42,11 +34,13 @@ $$
 \end{aligned} 
 $$
 
-We have have three models of labor demand with increasing complexity. a
+We have three models of labor demand with increasing complexity.
 
-### Profit maximization problem
+### Profit maximization problem and choice set
 
-Given the profit functions defined, we now set up the profit maximization problem. We have, from the first problem:
+To set up a profit maximization problem, the output/production function and the wages/costs are not sufficient. We also need to specify the choice set and potential constraints.
+
+Given the profit functions defined, we now set up the profit maximization problem and specify the constrained choice set. We have, from the first problem:
 
 $$
 \begin{aligned}
@@ -62,23 +56,33 @@ $$
 \end{aligned} 
 $$
 
-From the $m$ input CES problem, we have:
+From the $m$ input problem, we have:
 
 $$
 \begin{gathered}
     \max\thinspace\thinspace
     \pi\left(\left\{n_i\right\}_{i=1}^m\right)\\
-     \text{and } n_i \in \left[0, \bar{n}_i\right] \text{ for all } i 
+    n_i \ge 0  \text{ for } i = 1, 2, \ldots, m 
 \end{gathered} 
 $$
 
-In this third case, the first input is discrete (the first type of workers can only be hired in discrete levels), and the other types of workers can be hired continuous but up to some input $i$-specific bound.
+The $m$ input problem could be more complicated:
 
-### Solving the labor demand problem
+$$
+\begin{gathered}
+    \max\thinspace\thinspace
+    \pi\left(\left\{n_i\right\}_{i=1}^m\right)\\
+     \text{and } n_1 \in \left\{0, 1, \ldots, \bar{n}_1\right\} \text{ and } n_i \in \left[0, \bar{n}_i\right] \text{ for } i = 2, \ldots, m 
+\end{gathered} 
+$$
 
-We solve for labor demand from the Cobb-Douglas case (second case) above. Note that critically, labor demand for each type of labor input is a function of both prices. So we arrive at a 3-d visualization, where the x and y axis are $w_1$ and $w_2$, and the z axis captures labor demand for $n_1$ or labor demand for $n_2$.
+In this case, the first input is discrete (the first type of workers can only be hired in discrete levels), and the other types of workers can be hired continuous but up to some input $i$-specific bound.
 
-We have, from first order optimality conditions, two equations with two unknowns:
+### Solving the labor demand problem (interior solution)
+
+We solve for labor demand from the Cobb-Douglas case (second case) above. Assume $p,A,w_1,w_2>0$, $\alpha_1,\alpha_2>0$, and $\alpha_1+\alpha_2<1$ so that a finite interior optimum exists. Labor demand for each type of labor input is a function of both wages. We can visualize this in three dimensions, with wages on the horizontal axes and labor demand on the vertical axis.
+
+We have, from first order optimality conditions, two equations with two unknowns. Write $Y \equiv n_1^{\alpha_1}\cdot n_2^{\alpha_2}$ for the input aggregate, so that output is $A\cdot Y$:
 
 $$
 \begin{aligned}
@@ -107,11 +111,9 @@ $$
 \end{aligned}
 $$
 
-Note that when $\alpha_1 + \alpha_2=1$, solutions to the profit maximization problem is either to not produce, or indeterminate, or to produce infinitely, because we have both constant marginal cost and constant marginal revenue.
+Note that when $\alpha_1 + \alpha_2=1$, solutions to the profit maximization problem is to (1) not produce, or (2) indeterminate, or (3) to produce infinitely, because we have both constant marginal cost and constant marginal revenue.
 
-In the third problem with $m$ inputs and potential fixed costs for all inputs. To solve a problem like this, we need to consider cases. (1) First only consider the subset of inputs where $v_i=0$, and compute profit if all other inputs are zero; (2) Compare the profits from (1) to profits from solving the profit maximization problem after adding one input with $v_i>0$; (3) Now consider adding pairs of two inputs where $v_i>0$ .... compute profit at optimal choices in each case, and compare across cases to find optimal case. 
-
-### Wages and labor demand under Cobb-Douglas production
+#### Wages and labor demand under Cobb-Douglas production
 
 Note that when $\alpha_1 + \alpha_2 < 1$ and $\alpha_i >0$ for both $i$:
 
@@ -150,6 +152,16 @@ $$
 
 When the price of $w_2$ increases, the demand for $n_1$ decreases as well, because the two labor inputs are complementary under this production function. So the firm demands less of both types of labor inputs when prices increase
 
-*Section corrections thanks to*:
 
-- Yuchu Hou
+### Solving the labor demand problem, joint discrete and continuous
+
+In the third problem with $m$ inputs and potential fixed costs for all inputs. Suppose there are 5 inputs overall, 3 have no fixed costs associated with them, and 2 do. To solve a problem like this, we would need to consider cases. For example:
+
+1. First solve the optimization problem with the constraint that all inputs with fixed cost $v_i>0$ are set at zero, so we are only choosing optimally the three inputs where the fixed costs are zero in order to maximize profits. 
+2. For each of the two inputs with $v_i>0$, solve the profit maximization problem that adds that one input and keeps the other fixed-cost input at zero. Each of these problems chooses 4 inputs and includes that input's fixed cost.
+3. Now we include the fixed costs of both inputs with fixed costs into the profit equation, and maximize profits by choosing all 5 inputs.
+4. We compare the profits from (1), from each case in (2), and from (3). 
+
+Embedded in this solution idea above is that once a fixed cost is paid, it does not affect the conditional optimal quantity of that input, but it does affect profits. Fixed costs therefore turn the problem into a joint continuous and discrete choice problem. In this example, there are four input-use cases: one with 3 inputs, two with 4 inputs, and one with 5 inputs. Within each case, fixed-cost inputs designated as used must have positive quantities. If the earlier integer restriction on $n_1$ also applies, the feasible integer values of $n_1$ must be considered in each case.
+
+It is possible that (1) and (2) yield no output, meaning that a firm's production function is such that there needs to be positive inputs from all five inputs, otherwise no outputs can be produced. Then potentially, there is another discrete choice, which is to operate the firm or not. If it is the case that under (3), despite optimizing to maximize profits, the fixed costs are such that given optimal choices, profits are negative, the firm owner might decide to not operate the firm at all.

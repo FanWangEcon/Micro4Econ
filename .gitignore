@@ -12,6 +12,7 @@ _book_old/
 site_libs_old/
 _book_old2/
 .quarto_old2/
+_book_prev/
 
 # R artifacts
 .Rhistory
@@ -27,3 +28,5 @@ _fix_multiline_math.py
 _find_math.py
 
 **/*.quarto_ipynb
+__pycache__/
+*.pyc

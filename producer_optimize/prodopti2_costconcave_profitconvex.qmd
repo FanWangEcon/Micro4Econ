@@ -1,16 +1,8 @@
 ## Concavity of cost and convexity of profit functions
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### Cost function and concavity with respect to prices
 
-We begin with a discussion of the the cost function. Let $W\in R^N_{++}$ be the (column) vector of prices for $N$ inputs, let $X \in R^N_{+}$ be the (column) vector of input levels, let $q\in R_{++}$ be the output quantity required, and let $X^{\ast}(W, q)$ denote the (column) vector of optimal input levels. 
+We begin with a discussion of the cost function. Let $W\in R^N_{++}$ be the (column) vector of prices for $N$ inputs, let $X \in R^N_{+}$ be the (column) vector of input levels, let $q\in R_{++}$ be the output quantity required, and let $X^{\ast}(W, q)$ denote the (column) vector of optimal input levels.
 
 Solving the cost minimization problem given prices and quantity constraints, we arrive at:
 
@@ -18,23 +10,29 @@ $$
 \text{COST}\left(W, q\right) = X^{\ast}(W, q)' \cdot W
 $$
 
-If the cost function is concave with respect to $W$, that means, for any $\widehat{W}$ and $\widetilde{W}$, and for $\alpha \in [0,1]$:
+If the cost function is concave with respect to $W$, that means, for any $\widehat{W}$ and $\widetilde{W}$, and for $\alpha \in [0,1]$ with $W^{\alpha} = \alpha\cdot\widehat{W} + \left(1-\alpha\right)\cdot\widetilde{W}$, we have by definition of concavity:
 
 $$
-\begin{align}
+\begin{aligned}
 &\text{COST}\left(\alpha\cdot\widehat{W} + \left(1-\alpha\right)\cdot\widetilde{W}, q\right)\\
-=& X^{\ast}\left(\alpha\cdot\widehat{W} + \left(1-\alpha\right)\cdot\widetilde{W}, q\right)' \cdot \left(\alpha\cdot\widehat{W} + \left(1-\alpha\right)\cdot\widetilde{W}\right)\\
-\ge& \alpha\cdot\text{COST}\left(\widehat{W}, q\right) + 
-    \left(1-\alpha\right)\cdot\text{COST}\left(\widetilde{W}, q\right)\\
-=& \alpha\cdot X^{\ast}\left(\widehat{W}, q\right)' \cdot \widehat{W}
-+ \left(1-\alpha\right) \cdot X^{\ast}\left(\widetilde{W}, q\right)' \cdot \widetilde{W}
-    \\
-\end{align}
+=& X^{\ast}\left(W^{\alpha}, q\right)' \left(\alpha\cdot\widehat{W} + \left(1-\alpha\right)\cdot\widetilde{W}\right)\\
+% =& \alpha X^{\ast}\left(W^{\alpha}, q\right)'\widehat{W} + 
+% \left(1-\alpha\right) X^{\ast}\left(W^{\alpha}, q\right)'\widetilde{W}
+% \\
+\ge& 
+\alpha\cdot\text{COST}\left(\widehat{W}, q\right) + 
+    \left(1-\alpha\right)\cdot\text{COST}\left(\widetilde{W}, q\right).
+\end{aligned}
 $$
 
-To simplify notations, we define $W^{\alpha} = \alpha\cdot\widehat{W} + \left(1-\alpha\right)\cdot\widetilde{W}$.
+<!-- Note that above:
 
-### Price vector, cost minimizing optimal choices, and costs
+- From first line to the second line, we used the definition of the cost function
+- From the second line to the third line, we used the distributive property of matrix multiplication over addition.
+- From the third line to the fourth line, we use the definition of optimality of the cost-minimizing input choices: $X^{\ast}\left(\widehat{W}, q\right)$ minimizes the cost given $\widehat{W}$ and $q$, and $X^{\ast}\left(\widetilde{W}, q\right)$ minimizes the cost given $\widetilde{W}$ and $q$. Therefore, $X^{\ast}\left(\widehat{W}, q\right)' \widehat{W} \le X^{\ast}\left(W^{\alpha}, q\right)' \widehat{W}$ and $X^{\ast}\left(\widetilde{W}, q\right)' \widetilde{W} \le X^{\ast}\left(W^{\alpha}, q\right)' \widetilde{W}$. Hence, the sum of two terms is also less than or equal to the corresponding sum in the third line.
+- From the fourth line to the fifth line, we used the definition of the cost function again. -->
+
+### Visualize cost minimizing optimal choices, and costs
 
 To develop intuitions, draw the following graph:
 
@@ -49,32 +47,32 @@ Draw the second graph:
 2. Draw an Isoquant, corresponding to output $q$: $f(X)=q$.
 3. Note that for any $W$, the optimal choice for the cost minimization problem given $q$ must land somewhere along the isoquant.
 4. Given relative prices, draw points along the isoquant that correspond to the two pairs of price: $X^{\ast}\left(\widehat{W}, q\right)$ and $X^{\ast}\left(\widetilde{W}, q\right)$.
-5. Visualize should the $x^{\ast}\left(W^{\alpha}, q\right)$ go? 
+5. Visualize where $X^{\ast}\left(W^{\alpha}, q\right)$ goes. With a smooth, strictly convex isoquant and unique interior optima, it lies on the isoquant between $X^{\ast}\left(\widehat{W}, q\right)$ and $X^{\ast}\left(\widetilde{W}, q\right)$. Without these regularity assumptions, optimal choices can be nonunique or discontinuous.
 
-Finally, in the second graph, note that visually, $x^{\ast}\left(W^{\alpha}, q\right)$ is to the top-right of the relative price lines--corresponding to $\widehat{W}$ and $\widetilde{W}$--that are tangent to the isoquant at optimal choices $X^{\ast}\left(\widehat{W}, q\right)$ and $X^{\ast}\left(\widetilde{W}, q\right)$, respectively: This is true because, given $q$ and $W$, the total cost at the cost-minimizing optimal choice $X^{\ast}(W, q)$ must be less or equal to the total cost at any alternative $X$ where $f(X) = q$.
+In the second graph, note that given cost minimization, $x^{\ast}\left(W^{\alpha}, q\right)$ must be to the top-right of the relative price lines--corresponding to $\widehat{W}$ and $\widetilde{W}$--that are tangent to the isoquant at optimal choices $X^{\ast}\left(\widehat{W}, q\right)$ and $X^{\ast}\left(\widetilde{W}, q\right)$, respectively.
 
 ### Proof that the cost function is concave in prices
 
 First, we know that, by the definition of optimality, for any price $\overline{W}$, as discussed just now:
 
 $$
-X^{\ast}(W, q)' \cdot W \le X^{\ast}(\overline{W}, q) \cdot W
+X^{\ast}(W, q)' \cdot W \le X^{\ast}(\overline{W}, q)' \cdot W
 $$
 
 Second, given the linearity of the cost function, distributing terms, we have:
 
 $$
-\begin{align}
+\begin{aligned}
 & X^{\ast}\left(W^{\alpha}, q\right)' \cdot \left(\alpha\cdot\widehat{W} + \left(1-\alpha\right)\cdot\widetilde{W}\right)\\
 =& \alpha \cdot X^{\ast}\left(W^{\alpha}, q\right)' \cdot \widehat{W} 
 + (1-\alpha) \cdot X^{\ast}\left(W^{\alpha}, q\right)' \cdot \widetilde{W} 
-\end{align}
+\end{aligned}
 $$
 
 Third, combining one and two above and with the definition of concavity, we have:
 
 $$
-\begin{align}
+\begin{aligned}
 &\text{COST}\left(\alpha\cdot\widehat{W} + \left(1-\alpha\right)\cdot\widetilde{W}, q\right)\\
 =& \alpha \cdot X^{\ast}\left(W^{\alpha}, q\right)' \cdot \widehat{W} 
 + (1-\alpha) \cdot X^{\ast}\left(W^{\alpha}, q\right)' \cdot \widetilde{W}\\
@@ -82,7 +80,7 @@ $$
 + (1-\alpha) \cdot X^{\ast}\left(\widetilde{W}, q\right)' \cdot \widetilde{W}\\
 =&\alpha\cdot\text{COST}\left(\widehat{W}, q\right) + 
     \left(1-\alpha\right)\cdot\text{COST}\left(\widetilde{W}, q\right)\\
-\end{align}
+\end{aligned}
 $$
 
 Using the definition of optimality, we have now shown the cost function is concave in prices.
@@ -96,9 +94,9 @@ The profit function is convex in prices. The intuition and proof are symmetric a
 The profit function is defined as:
 
 $$
-\begin{align}
+\begin{aligned}
 \text{PROFIT}^{\ast}\left(P, W\right) =& P \cdot f\left(X^{\ast}(P, W)\right) - X^{\ast}(P, W)' \cdot W
-\end{align}
+\end{aligned}
 $$
 
 We combine the $P \in R^1_{++}$ and $W \in R^N_{++}$ into a single price vector $Z$, where $Z = \left[\begin{array}{c}P\\-W\end{array}\right]$. We can also combine the output quantity and input quantities into a single quantity vector $Y \in R^{N+1}_{+}$, where $Y = \left[\begin{array}{c}f(X)\\X\end{array}\right]$. The profit function can then be written as:
@@ -110,17 +108,17 @@ $$
 The profit function is convex in prices $Z$, meaning that for any $\widehat{Z}$ and $\widetilde{Z}$, and for $\alpha \in [0,1]$:
 
 $$
-\begin{align}
+\begin{aligned}
 &\text{PROFIT}^{\ast}\left(\alpha\cdot\widehat{Z} + \left(1-\alpha\right)\cdot\widetilde{Z}\right)
 \le \alpha\cdot\text{PROFIT}^{\ast}\left(\widehat{Z}\right) + 
     \left(1-\alpha\right)\cdot\text{PROFIT}^{\ast}\left(\widetilde{Z}\right)\\
-\end{align}
+\end{aligned}
 $$
 
 This is true because:
 
 $$
-\begin{align}
+\begin{aligned}
 &\text{PROFIT}^{\ast}\left(\alpha\cdot\widehat{Z} + \left(1-\alpha\right)\cdot\widetilde{Z}\right)\\
 =& Y^{\ast}\left(\alpha\cdot\widehat{Z} + \left(1-\alpha\right)\cdot\widetilde{Z}\right)' \cdot \left(\alpha\cdot\widehat{Z} + \left(1-\alpha\right)\cdot\widetilde{Z}\right)\\
 =& \alpha \cdot Y^{\ast}\left(\alpha\cdot\widehat{Z} + \left(1-\alpha\right)\cdot\widetilde{Z}\right)' \cdot \widehat{Z} + 
@@ -129,7 +127,7 @@ $$
     \left(1-\alpha\right)\cdot\text{PROFIT}^{\ast}\left(\widetilde{Z}\right)\\
 =& \alpha\cdot Y^{\ast}\left(\widehat{Z}\right)' \cdot \widehat{Z}
 + \left(1-\alpha\right) \cdot Y^{\ast}\left(\widetilde{Z}\right)' \cdot \widetilde{Z}\\  
-\end{align}
+\end{aligned}
 $$
 
 Given price vector $Z$, the optimal choice $Y^{\ast}(Z)$ must yield weakly higher profit than any alternative choice $\overline{Y}$. This establishes the inequality above, and thus the convexity of the profit function in prices.

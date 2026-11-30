@@ -1,9 +1,5 @@
 ## Nested Constant Elasticity of Substitution production function
 
-```{python}
-import numpy as np
-```
-
 ### The nested CES cost minimization problem
 
 We have the following production function with four inputs $x_1$, $x_2$, $y_1$ and $y_2$. There are three $\rho$ parameters $\rho_x$, $\rho_y$ and $\rho_o$ that correspond to inner-nest and outter nest elasticity of substitution between inputs. 
@@ -41,12 +37,12 @@ Y= Z \cdot
 \right)^\frac{1}{\rho_{o}}
 $$
 
-Note that we are assuming constant-returns to scale in a competitive setting, so firms do not make profits. We solve for expenditure minimization rather than profit maximization.
+Assume positive productivity and weights, positive input prices, and nonzero nest parameters below one. The zero-parameter Cobb-Douglas case requires appropriately normalized weights and is interpreted by a limit. With constant returns and free scaling, a competitive firm operating at a finite profit-maximizing scale earns zero profit; prices that yield positive profit per unit instead make the unconstrained profit problem unbounded. We therefore study cost minimization for a given output.
 
 A key object to consider is the marginal product of input (labor or capital). Taking derivative of output $Y$ with respect to input $x_1$, we have:
 
 $$
-\begin{align}
+\begin{aligned}
 \frac{\partial Y}{\partial x_1}= 
 \left(
 \begin{array}{c}
@@ -94,7 +90,7 @@ $$
   \right]
 \end{array}  
 \right)
-\end{align}
+\end{aligned}
 $$
 
 ### Relative quantities and relative prices
@@ -102,7 +98,7 @@ $$
 Examining the ratio of the marginal productivity of $Y$ with respect to $x_1$ and $x_2$, we have:
 
 $$
-\begin{align}
+\begin{aligned}
 \frac{\partial Y / \partial x_1}{\partial Y / \partial x_2}&= 
 \frac{\left[
   \left(
@@ -124,49 +120,49 @@ $$
 &= 
 \frac{\beta_{x_1} x_1^{\rho_x-1}}{\beta_{x_2} x_2^{\rho_x-1}}\\
 &=  \left(\frac{x_1}{x_2}\right)^{\rho_x - 1} \cdot \frac{\beta_{x_1}}{\beta_{x_2}}
-\end{align}
+\end{aligned}
 $$
 
 Taking log of the equation above, we have:
 
 $$
-\begin{align}
+\begin{aligned}
 \ln\left(\frac{\partial Y / \partial x_1}{\partial Y / \partial x_2}\right) 
 &= 
 \ln\left(\frac{\beta_{x_1}}{\beta_{x_2}}\right)
 +\left(\rho_x - 1\right) \cdot \ln\left(\frac{x_1}{x_2}\right) 
-\end{align}
+\end{aligned}
 $$
 
-This is what we have from the production function. What is the additional insight from the firm's problem? Under the assumption that firms are cost minimizers, we have the following first-order conditions (FOC), when $\lambda$ is the lagrange multiplier:
+This is what we have from the production function. What is the additional insight from the firm's problem? At a differentiable interior cost-minimizing solution with a binding output constraint, the first-order conditions are, with $\lambda$ the Lagrange multiplier:
 
 $$
-\begin{align}
+\begin{aligned}
 p_{x_1} &= \lambda \cdot \left(\frac{\partial Y}{\partial x_1}\right)\\
 p_{x_2} &= \lambda \cdot \left(\frac{\partial Y}{\partial x_2}\right)
-\end{align}
+\end{aligned}
 $$
 
 Now we can link the two equations above to get:
 
 $$
-\begin{align}
+\begin{aligned}
 \ln\left(\frac{p_{x_1}}{p_{x_2}}\right)
 &=
 \ln\left(\frac{\partial Y / \partial x_1}{\partial Y / \partial x_2}\right)\\
 &=
 \ln\left(\frac{\beta_{x_1}}{\beta_{x_2}}\right)
 +\left(\rho_x - 1\right) \cdot \ln\left(\frac{x_1}{x_2}\right)
-\end{align}
+\end{aligned}
 $$
 
 This is the key equation that links the production function parameters to observables (prices and quantities). By collecting data on relative prices (e.g., relative wages of different types of workers) and relative quantities (e.g., relative employment of different types of workers), we can now pin down the $\beta$ and $\rho$ parameters.
 
-This is very exciting. Suppose we observe relative prices and relative quantities at two moments in time, and suppose we know that between these two units of time, the demand curve did not change (meaning the production function parameters did not change). Then we have two equations and two unknowns, and we can solve for the two unknowns, $\beta_{x_1}/\beta_{x_2}$ and $\rho_x$. The thought experiment is that the variations in equilibrium quantities and prices are due to shifts in supply curves. 
+Suppose we observe relative prices and relative quantities at two moments in time, with unchanged production-function parameters and different input ratios. Then the two equations identify $\beta_{x_1}/\beta_{x_2}$ and $\rho_x$. The thought experiment is that variations in equilibrium quantities and prices are due to shifts in supply curves.
 
 Using the same strategy, we can back out the parameters in the Y nest, $\beta_{y_1}/\beta_{y_2}$ and $\rho_y$. Given the parameters from the X and Y nests, we can then use the same strategy to back out the parameters in the O nest, $\beta_{o_1}/\beta_{o_2}$ and $\rho_o$.
 
-Overall, by imposing: (1) functional form assumptions on the production function, and (2) assuming that the production function is invariant over time, we have now backed out "Global" information about the entire production function from "Local" information about prices and quantities at two points in time.
+Overall, functional-form and stability assumptions allow local price and quantity observations to identify global substitution parameters and relative weights, subject to sufficient variation. The absolute production scale and the normalization of nest weights require additional information; relative first-order conditions alone do not identify the entire cardinal production function.
 
 ### De-nesting the nested CES cost minimization problem
 
@@ -208,7 +204,7 @@ $$
 
 $$
 \begin{gathered}
-\min_{o_1, o_2}
+\min_{O_x, O_y}
 \left(
 O_x \cdot p_{o_1} + 
 O_y \cdot p_{o_2}
@@ -225,7 +221,7 @@ $$
 We can also take the derivative of the output requirement for the X problem with respect to $x_1$, we have:
 
 $$
-\begin{align}
+\begin{aligned}
 \frac{\partial O_x}{\partial x_1}&= 
 \left[
   \frac{1}{{\rho_x}}
@@ -248,7 +244,7 @@ $$
 \left[
   \beta_{x_1} x_1^{\rho_x-1}
 \right]
-\end{align}
+\end{aligned}
 $$
 
 What is the relationship between the marginal product of labor and the wage for the problem in the subnest? Let $\lambda_x$ be the lagrange multiplier for the lagrange multiplier specific to the subnest:
@@ -277,15 +273,15 @@ Then:
 
 1. Proceeding similarly for $x_2$, we will have a similar equation.
 2. By taking the ratio of the FOC conditions associated with $x_1$ and $x_2$, we will derive $x^{\ast}_1\left(x_2\right)$, which is the optimal quantity of $x_1$ as a function of $x_2$.
-3. Then, using the budget constraint, we will arrive at $x_i^{\ast}\left(p_{x_1}, p_{x_2}, O_x\right)$ for $i \in \left\{1, 2\right\}$.
+3. Then, using the output quantity constraint, we will arrive at $x_i^{\ast}\left(p_{x_1}, p_{x_2}, O_x\right)$ for $i \in \left\{1, 2\right\}$.
 4. We can then also find the the minimum costs given optimal choices (the cost function): $\text{COST}\left(p_{x_1}, p_{x_2}, O_x\right) = \sum_{i=1}^2 p_{x_i} \cdot x_i^{\ast}\left(p_{x_1}, p_{x_2}, O_x\right)$
 5. From the cost function, we can find the marginal cost function, which in this case is constant: $\frac{d \text{COST}\left(p_{x_1}, p_{x_2}, O_x\right)}{dO_x}$
 
-We proceed similar for each of the three sub-problems to solve for optimal quantity-constrained demand and the cost functions. The sub-problems are solved jointly to derive the solutions for the overall problem in the following way:
+We proceed similarly for each of the three sub-problems. Constant returns make the unit costs of the lower nests independent of their output quantities, so the overall problem can be solved from the bottom up:
 
-1. Solve for the X and Y problems conditional on initial values of $O_x$ and $O_y$.
-2. The marginal cost derived from the $X$ problem is $P_{o_1}$, and the marginal cost from the the $Y$ problem is $P_{o_2}$.
-3. From the O problem, find optimal $O_x$ and $O_y$ choices given their prices from step-2.
-4. Iterate until convergence on $O_x$ and $O_y$ values.
+1. Solve the X and Y cost problems per unit of nest output.
+2. Use their unit costs as the aggregate input prices $p_{o_1}$ and $p_{o_2}$.
+3. Solve the O problem for optimal $O_x$ and $O_y$ at those prices.
+4. Scale the lower-nest input choices to produce those optimal quantities.
 
 The bottom nests face observed prices and quantities, the higher nests prices and quantities are aggregated up.

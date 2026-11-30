@@ -1,55 +1,308 @@
-## Edgeworth box
+## Edgeworth Box, Contract Curve, and Bartering Equilibrium
 
-### Endowments and allocations
+### Formal definitions: contract curve, bartering equilibrium, and lens
 
-Define a vector of endowments for an individual with $N$ goods, use superscript to denote individual $j$ and use subscript to denote good $k$:
-
-$$
-\begin{aligned}
-  \mathbf{e}^j = \left(e^j_1, e^j_2, \ldots, e^j_N\right)
-\end{aligned}
-$$
-
-The total endowment vector in the economy ($\mathbf{E}$) is the sum of individual endowment vectors ($\mathbf{e}^j$) across all $J$ individuals:
+Let person $j$ have endowment
 
 $$
-\begin{aligned}
-  \mathbf{E} = \sum_{j=1}^J \mathbf{e}^j = \left(\sum_{j=1}^J e^j_1, \sum_{j=1}^J e^j_2, \ldots, \sum_{j=1}^J e^j_N\right) = \left(E_1, E_2, \ldots, E_N\right)
-\end{aligned}
+\mathbf e^j=\left(e_1^j,\ldots,e_N^j\right),
+\qquad
+\mathbf E=\sum_{j=1}^{J}\mathbf e^j,
+\qquad
+E_k=\sum_{j=1}^{J}e_k^j.
 $$
 
-Given the total endowment vector, each of the $N$ goods can be re-assigned/re-distributed across the $J$ individuals in the economy. We define alternative allocation for individual $j$ as $\mathbf{x}^j$, where:
+An allocation $\{\mathbf x^j\}_{j=1}^{J}$ is feasible if
 
 $$
-\begin{aligned}
-  \mathbf{x}^j = \left(x^j_1, x^j_2, \ldots, x^j_N\right)
-\end{aligned}
+\mathbf x^j\in\mathbb R_+^N,
+\qquad
+\sum_{j=1}^{J}\mathbf x^j=\mathbf E.
 $$
 
-And the total allocation across all individuals equal the total endowment:
+The allocation is Pareto efficient if there is no feasible allocation that makes every person weakly better off and at least one person strictly better off:
 
 $$
-\begin{aligned}
-  \sum_{j=1}^J \mathbf{x}^j = \mathbf{E}
-\end{aligned}
+\sum_{j=1}^{J}\mathbf y^j=\mathbf E,
+\qquad
+u^j(\mathbf y^j)\geq u^j(\mathbf x^j)\ \forall j,
+\qquad
+\exists j:\ u^j(\mathbf y^j)>u^j(\mathbf x^j)
 $$
+
+has no solution.
 
 ### Edgeworth box with two goods and two individuals
 
-When $N=2$ and $J=2$, we can represent the endowment and allocation in an Edgeworth box. THe width of the x-axis is the total endowment of good 1, $E_1$, and the height of the y-axis is the total endowment of good 2, $E_2$. The initial endowment point is given by $\left(e^1_1, e^1_2\right)$ for individual 1, and $\left(e^2_1, e^2_2\right)$ for individual 2, where $e^2_1 = E_1 - e^1_1$ and $e^2_2 = E_2 - e^1_2$. The same point in the Edgeworth box is used to represent the endowment allocations ofr both individuals, but with different origins. Individual 1's origin is at the bottom-left corner, while individual 2's origin is at the top-right corner.
+For $J=N=2$, let person 1 consume $(x_1,x_2)=(x_1^1,x_2^1)$. Person 2 consumes
 
-Any point in the Edgeworth box is an alternative allocation $\left(\mathbf{x}^1, \mathbf{x}^2\right)$ that satisfies the total endowment constraint.
+$$
+(x_1^2,x_2^2)=\left(E_1-x_1,E_2-x_2\right).
+$$
 
-![Edgeworth box n=2, J=2](_img/edgeworth_cube_n2j2.png)
+The horizontal width is $E_1$, the vertical height is $E_2$, person 1 uses the lower-left origin, and person 2 uses the upper-right origin. Every point in the box therefore represents a feasible allocation.
+
+The contract curve is the set of feasible Pareto-efficient allocations:
+
+$$
+\mathcal C
+=
+\left\{
+(x_1,x_2)\in[0,E_1]\times[0,E_2]:
+\nexists(\widetilde x_1,\widetilde x_2)\in[0,E_1]\times[0,E_2]
+\text{ such that }
+\begin{aligned}
+u^1(\widetilde x_1,\widetilde x_2)&\geq u^1(x_1,x_2),\\
+u^2(E_1-\widetilde x_1,E_2-\widetilde x_2)&\geq u^2(E_1-x_1,E_2-x_2),
+\end{aligned}
+\text{ with at least one inequality strict}
+\right\}.
+$$
+
+At an interior point with differentiable preferences, Pareto efficiency requires equal marginal rates of substitution across the two people. Boundary points instead require the corresponding inequality conditions.
+
+The bartering-equilibrium set for an initial endowment $\mathbf e^1=(e_1^1,e_2^1)$ is
+
+$$
+\mathcal B(\mathbf e^1)
+=
+\mathcal C
+\cap
+\left\{
+(x_1,x_2):
+u^1(x_1,x_2)\geq u^1(e_1^1,e_2^1),
+\quad
+u^2(E_1-x_1,E_2-x_2)\geq u^2(E_1-e_1^1,E_2-e_2^1)
+\right\}.
+$$
+
+Thus $\mathcal B$ is the part of the contract curve on which neither person is worse off than at the initial endowment. Under standard convexity assumptions, it is typically a connected segment and is called the core of the two-person economy.
+
+For $J=N=2$, the lens is the set of feasible allocations that weakly improve both people relative to the endowment:
+
+$$
+\mathcal L
+=
+\left\{
+(x_1,x_2)\in[0,E_1]\times[0,E_2]:
+u^1(x_1,x_2)\geq u^1(e_1^1,e_2^1),
+\quad
+u^2(E_1-x_1,E_2-x_2)\geq u^2(E_1-e_1^1,E_2-e_2^1)
+\right\}.
+$$
+
+The boundary of $\mathcal L$ consists of the relevant arcs of the two endowment indifference curves (together with any applicable edges of the feasible box):
+
+$$
+I^1(\mathbf e^1)=\{(x_1,x_2):u^1(x_1,x_2)=u^1(e_1^1,e_2^1)\},
+\quad
+I^2(\mathbf e^2)=\{(x_1,x_2):u^2(E_1-x_1,E_2-x_2)=u^2(e_1^2,e_2^2)\}.
+$$
+
+### Log-utility derivation
+
+Let both people have symmetric Cobb-Douglas/log utility,
+
+$$
+u^1(x_1,x_2)=\ln x_1+\ln x_2,
+\qquad
+u^2(x_1^2,x_2^2)=\ln x_1^2+\ln x_2^2.
+$$
+
+Assume strictly positive total endowments and consider positive consumption bundles; log utility is not defined when a person consumes zero of either good, so the boundary endpoints of the box are excluded from this contract curve.
+
+For person 1,
+
+$$
+MRS^1_{12}=\frac{x_2}{x_1}.
+$$
+
+For person 2,
+
+$$
+MRS^2_{12}=\frac{E_2-x_2}{E_1-x_1}.
+$$
+
+Equating MRS gives
+
+$$
+\frac{x_2}{x_1}
+=
+\frac{E_2-x_2}{E_1-x_1}
+\quad\Longrightarrow\quad
+x_2=\frac{E_2}{E_1}x_1.
+$$
+
+Therefore the interior contract curve is the diagonal of the Edgeworth box for this symmetric log-utility specification.
+
+For the symmetric log-utility case, person 1's endowment indifference curve is
+
+$$
+x_1x_2=e_1^1e_2^1,
+$$
+
+and person 2's is
+
+$$
+(E_1-x_1)(E_2-x_2)=e_1^2e_2^2.
+$$
+
+Intersecting the first curve with the contract curve gives the boundary point
+
+$$
+x_1^A
+=
+\sqrt{\frac{e_1^1e_2^1E_1}{E_2}},
+\qquad
+x_2^A
+=
+\frac{E_2}{E_1}x_1^A.
+$$
+
+Intersecting the second curve gives
+
+$$
+x_1^B
+=
+E_1-
+\sqrt{\frac{e_1^2e_2^2E_1}{E_2}},
+\qquad
+x_2^B
+=
+\frac{E_2}{E_1}x_1^B.
+$$
+
+Hence the bartering-equilibrium segment is the part of $x_2=(E_2/E_1)x_1$ from $x_1^A$ to $x_1^B$, with the endpoints ordered according to the endowment's position in the box. The lens is
+
+$$
+\mathcal L=
+\left\{(x_1,x_2):
+x_1x_2\geq e_1^1e_2^1,
+\quad
+(E_1-x_1)(E_2-x_2)\geq e_1^2e_2^2
+\right\}.
+$$
+
+The bottom of @fig-edgeworth-bartering displays the contract curve, the two boundary points, the endowment indifference curves, and the lens. The upper panel is intentionally shown with an endowment that is not on the contract curve. The lower panel shows the complete geometry implied by the same endowment.
+
+![Two-panel Edgeworth-box representation. The top panel shows the initial allocation and Pareto-improving direction. The bottom panel adds the symmetric-log contract curve, bartering boundaries, and lens.](_img/edgeworth_bartering_n2j2.png){#fig-edgeworth-bartering}
 
 ### Edgeworth cube with three goods and two individuals
 
-If $N=3$ and $J=2$, we have two individuals and three goods, we can represent the endowment and allocation in an Edgeworth cube. The width, height, and depth of the cube are given by the total endowments of good 1, good 2, and good 3, respectively. The initial endowment point is given by $\left(e^1_1, e^1_2, e^1_3\right)$ for individual 1, and $\left(e^2_1, e^2_2, e^2_3\right)$ for individual 2, where $e^2_k = E_k - e^1_k$ for $k=1,2,3$. Similar to the Edgeworth box, the same point in the Edgeworth cube represents the endowment allocations for both individuals but with different origins. The origin for individual 1 is at one corner of the cube, while the origin for individual 2 is at the opposite diagonal corner.
+For $J=2$ and $N=3$, person 1 consumes $(x_1,x_2,x_3)$ and person 2 consumes $(E_1-x_1,E_2-x_2,E_3-x_3)$. An indifference surface of person 1 is
 
-![Edgeworth box n=3, J=2](_img/edgeworth_cube_n3j2.png)
+$$
+u^1(x_1,x_2,x_3)=\bar u^1,
+$$
 
-### Edgeworth box with two goods and three individuals
+and the corresponding surface for person 2 is
 
-If $N=2$ and $J=3$, we still have a two dimensional Edgeworth box, but now we have three individuals. The x-axis and y-axis still represent the total endowments of good 1 and good 2, respectively. The initial endowment points for the three individuals are given by $\left(e^1_1, e^1_2\right)$, $\left(e^2_1, e^2_2\right)$, and $\left(e^3_1, e^3_2\right)$, where $e^3_k = E_k - e^1_k - e^2_k$ for $k=1,2$. We can visualize allocations by first treating the bottom left corner as the origin for individual 2. Then We have a sub-Edgeworth box where the allocation/endowment for the first individual becomes the origin for the second individual, and the top-right corner becomes the origin for the third individual.
+$$
+u^2(E_1-x_1,E_2-x_2,E_3-x_3)=\bar u^2.
+$$
 
-![Edgeworth box n=2, J=3](_img/edgeworth_cube_n2j3.png)
+With symmetric log utility, $\ln x_1+\ln x_2+\ln x_3$ for person 1 and the analogous utility for person 2, tangency of both pairs of indifference surfaces requires
+
+$$
+\frac{x_2}{x_1}
+=
+\frac{E_2-x_2}{E_1-x_1},
+\qquad
+\frac{x_3}{x_1}
+=
+\frac{E_3-x_3}{E_1-x_1}.
+$$
+
+These equations give
+
+$$
+x_2=\frac{E_2}{E_1}x_1,
+\qquad
+x_3=\frac{E_3}{E_1}x_1.
+$$
+
+Thus the three-good symmetric-log contract curve is the interior of the diagonal segment of the Edgeworth cube from $(0,0,0)$ to $(E_1,E_2,E_3)$; the endpoints are excluded because they give one person zero consumption of every good.
+
+Let $\mathbf e^1=(e_1^1,e_2^1,e_3^1)$ and $\mathbf e^2=(E_1-e_1^1,E_2-e_2^1,E_3-e_3^1)$, with both endowment bundles strictly positive so log utility is defined. Along the contract line write $(x_1,x_2,x_3)=t(E_1,E_2,E_3)$, $0<t<1$. Person 1 is no worse off exactly when
+
+$$
+t^3E_1E_2E_3\geq e_1^1e_2^1e_3^1,
+\qquad
+t\geq
+\left(\frac{e_1^1e_2^1e_3^1}{E_1E_2E_3}\right)^{1/3}.
+$$
+
+Person 2 is no worse off exactly when
+
+$$
+(1-t)^3E_1E_2E_3
+\geq
+(E_1-e_1^1)(E_2-e_2^1)(E_3-e_3^1),
+\qquad
+t\leq
+1-
+\left(
+\frac{(E_1-e_1^1)(E_2-e_2^1)(E_3-e_3^1)}
+{E_1E_2E_3}
+\right)^{1/3}.
+$$
+
+The two inequalities give the endpoints of the bartering-equilibrium segment. They are marked as boundary points in @fig-edgeworth-cube.
+
+![Edgeworth cube with a symmetric-log contract line, endowment point, indifference surfaces, and bartering-equilibrium endpoints.](_img/edgeworth_cube_n3j2.png){#fig-edgeworth-cube}
+
+### MRS equalization with two goods and three individuals
+
+With three individuals and two goods, feasibility requires
+
+$$
+\sum_{j=1}^3 x_1^j=E_1,
+\qquad
+\sum_{j=1}^3 x_2^j=E_2.
+$$
+
+For an interior Pareto-efficient allocation, no pair of individuals can make a mutually beneficial bilateral trade while holding the third person's allocation fixed. With differentiable, strictly increasing preferences, this requires equal marginal rates of substitution across all three individuals:
+
+$$
+MRS_{12}^1(x_1^1,x_2^1)
+=
+MRS_{12}^2(x_1^2,x_2^2)
+=
+MRS_{12}^3(x_1^3,x_2^3).
+$$
+
+This condition is the three-person analogue of tangency in the two-person Edgeworth box. It is necessary for an interior Pareto optimum; boundary allocations require the corresponding inequality/Kuhn–Tucker conditions.
+
+For the illustrative symmetric-log case,
+
+$$
+u^j(x_1^j,x_2^j)=\ln x_1^j+\ln x_2^j,
+\qquad
+MRS_{12}^j=\frac{x_2^j}{x_1^j}.
+$$
+
+Thus efficiency requires $x_2^j/x_1^j=\lambda$ for every $j$. Using both resource constraints,
+
+$$
+E_2
+=
+\sum_{j=1}^3x_2^j
+=
+\lambda\sum_{j=1}^3x_1^j
+=
+\lambda E_1,
+\qquad
+\lambda=\frac{E_2}{E_1}.
+$$
+
+The symmetric-log contract set is therefore
+
+$$
+\left\{
+\left(x_1^j,x_2^j\right)_{j=1}^3:
+\sum_{j=1}^3x_1^j=E_1,\ x_1^j>0\ \forall j,\
+x_2^j=\frac{E_2}{E_1}x_1^j\ \forall j
+\right\}.
+$$
+
+It has two free allocation coordinates (with positive shares summing to the total), rather than being a single line. Given an initial endowment at which log utility is defined, the bartering set consists of points in this contract set at which each person's utility is at least their utility at that endowment.

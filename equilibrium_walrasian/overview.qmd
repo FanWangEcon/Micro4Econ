@@ -1,0 +1,9 @@
+# Walrasian Equilibrium
+
+Decentralized exchange, Walrasian equilibrium with and without production, and welfare theorems.
+
+{{< include eqw3_walrasian_equilibrium_endowment.qmd >}}
+
+{{< include eqw4_walrasian_equilibrium_production.qmd >}}
+
+{{< include eqw5_first_welfare_theorem.qmd >}}

@@ -1,0 +1,62 @@
+# Black and white teachers, population, and learning
+
+The idea is that in each location is geographically measure-less (because we don't know where the population and teacher by race are jointly distributed within j and who is serving whom exactly), so we are forced to assume all teachers serve all child population within that location. And given this empirical constraint, this is our DGP. 
+
+## Specification consistent with breaking apart black vs white teachers
+
+Suppose the true equation for human capital production:
+
+```math
+Y_i = a + b * frac{c*blackTeacherCount_j + whiteTeacherCount_j}{N_j} + shock_i
+``` 
+
+we have:
+
+- b*c, which is the marginal effect of adding black teachers per pop
+- b, which is the marginal effect of adding white teachers per pop
+
+So this could be separated into:
+
+Y_i = a + b*c * frac{blackTeacherCount_j}{N_j} + b * frac{whiteTeacherCount_j}{N_j} + shock_i
+
+And one would be able to separately estimate b*c and b.
+
+## Specification inconsistent with breaking apart black vs white teachers
+
+Suppose the effects function is a linear-spline. For lower teacher-to-pop ratio, there is one marginal effect b_l, and for higher teacher-to-pop ratio, there is another marginal effect b_h, perhaps b_h < h_l, to capture decreasing returns. let R^{\ast} be the threshold of the teacher-to-pop ratio where the marginal effect changes.
+
+```math
+Y_i = a + b_l * frac{c*blackTeacherCount_j + whiteTeacherCount_j}{N_j} * 1{frac{c*blackTeacherCount_j + whiteTeacherCount_j}{N_j} <= R^{\ast}} + b_h * frac{c*blackTeacherCount_j + whiteTeacherCount_j}{N_j} * 1{frac{c*blackTeacherCount_j + whiteTeacherCount_j}{N_j} > R^{\ast}} + shock_i
+```
+
+Then clearly we can no longer break apart the equation. 
+
+## Misspecification and estimation
+
+If blackTeacherCount_j, whiteTeacherCount_j, and N_j are all randomly distributed. There should not be a problem?
+
+## Final thoughts
+
+Hi Andrea, 
+
+Thanks for the great presentation. I think what I had in mind is a largely a issue if there is decreasing returns to scale to teacher/pop ratio, and not if the relationship is linear:
+
+LINEAR:
+
+Given degenerat-location-distribution by county, since we don't know joint distribution of teacher by race and students within conty, consider:
+
+(1)   Y_i = a + b * frac{blackTeacherCount_j + c*whiteTeacherCount_j}{N_j} + shock_i
+
+You can estimate: 
+
+(2)    Y_i = a + b * frac{blackTeacherCount_j}{N_j} + b * c * frac{whiteTeacherCount_j}{N_j} + shock_i
+
+And you are finding c = 0.  Your data allows to weaken the assumption that c = 1, which without your race classification one would need to assume. 
+
+NONLINEAR:
+
+I think if the effect of teacher to pop ratio is nonlinear, and black teacher and white teacher counts are correlated with N_j in some way, one could argue you are picking up nonlinear-effects of (teacher_j)/(n_j) in equation (2) , But this is something easy to check, regress on (teacher_j/N_J), allow for some non-linear effects, or discrete bins, and see if effects are linear. 
+
+If effects are very nonlinear, suppose white_teacher tend to be already well-resources places, and black_teacher less resourced places, as you already say, and marginal effect is larger for (teacher_j)/(n_j) when the number is small, and marginal effect is much smaller when (Teacher_j/n_j) is larger already, then it is plausible that your current black vs white effects if partly picking up the decreasing returns to scale from having more teachers. 
+
+best,

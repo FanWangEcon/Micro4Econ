@@ -1,6 +1,8 @@
-# Utility Functions
+# Willingness to Pay and Utility Function
 
-CES utility with fixed costs, and quasilinear utility.
+Willingness to pay, generalized MRS and utility, CES choice with fixed costs, and quasilinear choice.
+
+{{< include cutil0_willingness2pay_elasticity_utility.qmd >}}
 
 {{< include cutil1_ces_utility_without_with_fixedcosts.qmd >}}
 

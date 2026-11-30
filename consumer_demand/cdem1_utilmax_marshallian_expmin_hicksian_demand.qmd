@@ -1,13 +1,5 @@
 ## Utility maximization and expenditure minimization
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### Utility maximization, Marshallian demands, and the indirect utility function
 
 Suppose utility follows the key axioms of completeness, transitivity, strict monotonicity, and convexity.
@@ -15,7 +7,7 @@ Suppose utility follows the key axioms of completeness, transitivity, strict mon
 Marshallian demands are the solutions to utility maximization subject to a budget constraint, and the demand for each good is a function of the prices of all goods, $\mathbf{p}$, and the overall level of resources, $y$.
 
 $$
-\begin{align}
+\begin{aligned}
   \begin{split}
     \mathbf{x}^{\text{m}}\left(
         \mathbf{p}, y
@@ -27,10 +19,10 @@ $$
     &\text{s.t. }
     \mathbf{p} \cdot \mathbf{x} \leq y
   \end{split}
-\end{align}
+\end{aligned}
 $$
 
-Note that in the expression above, $\argmax$ is the "argument" that maximized the objective function given constraint. Note also that given strictly monotonic preference, the resource constraint will always bind because any remaining resources can be used to increase utility.
+Note that in the expression above, $\argmax$ is the "argument" that maximizes the objective function given the constraint. Given strictly monotonic preferences, the resource constraint binds because any remaining resources could be used to increase utility.
 
 Evaluating the utility function at the constrained utility maximizing Marshallian demands gives the indirect utility function, 
 
@@ -43,7 +35,7 @@ $$
 , which we also refer to as the value function.
 
 $$
-\begin{align}
+\begin{aligned}
   \begin{split}
     v\left(
       \mathbf{p}, y
@@ -54,7 +46,7 @@ $$
       \right)
     \right)
   \end{split}
-\end{align}
+\end{aligned}
 $$
 
 Note that the value function is determined by the price vector and resources, these are the "states", and the demands are the "controls". The value of the "value function" differs depending on the states, which determine the optimal "controls".
@@ -64,7 +56,7 @@ Note that the value function is determined by the price vector and resources, th
 Hicksian demands are the solutions to expenditure minimization subject to achieving a target utility level, $v$, and the demand for each good is a function of the prices of all goods, $\mathbf{p}$ and the target utility level, $v$.
 
 $$
-\begin{align}
+\begin{aligned}
   \begin{split}
     \mathbf{x}^{\text{h}}\left(
         \mathbf{p}, v
@@ -76,10 +68,10 @@ $$
       \mathbf{x}
     \right) \geq v
   \end{split}
-\end{align}
+\end{aligned}
 $$
 
-The utility target constraint states that the utility achieved by the demand choices must equal or exceed target (scalar) utility level $v \in \mathbb{R}$. This constraint will always bind because under strict monotonicity, if it does not bind, we can reduce cost by decreasing demands and still reach target utility.
+The utility target constraint states that utility must equal or exceed the scalar target $v$. With positive prices, a continuous strictly increasing utility function, and an attainable target above utility at the least costly bundle, the constraint binds: otherwise, expenditure could be reduced while still reaching the target.
 
 Evaluating the budget at the Hicksian demands gives the expenditure function, 
 
@@ -92,7 +84,7 @@ $$
 .
 
 $$
-\begin{align}
+\begin{aligned}
   \begin{split}
     e\left(
       \mathbf{p}, v
@@ -102,7 +94,49 @@ $$
       \mathbf{p}, v
     \right)
   \end{split}
-\end{align}
+\end{aligned}
 $$
 
 Similar to the value function, the expenditure function is determined by prices and target utility levels, which jointly determine choices. The price vector along with target utility value are the "states", and demand choices are the "controls".
+
+### The envelope theorem applied to consumer choice
+
+The envelope theorem gives the marginal effect of a parameter on an optimized value without differentiating the optimal choices themselves. In each problem below, the derivative of the optimized Lagrangian with respect to a parameter is its direct effect, evaluated at the optimum.
+
+For utility maximization, write the Lagrangian as
+
+$$
+\mathcal{L}^{\mathrm{m}}(\mathbf{x}, \lambda; \mathbf{p}, y)
+= u(\mathbf{x}) + \lambda\left(y-\mathbf{p}\cdot\mathbf{x}\right).
+$$
+
+At the optimum, the indirect utility function is the optimized Lagrangian. Therefore, for a differentiable problem with a regular optimum, the envelope theorem gives
+
+$$
+\frac{\partial v(\mathbf{p},y)}{\partial y}
+=\lambda^{\ast},
+\qquad
+\frac{\partial v(\mathbf{p},y)}{\partial p_j}
+=-\lambda^{\ast}x_j^{\mathrm{m}}(\mathbf{p},y).
+$$
+
+An increase in resources raises the value of the utility-maximization problem at the shadow value $\lambda^{\ast}$. A change in $p_j$ has a direct effect through the cost of the chosen quantity $x_j^{\mathrm{m}}$.
+
+For expenditure minimization at target utility $\bar u$, write
+
+$$
+\mathcal{L}^{\mathrm{h}}(\mathbf{x}, \mu; \mathbf{p}, \bar u)
+=\mathbf{p}\cdot\mathbf{x}+\mu\left(\bar u-u(\mathbf{x})\right).
+$$
+
+The optimized Lagrangian is the expenditure function. Applying the envelope theorem to prices and the target utility gives
+
+$$
+\frac{\partial e(\mathbf{p},\bar u)}{\partial p_j}
+=x_j^{\mathrm{h}}(\mathbf{p},\bar u),
+\qquad
+\frac{\partial e(\mathbf{p},\bar u)}{\partial \bar u}
+=\mu^{\ast}.
+$$
+
+In particular, the first equality is Shephard's lemma: the marginal increase in minimum expenditure from a change in a good's price is its Hicksian demand. We use this result in the Slutsky-equation derivation below.

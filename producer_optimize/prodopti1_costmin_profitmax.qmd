@@ -1,13 +1,5 @@
 ## Cost minimization and profit maximization
 
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
-
 ### The COO's problem: cost minimization
 
 Consider a production function $f(\left\{x_i\right\}_{i=1}^N)$, where $x_i \ge 0$ are inputs. Assume that a firm can choose non-negative levels of inputs $i=1$ through $M\le N$. The output quantity target is $q$. Assume the firm is a price taker on the input market and input prices are $w_i$, the cost minimization problem for the firm is:
@@ -21,7 +13,7 @@ $$
 }
 \sum_{i=1}^N w_i\cdot x_i\\
 \text{such that, }
-q \le f\left(\left\{x_i\right\}_{i=1}^N)\right)
+q \le f\left(\left\{x_i\right\}_{i=1}^N\right)
 \end{gathered}
 $$
 
@@ -48,6 +40,28 @@ Setting up the Lagrangian and [solving the cost-minimization problem](https://ma
 The cost minimization problem is the "COO's problem": the operational manager of the firm does not decide on how much to produce, just adjusts inputs to guarantee meeting the output requirement at the minimum cost.
 
 In the firm's overall problem, the firm demands inputs and supply outputs. In the COO's problem, we isolate the firm inputs demand problem and solve this without worry about how is buying the outputs and at what prices. 
+
+#### Solving the cost minimization problem
+
+Solving the constrained optimization problem, the Lagrangian is set up as follows:
+
+$$
+\begin{aligned}
+\mathcal{L}\left(\left\{x_i\right\}_{i=1}^M, \lambda\right) &= \sum_{i=1}^N w_i \cdot x_i - \lambda \left(f\left(\left\{x_i\right\}_{i=1}^N\right) - q\right)
+\end{aligned}
+$$
+
+For an interior optimum with a binding output constraint and a regular differentiable technology, the first-order conditions with respect to the choice variables and multiplier are:
+
+$$
+\begin{aligned}
+\frac{\partial \mathcal{L}}{\partial x_i} &= w_i - \lambda \frac{\partial f\left(\left\{x_i\right\}_{i=1}^N\right)}{\partial x_i} = 0, \quad i=1,\ldots,M\\
+\frac{\partial \mathcal{L}}{\partial \lambda} &= q - f\left(\left\{x_i\right\}_{i=1}^N\right) = 0
+\end{aligned}
+$$
+
+Corner solutions or a slack output constraint instead require the corresponding complementary-slackness conditions.
+
 
 ### The CEO's problem given the COO's solutions: profit maximization over quantity
 
@@ -83,7 +97,7 @@ The CEO maximizes the profit function by choosing the optimal quantity, the solu
 - The factor demand function,
 
   $$
-  \begin{align}
+  \begin{aligned}
   x^{\ast,\text{profit-max}}_i\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, p\right)
   &= x^{\ast,\text{cost-min}}_i\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, q^{\ast}\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, p\right)\right)\\
   x^{\ast,\text{profit-max}}_i\left(
@@ -92,7 +106,7 @@ The CEO maximizes the profit function by choosing the optimal quantity, the solu
     &= x^{\ast,\text{cost-min}}_i\left(
       w, x^f, q^{\ast}\left(w, x^f, p
       \right)\right)
-  \end{align}
+  \end{aligned}
   $$
 
   is equal to optimal quantity choice from the cost minimization problem evaluated at the optimal output quantity, which is a function of all prices on inputs to be chosen, the quantities of fixed inputs, along with the output price level. 
@@ -100,13 +114,25 @@ The CEO maximizes the profit function by choosing the optimal quantity, the solu
 - The profit function is a function of all wages, unchosen quantities, and output price:
 
 $$
-\begin{align}
+\begin{aligned}
 &\text{PROFIT}^{\ast}\left(\left\{w_j\right\}_{j=1}^{N}, \left\{x_j\right\}_{j=M+1}^N, p\right)\\ 
 =& p \cdot q^{\ast}\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, p\right)\\ 
 &- \text{COST}^{\ast}\left(\left\{w_j\right\}_{j=1}^{N}, \left\{x_j\right\}_{j=M+1}^N, q^{\ast}\left(\left\{w_j\right\}_{j=1}^{M}, \left\{x_j\right\}_{j=M+1}^N, p\right)\right)\\
-\end{align}
+\end{aligned}
 $$
 
-### Constant marginal revenue and marginal cost of additional output quantity
+#### Solving the profit maximization problem over quantities
 
-When the firm takes output prices as given and if the marginal cost of producing additional $q$ is constant, then: (1) if the marginal cost of q is greater than output price, no production will take place; (2) if the marginal cost of q is equal to price, the firm makes zero profit at all levels of production, the optimal choice is not unique; (3) if the marginal cost of q is less than price, the firm produces up to infinity.
+Given the profit maximization problem over quantities, the first-order condition for the optimal output quantity is obtained by differentiating the profit function with respect to $q$ and setting it equal to zero:
+
+$$
+\frac{\partial}{\partial q} \left( p \cdot q - \text{COST}^{\ast}\left(\left\{w_j\right\}_{j=1}^{N}, \left\{x_j\right\}_{j=M+1}^N, q\right) \right) = 0.
+$$
+
+We have two components above, marginal revenue, $p$, and marginal cost, $MC(q)$. Note that marginal revenue, for a price taking firm, is constant. The marginal cost, $MC(q)$, is the derivative of the cost function with respect to output quantity $q$. 
+
+If the MC function starts at zero for $q$ small, and asymptotes to positive infinity as $q$ gets larger, and is strictly increasing, there will be a unique optimal output quantity where marginal revenue equals marginal cost.
+
+But this solution is unique solution is not guaranteed. For example, if MC is always below $p$, there will be no finite optimal output quantity, and the firm will produce up to infinity. 
+
+The unique solution could also be to not operate the firm at all: if MC is always above $p$, the optimal output quantity will be zero.

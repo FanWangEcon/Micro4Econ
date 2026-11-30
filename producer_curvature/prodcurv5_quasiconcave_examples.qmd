@@ -1,12 +1,4 @@
-## Quasiconvex examples
-
-```{python}
-import numpy as np
-import sympy as sym
-import scipy.stats as stats
-import pandas as pd
-import pprint
-```
+## Quasiconcave examples
 
 ### Third degree polynomial, partly concave and partly convex function
 
@@ -20,9 +12,13 @@ Proof:
 
 > 1. The derivative of $f(x)$ is $f'(x) = 3x^2 - 6x + 4$. We need to show that $f'(x)>0$.
 > 2. Consider the minimum gap between $3x^2 - 6x$, we can solve for this with the minimization problem $\min_{x} 3x^2 - 6x$. The first order condition is $6x - 6 = 0$, which gives $x=1$. The second order condition is $6 > 0$, so this is a minimum.
-> 3. At $x=1$, the gap is $3(1)^2 - 6(1) = -3$. Therefore, $f'(x)$ is always positive, $f'(x) = 3x^2 - 6x + 4 > -3 + 4 = 1 > 0$, which means that $f(x)$ is strictly increasing.
+> 3. At $x=1$, the gap is $3(1)^2 - 6(1) = -3$. Therefore, $f'(x) = 3x^2 - 6x + 4 \ge -3 + 4 = 1 > 0$, which means that $f(x)$ is strictly increasing.
 
-The function is concave between $x=0$ and $x=1$, and convex between $x=1$ and $x=3$. The second derivative is $f''(x) = 6x - 6$. The second derivative is negative when $x<1$, and positive when $x>1$. This production function captures an input and output relationship where there are decreasing returns to scale when the input is low, and increasing returns to scale when the input exceeds a threshold.
+The function is concave for $x<1$, and convex for $x>1$. The second derivative is $f''(x) = 6x - 6$. The second derivative is negative when $x<1$, and positive when $x>1$. This production function captures an input and output relationship where there is a diminishing marginal product when the input is low, and an increasing marginal product when the input exceeds a threshold.
+
+On $[0,1]$ the graph lies above the straight line between the endpoints, and on $[1,2]$ the graph lies below the straight line between the endpoints. The second derivative changes from negative to positive at the inflection point $x=1$.
+
+![Cubic production function, concave then convex](_img/quasiconcave_cubic.png)
 
 ### A strictly increasing convex function that is not quasiconcave
 
@@ -42,9 +38,13 @@ Proof:
 > $$
 > This is because $(0.5)^c < 0.5$ for $c>1$. Therefore, the function is not quasi-concave.
 
+The shaded set $x^2+y^2 \ge 1$ is an upper contour set on $\mathcal{R}_+^2$. The straight line from $(1,0)$ to $(0,1)$ leaves that set: the midpoint $(0.5,0.5)$ has value $0.5$.
+
+![Sum of squares is not quasiconcave](_img/quasiconcave_sum_squares.png)
+
 ### A strictly increasing function that is quasiconcave, but not concave or convex in N>1
 
-Consider the function $f(x,y) = x \cdot y$, This function is strictly increasing in the domain $\mathcal{R}_+^2$. The partial derivatives are $\frac{\partial f}{\partial x} = y$ for all $y>0$, and $\frac{\partial f}{\partial y} = x$ for all $x>0$. And it is equal to zero when either $x=0$ or $y=0$.
+Consider the function $f(x,y) = x \cdot y$. It is weakly increasing on $\mathbb R_+^2$ and strictly increasing in each coordinate on the positive orthant. The partial derivatives are $\frac{\partial f}{\partial x} = y$ and $\frac{\partial f}{\partial y} = x$. The function equals zero when either $x=0$ or $y=0$.
 
 This function is neither concave nor convex, but it is quasiconcave. The Hessian matrix is:
 
@@ -111,3 +111,7 @@ Proof:
 > \min \left( f(\widehat{x}), f(\overline{x}) \right
 > )
 > $$
+
+The shaded set $xy \ge 1$ is an upper contour set. The straight line from $(2, 0.5)$ to $(0.5, 2)$ stays inside it, and the midpoint has value $1.5625$. Slices of $f$ through $(1,1)$ are convex along $(1,1)$ and concave along $(1,-1)$.
+
+![Product is quasiconcave but neither concave nor convex](_img/quasiconcave_product.png)
