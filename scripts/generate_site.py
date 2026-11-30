@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
 import tempfile
-from datetime import date
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
@@ -55,7 +56,6 @@ def parse_quarto_chapters() -> list[dict]:
                 overviews.append((current_part, strip_quotes(stripped[2:])))
 
     chapters = []
-    extras = []
     part_number = 0
     previous_part = None
     for chapter_number, (part, overview_path) in enumerate(overviews, 1):
@@ -65,12 +65,10 @@ def parse_quarto_chapters() -> list[dict]:
         overview = ROOT / overview_path
         text = re.sub(r"<!--.*?-->", "", overview.read_text(encoding="utf-8"), flags=re.DOTALL)
         includes = re.findall(r"^\s*\{\{<\s*include\s+([^\s>]+)\s*>\}\}", text, re.MULTILINE)
-        included_sources = set()
         for section_number, name in enumerate(includes, 1):
             source = overview.parent / name
             if not source.is_file():
                 raise FileNotFoundError(f"Missing included section: {source}")
-            included_sources.add(source.resolve())
             chapters.append({
                 "part": part,
                 "part_number": part_number,
@@ -82,19 +80,33 @@ def parse_quarto_chapters() -> list[dict]:
                 "summary": extract_summary(source),
                 "source": source,
             })
-        for source in sorted(overview.parent.glob("*.qmd")):
-            if source != overview and source.resolve() not in included_sources:
-                extras.append({
-                    "part": part,
-                    "path": source.relative_to(ROOT).as_posix(),
-                    "title": extract_title(source),
-                    "summary": extract_summary(source),
-                    "source": source,
-                })
     if not chapters:
         raise ValueError("No sections found in the configured book chapters.")
-    chapters.extend(extras)
     return chapters
+
+
+def source_modification_date(source_relative: Path) -> str:
+    source_root = Path(os.environ.get("MICRO4ECON_SOURCE_ROOT", ROOT)).resolve()
+    source = source_root / source_relative
+    if not source.is_file():
+        raise FileNotFoundError(f"Missing original section source: {source}")
+
+    def git(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            ["git", "-C", str(source_root), *args],
+            check=True, capture_output=True, text=True,
+        )
+
+    if git("rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+        raise ValueError("Standalone dates require a complete Git history, not a shallow checkout.")
+    path = source_relative.as_posix()
+    changes = git("status", "--porcelain", "--untracked-files=all", "--", path).stdout
+    if changes:
+        return datetime.fromtimestamp(source.stat().st_mtime).date().isoformat()
+    last_commit = git("log", "-1", "--follow", "--format=%cs", "--", path).stdout.strip()
+    if not last_commit:
+        raise ValueError(f"No Git history found for section source: {source}")
+    return last_commit
 
 
 def extract_title(source: Path) -> str:
@@ -239,7 +251,7 @@ def render_standalone_outputs(chapters: list[dict], temp_project: Path) -> list[
         pdf_url = f"{SITE_URL}htmlpdfq/{chapter_folder}/{pdf_name}"
         qmd_url = f"{SITE_URL}htmlpdfq/{chapter_folder}/{base_name}.qmd"
         author_url = "https://fanwangecon.github.io/"
-        publish_date = date.today().isoformat()
+        publish_date = source_modification_date(source_relative)
         title = extract_title(chapter["source"])
         publication_banner = (
             f"**Part of [{BOOK_TITLE}]({SITE_URL}).**  \n"
@@ -288,7 +300,15 @@ format:
             match = re.match(r"\A---\s*\n.*?\n---\s*\n", temp_text, re.DOTALL)
             if not match:
                 raise ValueError(f"Invalid front matter in {source_relative}")
-            temp_source.write_text(temp_text[:match.end()] + "\n" + publication_banner + temp_text[match.end():], encoding="utf-8")
+            front_matter = temp_text[:match.end()]
+            front_matter, count = re.subn(
+                r"(?m)^date:[^\n]*$", f'date: "{publish_date}"', front_matter
+            )
+            if count > 1:
+                raise ValueError(f"Multiple dates in front matter: {source_relative}")
+            if not count:
+                front_matter = front_matter.replace("---", f'---\ndate: "{publish_date}"', 1)
+            temp_source.write_text(front_matter + "\n" + publication_banner + temp_text[match.end():], encoding="utf-8")
 
         run_quarto_render(temp_source, "html", html_name)
         run_quarto_render(temp_source, "pdf", pdf_name)
@@ -370,23 +390,18 @@ def write_homepage(entries: list[dict]) -> None:
     for entry in entries:
         part = entry["part_number"]
         chapter = entry["chapter_number"]
-        if part is None:
-            if previous_part != "extras":
-                sections.append("<h2>Additional notes not in the book</h2>")
-                previous_part = "extras"
-        else:
-            if part != previous_part:
-                roman = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X")
-                if part > len(roman):
-                    raise ValueError(f"Unsupported book part number: {part}")
-                sections.append(f"<h2>Part {roman[part - 1]}: {html.escape(entry['part'])}</h2>")
-                previous_part = part
-                previous_chapter = None
-            if chapter != previous_chapter:
-                sections.append(
-                    f"<h3>{chapter} {html.escape(entry['chapter_title'])}</h3>"
-                )
-                previous_chapter = chapter
+        if part != previous_part:
+            roman = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X")
+            if part > len(roman):
+                raise ValueError(f"Unsupported book part number: {part}")
+            sections.append(f"<h2>Part {roman[part - 1]}: {html.escape(entry['part'])}</h2>")
+            previous_part = part
+            previous_chapter = None
+        if chapter != previous_chapter:
+            sections.append(
+                f"<h3>{chapter} {html.escape(entry['chapter_title'])}</h3>"
+            )
+            previous_chapter = chapter
         number = f"{entry['section_number']} " if entry["section_number"] else ""
         summary = (
             f'<p class="summary">{html.escape(entry["summary"])}</p>'

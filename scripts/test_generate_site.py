@@ -1,5 +1,8 @@
+import os
+import subprocess
 import tempfile
 import unittest
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
@@ -89,7 +92,7 @@ class SiteIndexTests(unittest.TestCase):
             "1 Starting Examples\n1.1 Labor demand examples\n", "2"
         ))
 
-    def test_book_order_headings_and_unpublished_notes(self):
+    def test_book_order_excludes_notes_not_in_book(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "_quarto.yml").write_text(
@@ -122,16 +125,15 @@ class SiteIndexTests(unittest.TestCase):
 
             self.assertEqual(
                 [item["path"] for item in entries],
-                ["first/z.qmd", "first/a.qmd", "risk/risk.qmd", "first/extra.qmd"],
+                ["first/z.qmd", "first/a.qmd", "risk/risk.qmd"],
             )
-            self.assertEqual([item.get("section_number") for item in entries], ["1.1", "1.2", "2.1", None])
+            self.assertEqual([item.get("section_number") for item in entries], ["1.1", "1.2", "2.1"])
             self.assertEqual(entries[0]["title"], "Labor demand")
             self.assertEqual(entries[0]["chapter_title"], "Starting examples")
             self.assertEqual(entries[0]["summary"], "Topics include Profit functions; Choice sets.")
             self.assertEqual(entries[2]["part_number"], 2)
-            self.assertEqual(entries[3]["summary"], "Topics include Further examples.")
 
-    def test_page_includes_numbered_titles_and_separate_extras(self):
+    def test_page_includes_numbered_titles(self):
         with tempfile.TemporaryDirectory() as directory:
             book = Path(directory)
             entries = [
@@ -140,10 +142,6 @@ class SiteIndexTests(unittest.TestCase):
                  "title": "Labor demand", "summary": "Topics include Profit functions.",
                  "html": "/htmlpdfq/first/z.html", "pdf": "/htmlpdfq/first/z.pdf",
                  "qmd": "/htmlpdfq/first/z.qmd"},
-                {"part": "Introduction", "part_number": None, "chapter_number": None,
-                 "chapter_title": None, "section_number": None, "title": "Extra note",
-                 "summary": "", "html": "/htmlpdfq/first/extra.html",
-                 "pdf": "/htmlpdfq/first/extra.pdf", "qmd": "/htmlpdfq/first/extra.qmd"},
             ]
             with patch.object(generate_site, "BOOK", book):
                 generate_site.write_homepage(entries)
@@ -152,7 +150,67 @@ class SiteIndexTests(unittest.TestCase):
             self.assertIn("1 Starting examples", text)
             self.assertIn("1.1 Labor demand", text)
             self.assertIn("Topics include Profit functions.", text)
-            self.assertIn("Additional notes not in the book", text)
+            self.assertNotIn("Additional notes not in the book", text)
+
+    def test_section_date_uses_source_history_and_local_edits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def git(*args, env=None):
+                return subprocess.run(
+                    ["git", "-C", str(root), *args], check=True,
+                    capture_output=True, text=True, env=env,
+                )
+
+            git("init")
+            git("config", "user.name", "Test")
+            git("config", "user.email", "test@example.com")
+            section = root / "section.qmd"
+            section.write_text("original", encoding="utf-8")
+            git("add", "section.qmd")
+            env = dict(os.environ, GIT_AUTHOR_DATE="2020-01-02T12:00:00+00:00",
+                       GIT_COMMITTER_DATE="2020-01-02T12:00:00+00:00")
+            git("commit", "-m", "Add section", env=env)
+            other = root / "other.qmd"
+            other.write_text("unrelated", encoding="utf-8")
+            git("add", "other.qmd")
+            env = dict(os.environ, GIT_AUTHOR_DATE="2021-03-04T12:00:00+00:00",
+                       GIT_COMMITTER_DATE="2021-03-04T12:00:00+00:00")
+            git("commit", "-m", "Add another section", env=env)
+
+            with patch.dict(os.environ, {"MICRO4ECON_SOURCE_ROOT": str(root)}):
+                self.assertEqual(generate_site.source_modification_date(Path("section.qmd")), "2020-01-02")
+                section.write_text("edited", encoding="utf-8")
+                timestamp = datetime(2022, 5, 6, 12).timestamp()
+                os.utime(section, (timestamp, timestamp))
+                self.assertEqual(generate_site.source_modification_date(Path("section.qmd")), "2022-05-06")
+                git("add", "section.qmd")
+                self.assertEqual(generate_site.source_modification_date(Path("section.qmd")), "2022-05-06")
+
+    def test_existing_front_matter_date_is_updated(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source" / "chapter" / "section.qmd"
+            source.parent.mkdir(parents=True)
+            source.write_text("---\ntitle: Section\ndate: today\n---\n\n## Section\n", encoding="utf-8")
+            temp_source = root / "temp" / "chapter" / "section.qmd"
+            temp_source.parent.mkdir(parents=True)
+            temp_source.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+            chapter = {"path": "chapter/section.qmd", "source": source, "part": "Part",
+                       "title": "Section", "summary": ""}
+
+            def render(path, output_format, output_name):
+                (path.parent / output_name).write_text("<html></html>", encoding="utf-8")
+                if output_format == "html":
+                    (path.parent / "section_files").mkdir()
+
+            with patch.object(generate_site, "BOOK", root / "book"), \
+                 patch.object(generate_site, "source_modification_date", return_value="2020-01-02"), \
+                 patch.object(generate_site, "run_quarto_render", side_effect=render):
+                generate_site.render_standalone_outputs([chapter], root / "temp")
+            qmd = (root / "book" / "htmlpdfq" / "chapter" / "section.qmd").read_text(encoding="utf-8")
+            self.assertIn('date: "2020-01-02"', qmd)
+            self.assertIn("Date: 2020-01-02", qmd)
+            self.assertNotIn("date: today", qmd)
 
     def test_numbers_and_titles_match_rendered_book(self):
         if not (generate_site.BOOK / "index.html").is_file():
