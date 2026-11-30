@@ -31,6 +31,68 @@ class BookHeadings(HTMLParser):
 
 
 class SiteIndexTests(unittest.TestCase):
+    def test_standalone_analytics_reuses_book_consent_configuration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            book = Path(directory)
+            (book / "index.html").write_text(
+                '<script async src="https://www.googletagmanager.com/gtag/js?id=G-TEST"></script>'
+                '<script type="text/plain" cookie-consent="tracking">gtag("config", "G-TEST");</script>'
+                '<script>cookieconsent.run({});</script>', encoding="utf-8"
+            )
+            (book / "chapter.html").write_text(
+                '<script async src="https://www.googletagmanager.com/gtag/js?id=G-TEST"></script>',
+                encoding="utf-8"
+            )
+            (book / "standalone-index.html").write_text("<head></head><body></body>", encoding="utf-8")
+            page = book / "htmlpdfq" / "chapter" / "section.html"
+            page.parent.mkdir(parents=True)
+            page.write_text("<head></head><body></body>", encoding="utf-8")
+            entries = [{"html": "/htmlpdfq/chapter/section.html"}]
+            with patch.object(generate_site, "BOOK", book):
+                generate_site.inject_standalone_analytics(entries)
+                generate_site.inject_standalone_analytics(entries)
+            for name in ("index.html", "chapter.html"):
+                self.assertIn(
+                    '<script type="text/plain" cookie-consent="tracking" async src=',
+                    (book / name).read_text(encoding="utf-8")
+                )
+            for path, prefix in ((book / "standalone-index.html", "site_libs"),
+                                 (page, "../../site_libs")):
+                text = path.read_text(encoding="utf-8")
+                self.assertEqual(text.count("cookieconsent.run("), 1)
+                self.assertIn(f'{prefix}/cookie-consent/cookie-consent.js', text)
+                self.assertIn('cookie-consent="tracking"', text)
+                self.assertIn(
+                    '<script type="text/plain" cookie-consent="tracking" async src=', text
+                )
+                self.assertIn("G-TEST", text)
+                self.assertIn('id="open_preferences_center"', text)
+
+    def test_standalone_analytics_rejects_missing_book_configuration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            book = Path(directory)
+            (book / "index.html").write_text("<html></html>", encoding="utf-8")
+            with patch.object(generate_site, "BOOK", book):
+                with self.assertRaisesRegex(ValueError, "cookie consent configuration"):
+                    generate_site.inject_standalone_analytics([])
+
+    def test_cookie_notice_describes_analytics_not_advertising(self):
+        with tempfile.TemporaryDirectory() as directory:
+            book = Path(directory)
+            asset = book / "site_libs" / "cookie-consent" / "cookie-consent.js"
+            asset.parent.mkdir(parents=True)
+            language = (
+                '{"nb_text":"old ad notice","pc_trck_text_4":"old tracking text",'
+                '"pc_trgt_text_2":"old ads text","pc_trgt_text_3":"old ads details"}'
+            )
+            asset.write_text(language + language, encoding="utf-8")
+            with patch.object(generate_site, "BOOK", book):
+                generate_site.customize_cookie_notice()
+            text = asset.read_text(encoding="utf-8")
+            self.assertEqual(text.count("Analytics is enabled only if you agree"), 2)
+            self.assertEqual(text.count("No advertising tags are configured"), 2)
+            self.assertNotIn("old ad", text)
+
     def test_pdf_index_page_matches_section_not_table_of_contents(self):
         self.assertTrue(check_book.labor_demand_page_matches(
             "     2\n\n1 Starting Examples\n\n1.1 Labor demand examples\n", "2"

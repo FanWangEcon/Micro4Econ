@@ -7,6 +7,8 @@ execute:
 
 book:
   title: "Production, Preferences, and Equilibrium: Theory and Applications"
+  google-analytics: "G-KVH0SP79EJ"
+  cookie-consent: true
   output-file: "Production-Preferences-and-Equilibrium-Theory-and-Applications"
   author:
     - name: "Fan Wang"
