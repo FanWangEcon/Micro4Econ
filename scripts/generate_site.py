@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import html
 import json
-import posixpath
 import re
 import shutil
 import subprocess
@@ -532,71 +531,26 @@ def inject_standalone_analytics(entries: list[dict]) -> None:
     book_html = (BOOK / "index.html").read_text(encoding="utf-8")
     scripts = re.findall(r"<script\b[^>]*>.*?</script>", book_html, flags=re.DOTALL)
     google = [script for script in scripts if "googletagmanager.com/gtag/js?id=" in script]
-    tracking = [
-        script for script in scripts
-        if 'cookie-consent="tracking"' in script and "gtag(" in script
-    ]
-    consent = [script for script in scripts if "cookieconsent.run(" in script]
-    if any(len(matches) != 1 for matches in (google, tracking, consent)):
-        raise ValueError("Expected one Quarto Google Analytics and cookie consent configuration.")
-
-    google_script = google[0]
-    if 'cookie-consent="tracking"' not in google_script:
-        google_script = google_script.replace(
-            "<script", '<script type="text/plain" cookie-consent="tracking"', 1
-        )
-        for page in BOOK.rglob("*.html"):
-            if "site_libs" in page.relative_to(BOOK).parts:
-                continue
-            text = page.read_text(encoding="utf-8")
-            if google[0] in text:
-                page.write_text(text.replace(google[0], google_script), encoding="utf-8")
+    tracking = [script for script in scripts if "gtag('config'," in script]
+    if (
+        len(google) != 1 or len(tracking) != 1
+        or "cookie-consent" in google[0] or "cookie-consent" in tracking[0]
+        or "cookieconsent.run(" in book_html
+    ):
+        raise ValueError("Expected one active Quarto Google Analytics configuration without consent.")
 
     for relative in ["standalone-index.html", *(entry["html"].lstrip("/") for entry in entries)]:
         page = BOOK / relative
         text = page.read_text(encoding="utf-8")
-        if "cookieconsent.run(" in text:
+        if google[0] in text and tracking[0] in text:
             continue
-        assets = posixpath.relpath("site_libs/cookie-consent", posixpath.dirname(relative) or ".")
-        markup = (
-            f'<script src="{assets}/cookie-consent.js"></script>\n'
-            f'<link href="{assets}/cookie-consent.css" rel="stylesheet">\n'
-            + "\n".join((google_script, tracking[0], consent[0]))
-        )
-        if "</head>" not in text or "</body>" not in text:
-            raise ValueError(f"Missing HTML head or body in {page}.")
+        if "googletagmanager.com/gtag/js?id=" in text or "gtag('config'," in text:
+            raise ValueError(f"Incomplete or conflicting Google Analytics configuration in {page}.")
+        if "</head>" not in text:
+            raise ValueError(f"Missing HTML head in {page}.")
+        markup = "\n".join((google[0], tracking[0]))
         text = text.replace("</head>", markup + "\n</head>", 1)
-        text = text.replace(
-            "</body>",
-            '<div class="cookie-consent-footer"><a href="#" id="open_preferences_center">'
-            "Cookie Preferences</a></div>\n</body>",
-            1,
-        )
         page.write_text(text, encoding="utf-8")
-
-
-def customize_cookie_notice() -> None:
-    asset = BOOK / "site_libs" / "cookie-consent" / "cookie-consent.js"
-    text = asset.read_text(encoding="utf-8")
-    messages = {
-        "nb_text": (
-            "This site uses Google Analytics to understand how readers use the book. "
-            "Analytics is enabled only if you agree. You can change your choice at any time."
-        ),
-        "pc_trck_text_4": (
-            "Google Analytics may use identifiers to recognize visits when you allow tracking."
-        ),
-        "pc_trgt_text_2": "No advertising tags are configured on this website.",
-        "pc_trgt_text_3": "The tracking preference controls Google Analytics.",
-    }
-    counts = []
-    for key, message in messages.items():
-        pattern = rf'("{key}":")(?:\\.|[^"\\])*(")'
-        text, count = re.subn(pattern, lambda match: match.group(1) + message + match.group(2), text)
-        counts.append(count)
-    if not counts[0] or len(set(counts)) != 1:
-        raise ValueError(f"Could not customize all Quarto cookie consent translations: {counts}")
-    asset.write_text(text, encoding="utf-8")
 
 
 def update_discovery(entries: list[dict]) -> None:
@@ -655,7 +609,6 @@ def main() -> None:
     write_homepage(entries)
     inject_book_navigation(entries)
     inject_standalone_analytics(entries)
-    customize_cookie_notice()
     update_discovery(entries)
     print(f"Generated {len(entries)} standalone lecture subsections.")
 
